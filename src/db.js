@@ -5,3 +5,5 @@ await client.connect();
 
 export const db = client.db('brands'); 
 export const CarsCollection = db.collection("cars");
+
+// This makes we dont repeat the code for setting de port of the database

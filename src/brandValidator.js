@@ -12,6 +12,7 @@ export const nameValidator = async (nameNew, excludeId = null) => {
     return await CarsCollection.findOne(query);
 };
 
+
 export const validateBrandData = async (body, file, currentBrand = null) => {
     const { bName, bCountry, bYear, segment, stars, bDescription } = body;
 
