@@ -1,14 +1,14 @@
 import express from "express";
 import multer from "multer";
-import { cargarJson } from "./load_data.js";
-import { db } from "./db.js";
 import { ObjectId } from "mongodb";
 import * as fPag from "./filtersAndPagination.js";
-import { validateBrandData } from "./brandValidator.js";
-import { validateModelData } from "./modelValidator.js";
 import * as creator from "./creatorBrands.js";
 import * as setters from "./update.js";
-import { getEditModelData } from "./edit.js";
+import { db } from "./db.js";
+import { cargarJson } from "./load_data.js";
+import { validateBrandData } from "./brandValidator.js";
+import { validateModelData } from "./modelValidator.js";
+import { getEditModelData } from "./getEditData.js";
 
 
 const router = express.Router();
@@ -42,23 +42,17 @@ const storage = multer.diskStorage({
 const upload = multer({ storage: storage });
 
 // Home route: Displays all brands
+
 router.get("/", async (req, res) => {
   const carsCollection = db.collection("cars");
 
-  const brandCars = await carsCollection.find().toArray();
+  const brandCars = await carsCollection.find().limit(6).toArray();
   const uniqueCountries = [
     ...new Set(brandCars.map((car) => car.country).filter(Boolean)),
   ].sort();
 
-  // Load cars in its page
-  const { paginatedResults, pages, totalPages, hasMultiplePages } =
-    fPag.generatePagination(brandCars, req.query.page);
-
   res.render("index", {
-    brandCars: paginatedResults,
-    pages,
-    totalPages,
-    hasMultiplePages,
+    brandCars: brandCars,
     uniqueCountries,
   });
 });
