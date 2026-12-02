@@ -105,6 +105,7 @@ router.get("/detalle/:id", async (req, res) => {
     segment: brand.segment,
     modelsCount: Cars.length,
     Cars,
+    message: "Estás seguro de que quieres borrar el elemento?"
   });
 });
 
@@ -307,3 +308,8 @@ router.post("/detalle/:brandId/model/:modelId/delete", async (req, res) => {
     id: result.id,
   });
 });
+
+router.get("/detalle", (req,res) => {
+  res.json({message: "Estas seguro de que deseas eliminarlo?"});
+})
+
