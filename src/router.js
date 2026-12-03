@@ -46,7 +46,7 @@ const upload = multer({ storage: storage });
 router.get("/", async (req, res) => {
   const carsCollection = db.collection("cars");
 
-  const brandCars = await carsCollection.find().limit(6).toArray();
+  const brandCars = await carsCollection.find().sort({ _id: 1 }).limit(6).toArray();
   const uniqueCountries = [
     ...new Set(brandCars.map((car) => car.country).filter(Boolean)),
   ].sort();
@@ -55,6 +55,16 @@ router.get("/", async (req, res) => {
     brandCars: brandCars,
     uniqueCountries,
   });
+});
+
+router.get("/MoreBrands", async (req, res) => {
+  const carsCollection = db.collection("cars");
+  const skipped = parseInt(req.query.skipped);
+
+  const newBrandCars = await carsCollection.find().sort({ _id: 1 }).skip(skipped).limit(6).toArray();
+
+  res.json(newBrandCars);
+
 });
 
 router.get("/createElement", (req, res) => {
