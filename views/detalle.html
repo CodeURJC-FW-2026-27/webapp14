@@ -1,4 +1,5 @@
-<html lang="en">
+<!DOCTYPE html>
+<html lang="es">
 
 <head>
   <meta charset="utf-8" />
@@ -12,15 +13,18 @@
   <link
     href="https://fonts.googleapis.com/css?family=Nunito:200,200i,300,300i,400,400i,600,600i,700,700i,800,800i,900,900i"
     rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/css/bootstrap.min.css" rel="stylesheet" />
   <link href="/css/styles.css" rel="stylesheet" />
   <link href="/css/global.css" rel="stylesheet" />
-  <script src="/app.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js" defer></script>
+  <script src="/app.js" defer></script>
+  <script src="/form.js" defer></script>
 </head>
 
 <body class="text-white d-flex flex-column min-vh-100 bg-dark">
   {{>navbar}}
 
-  <!-- Banner principal adaptado y responsive con textos ajustados -->
+  <!-- Banner principal -->
   <section class="card border-0 shadow-lg overflow-hidden mt-5 rounded-3 bg-white text-dark mx-3 mx-lg-5">
     <div class="row align-items-center p-3 p-md-4 g-3">
       <div class="col-12 col-lg-4 text-center text-lg-start">
@@ -79,11 +83,11 @@
                 <a href="/detalle/{{id}}/edit" class="btn btn-sm btn-warning text-dark fw-bold">
                   <i class="fas fa-edit me-1"></i>Edit
                 </a>
-                  <button type="button" onclick="showModal('{{id}}')" class="btn btn-sm btn-outline-danger fw-bold">
-                      <i class="fas fa-trash me-1"></i>Delete
-                  </button>
+                <button type="button" onclick="showModal('{{id}}', null, 'brand')"
+                  class="btn btn-sm btn-outline-danger fw-bold">
+                  <i class="fas fa-trash me-1"></i>Delete
+                </button>
               </div>
-<div id="content"></div>
             </div>
           </div>
         </div>
@@ -93,9 +97,9 @@
     <section>
       <div class="d-flex justify-content-between align-items-center mb-4">
         <h3 class="h4 mb-0">Models</h3>
-        <a href="#formulario" class="btn btn-success btn-sm">
+        <button onclick="showForm()" class="btn btn-success btn-sm">
           <i class="fas fa-plus me-1"></i>add Model
-        </a>
+        </button>
       </div>
 
       <div class="row g-4">
@@ -142,11 +146,10 @@
               </ul>
             </div>
             <div class="card-footer border-secondary bg-transparent d-flex justify-content-between">
-              <form action="/detalle/{{brandId}}/model/{{modelId}}/delete" method="POST" class="d-inline">
-                <button type="submit" class="btn btn-sm btn-outline-danger">
-                  <i class="fas fa-trash"></i>
-                </button>
-              </form>
+              <button type="button" onclick="showModal('{{brandId}}', '{{modelId}}', 'model')"
+                class="btn btn-sm btn-outline-danger">
+                <i class="fas fa-trash"></i>
+              </button>
               <a href="/detalle/{{brandId}}/model/{{modelId}}/edit" class="btn btn-sm btn-warning text-dark fw-bold">
                 <i class="fas fa-edit me-1"></i>
                 Edit
@@ -158,149 +161,14 @@
       </div>
     </section>
 
-    <section class="mt-5">
-      <div
-        class="container fw-bold text-capitalize bg-dark d-flex border border-secondary justify-content-center align-items-center rounded-4 shadow p-4 p-md-5 text-center"
-        id="bannerCreate">
-        <h2 class="m-0 fs-3 fs-md-2">Model creation section</h2>
-      </div>
-
-      <div class="container mt-4" id="formulario">
-        <form action="/detalle?name={{name}}" id="formCreator" method="POST" enctype="multipart/form-data">
-          <div class="row g-3">
-            <div class="col-12 col-md-6">
-              <div class="mb-3">
-                <label for="inputModel" class="form-label text-white">Model Name</label>
-                <input type="text" name="model" class="form-control" id="inputModel" placeholder="Name of model" />
-              </div>
-            </div>
-            <div class="col-12 col-md-6">
-              <div class="mb-3">
-                <label for="inputPlate" class="form-label text-white">Plate</label>
-                <input type="text" minlength="7" maxlength="7" name="plate" class="form-control" id="inputPlate"
-                  placeholder="Plate" />
-              </div>
-            </div>
-          </div>
-
-          <div class="row g-3">
-            <div class="col-12 col-md-3">
-              <div class="mb-3">
-                <label for="inputKm" class="form-label text-white">Kilometers</label>
-                <input type="number" name="km" class="form-control" id="inputKm" placeholder="Km" />
-              </div>
-            </div>
-            <div class="col-12 col-md-3">
-              <div class="mb-3">
-                <label for="inputYear" class="form-label text-white">Year</label>
-                <input type="number" min="1800" max="2026" step="1" name="year" class="form-control" id="inputYear"
-                  placeholder="Year of model" />
-              </div>
-            </div>
-            <div class="col-12 col-md-3">
-              <div class="mb-3">
-                <label for="inputDoors" class="form-label text-white">Doors</label>
-                <input type="number" name="doors" class="form-control" id="inputDoors" placeholder="Number of doors" />
-              </div>
-            </div>
-            <div class="col-12 col-md-3">
-              <div class="mb-3">
-                <label for="selectCondition" class="form-label text-white">Condition</label>
-                <select class="form-select" id="selectCondition" name="condition">
-                  <option selected disabled>Car's condition</option>
-                  <option value="poor">In poor condition</option>
-                  <option value="preowned">Pre-owned</option>
-                  <option value="new">New</option>
-                </select>
-              </div>
-            </div>
-          </div>
-
-          <div class="row g-3">
-            <div class="col-12 col-md-3">
-              <div class="mb-3">
-                <label for="selectMotor" class="form-label text-white">Engine Type</label>
-                <select class="form-select" id="selectMotor" name="motor">
-                  <option selected disabled>Engine type</option>
-                  <option value="diesel">Diesel</option>
-                  <option value="petrol">Gasoline</option>
-                  <option value="hybrid">Hybrid</option>
-                  <option value="electric">Electric</option>
-                </select>
-              </div>
-            </div>
-            <div class="col-12 col-md-3">
-              <div class="mb-3">
-                <label for="selectGearbox" class="form-label text-white">Gearbox</label>
-                <select class="form-select" id="selectGearbox" name="gearbox">
-                  <option selected disabled>Gearbox</option>
-                  <option value="manual">Manual</option>
-                  <option value="automatic">Automatic</option>
-                </select>
-              </div>
-            </div>
-            <div class="col-12 col-md-3">
-              <div class="mb-3">
-                <label for="inputHorsepower" class="form-label text-white">Horsepower</label>
-                <input type="number" name="horsepower" class="form-control" id="inputHorsepower"
-                  placeholder="Horsepower" />
-              </div>
-            </div>
-            <div class="col-12 col-md-3 d-flex align-items-center">
-              <div class="form-check mt-3">
-                <input class="form-check-input" type="checkbox" value="yes" id="checkFinancing"
-                  name="financingOptions" />
-                <label class="form-check-label text-white" for="checkFinancing">
-                  Financing available
-                </label>
-              </div>
-            </div>
-          </div>
-
-          <div class="row g-3">
-            <div class="col-12 col-md-3">
-              <div class="mb-3">
-                <label for="inputPrice" class="form-label text-white">Price</label>
-                <input type="text" name="price" class="form-control" id="inputPrice" placeholder="Price" />
-              </div>
-            </div>
-            <div class="col-12 col-md-3">
-              <div class="mb-3">
-                <label for="inputOriginalPrice" class="form-label text-white">Original Price</label>
-                <input type="text" name="originalPrice" class="form-control" id="inputOriginalPrice"
-                  placeholder="Original Price" />
-              </div>
-            </div>
-            <div class="col-12 col-md-3">
-              <div class="mb-3">
-                <label for="inputDiscount" class="form-label text-white">Discount</label>
-                <input type="text" name="discount" class="form-control" id="inputDiscount" placeholder="Discount" />
-              </div>
-            </div>
-            <div class="col-12 col-md-3">
-              <div class="mb-3">
-                <label for="inputImage" class="form-label text-white">Vehicle Image</label>
-                <input type="file" name="image" class="form-control" id="inputImage" />
-              </div>
-            </div>
-          </div>
-
-          <div class="row g-3 mt-3 mb-3">
-            <div class="col-12 d-flex justify-content-end gap-2">
-              <a href="/" class="btn btn-secondary" id="cancel">CANCEL</a>
-              <button type="submit" class="btn btn-primary" id="send">
-                CREATE
-              </button>
-            </div>
-          </div>
-        </form>
-      </div>
-    </section>
+   
   </main>
+    <div id="showForm">{{> addModel}}</div>
+    <div id="error"></div>
 
   {{> footer}}
 
-  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"></script>
+  {{> modal}}
 </body>
 
 </html>

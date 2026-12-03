@@ -1,34 +1,101 @@
-async function showModal(id){
+let triggerButton = null;
+let currentDeleteAction = null;
 
-    let currentId = id;
-    const responseId = await fetch(`/detalle?id=${currentId}`);
-    const data = await responseId.json();
-    let content = document.getElementById("content");
-    console.log(data.message);
+async function showModal(id, model, type) {
+  const routes = {
+    brand: {
+      info: `/detalle?id=${id}`,
+      action: `/detalle/${id}/delete`
+    },
+    model: {
+      info: `/detalle?id=${id}&model=${model}`,
+      action: `/detalle/${id}/model/${model}/delete`
+    }
+  };
 
-    content.innerHTML = `
+  const route = routes[type];
+  if (!route) {
+    console.error(`Tipo de borrado desconocido: ${type}`);
+    return;
+  }
 
-<!-- Modal -->
-<div class="modal fade" id="exampleModal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
-  <div class="modal-dialog">
-    <div class="modal-content">
-      <div class="modal-header">
-        <h5 class="modal-title" id="exampleModalLabel">${data.message}</h5>
-        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-      </div>
-      <div class="modal-body">
-        ...
-      </div>
-      <div class="modal-footer">
-        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
-        <button type="button" class="btn btn-primary">Accept</button>
-      </div>
-    </div>
-  </div>
-</div>`
+  currentDeleteAction = route.action;
 
-const modalEl = document.getElementById("exampleModal");
-  const modal = new bootstrap.Modal(modalEl);
-  modal.show();
+  const response = await fetch(route.info);
+  const data = await response.json();
 
+  document.getElementById("modalBody").innerHTML = `<p>${data.message}</p>`;
+  bootstrap.Modal.getOrCreateInstance(document.getElementById("exampleModal")).show();
+}
+
+document.addEventListener("DOMContentLoaded", () => {
+  const exampleModal = document.getElementById("exampleModal");
+  if (exampleModal) {
+    exampleModal.addEventListener("hide.bs.modal", () => {
+      if (triggerButton) triggerButton.focus();
+      else document.activeElement?.blur();
+    });
+  }
+});
+
+function showErrorModal(message) {
+  const errorBody = document.getElementById("errorModalBody");
+  if (errorBody) {
+    errorBody.textContent = message || "Ha ocurrido un error.";
+  }
+
+  const modalElement = document.getElementById("errorModal");
+  if (modalElement) {
+    bootstrap.Modal.getOrCreateInstance(modalElement).show();
+  }
+}
+
+  document.getElementById("errorModalText").textContent = message;
+
+  const modalElement = document.getElementById("errorModal");
+  const modalInstance = bootstrap.Modal.getOrCreateInstance(modalElement);
+
+  modalElement.addEventListener("hidden.bs.modal", () => {
+    modalInstance.dispose();
+    errorContainer.innerHTML = "";
+  }, { once: true });
+
+  modalInstance.show();
+}
+
+function showDeletedModal(message) {
+  const modalBody = document.getElementById("deletedModalBody");
+  if (modalBody) {
+    modalBody.textContent = message || "Borrado completado correctamente.";
+  }
+
+  const deletedModalEl = document.getElementById("deletedModal");
+  if (deletedModalEl) {
+    bootstrap.Modal.getOrCreateInstance(deletedModalEl).show();
+  }
+}
+
+
+
+async function setDelete(event) {
+  event.preventDefault();
+
+  if (!currentDeleteAction) return;
+
+  const confirmModalEl = document.getElementById("exampleModal");
+  const confirmModal = bootstrap.Modal.getInstance(confirmModalEl);
+  if (confirmModal) {
+    confirmModal.hide();
+  }
+
+  const form = new FormData(event.target);
+
+  const response = await fetch(currentDeleteAction, {
+    method: "POST",
+    body: new URLSearchParams(form)
+  });
+
+  const info = await response.json();
+  
+    showDeletedModal(info.message);
 }
