@@ -156,12 +156,12 @@ Para realizar búsquedas avanzadas sobre la entidad principal, se dispondrá de 
 * **Documentación y Organización:**
   * Participación activa en la definición de la estructura del trabajo.
   * Colaboración directa en la redacción y organización de este `README.md`.
-* **Commits más significativos:**
-* [Commit 1](https://github.com/CodeURJC-FW-2026-27/webapp14/commit/4ddbe1988b81bb100b388cc9c40f1890be871c0c)
-* [Commit 2](https://github.com/CodeURJC-FW-2026-27/webapp14/commit/bf6f7b6a70576a5da05ab091f81ec0a43b81ded5)
-* [Commit 3](https://github.com/CodeURJC-FW-2026-27/webapp14/commit/76dc3c5af8e882ff9b1eed0f24d60c64242d92a9)
-* [Commit 4](https://github.com/CodeURJC-FW-2026-27/webapp14/commit/46eaaf0efd677f52fb77422b06029b85a51ee2dd)
-* [Commit 5](https://github.com/CodeURJC-FW-2026-27/webapp14/commit/d2a45a2183db56b4719ca9fe8c6be91fa1072a99)
+* **Commits más significativos (ACTUALIZADO):**
+* [Commit 1](https://github.com/CodeURJC-FW-2026-27/webapp14/commit/34762cff0e24bfc181e902bdc92f52f69806fdc9)
+* [Commit 2](https://github.com/CodeURJC-FW-2026-27/webapp14/commit/e061eb2bad5f587e739a000c69b2cd042374f0c5)
+* [Commit 3](https://github.com/CodeURJC-FW-2026-27/webapp14/commit/c65c706c8defd7c8c7a98496fd30f1c00560721e)
+* [Commit 4](https://github.com/CodeURJC-FW-2026-27/webapp14/commit/ba25d46954eb7cd89907b072019143b521a23cf4)
+* [Commit 5](https://github.com/CodeURJC-FW-2026-27/webapp14/commit/4a7bd9fe74764adccad2813a787f6c62c23f2052)
 * **ficheros en los que más he participado:**
 * [Página de inicio](https://github.com/CodeURJC-FW-2026-27/webapp14/blob/main/index.html)
 * [Página de detalle](https://github.com/CodeURJC-FW-2026-27/webapp14/blob/main/detalle.html)
