@@ -156,7 +156,7 @@ Para realizar búsquedas avanzadas sobre la entidad principal, se dispondrá de 
 * **Documentación y Organización:**
   * Participación activa en la definición de la estructura del trabajo.
   * Colaboración directa en la redacción y organización de este `README.md`.
-* **Commits más significativos (ACTUALIZADO):**
+* **Commits más significativos (ACTUALIZADO!!):**
 * [Commit 1](https://github.com/CodeURJC-FW-2026-27/webapp14/commit/34762cff0e24bfc181e902bdc92f52f69806fdc9)
 * [Commit 2](https://github.com/CodeURJC-FW-2026-27/webapp14/commit/e061eb2bad5f587e739a000c69b2cd042374f0c5)
 * [Commit 3](https://github.com/CodeURJC-FW-2026-27/webapp14/commit/c65c706c8defd7c8c7a98496fd30f1c00560721e)
