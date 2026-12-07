@@ -103,8 +103,7 @@ router.get("/detalle/:id", async (req, res) => {
     description: brand.description || "No disponible",
     segment: brand.segment,
     modelsCount: Cars.length,
-    Cars,
-    message: "Estás seguro de que quieres borrar el elemento?",
+    Cars
   });
 });
 
@@ -248,11 +247,7 @@ router.post("/detalle/:id/edit", upload.single("bImage"), async (req, res) => {
   if (result.redirect) return res.redirect(result.redirect);
   if (result.error) return res.render("errorPage", { error: result.error });
 
-  return res.render("success", {
-    message: result.message,
-    name: result.name,
-    id: result.id,
-  });
+  return res.json({successMessage: "Editado correctamente"});
 });
 
 //Edit model page
@@ -281,11 +276,7 @@ router.post(
     if (result.redirect) return res.redirect(result.redirect);
     if (result.error) return res.render("errorPage", { error: result.error });
 
-    return res.render("success", {
-      message: result.message,
-      name: result.name,
-      id: result.id,
-    });
+    return res.json({successMessage: "Editado correctamente"});
   },
 );
 
@@ -308,21 +299,6 @@ router.post("/detalle/:brandId/model/:modelId/delete", async (req, res) => {
   return res.json({message: result.message, name: result.name, id: result.id})
 });
 
-router.get("/detalle", (req, res) => {
-  res.json({ message: "Estas seguro de que deseas eliminarlo?" });
-});
-
-router.post("/processData", upload.single("image"), (req, res) => {
-  const { model, plate, km, year } = req.body || {};
-  const imageFile = req.file;
-
-  if (!model || !plate || !km || !year) {
-    return res.json({ errorMessage: "Campos vacios" });
-  }
-
-  return res.json({
-    redirectTo: "/",
-    message: "Los campos han sido editados",
-    image: imageFile ? imageFile.filename : null
-  });
+router.post("/processData", upload.single("image"), async (req, res) => {
+  res.json({message: "Hola mundo"});
 });

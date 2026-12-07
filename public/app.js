@@ -1,101 +1,123 @@
-let triggerButton = null;
-let currentDeleteAction = null;
+let currentConfig = null;
 
-async function showModal(id, model, type) {
-  const routes = {
+function showModal(id, model, type) {
+  const types = {
     brand: {
-      info: `/detalle?id=${id}`,
-      action: `/detalle/${id}/delete`
+      title: "Borrar marca",
+      infoUrl: `/detalle?id=${id}&type=brand`,
+      deleteUrl: `/detalle/${id}/delete`,
+      text: "¿Estás seguro de que quieres borrar esta marca y todos sus modelos?",
+      onSuccess: () => {
+        window.location.href = "/";
+      }
     },
     model: {
-      info: `/detalle?id=${id}&model=${model}`,
-      action: `/detalle/${id}/model/${model}/delete`
+      title: "Borrar modelo",
+      infoUrl: `/detalle?id=${id}&model=${model}&type=model`,
+      deleteUrl: `/detalle/${id}/model/${model}/delete`,
+      text: "¿Estás seguro de que quieres borrar este modelo?",
+      onSuccess: () => {
+        window.location.reload();
+      }
     }
   };
 
-  const route = routes[type];
-  if (!route) {
-    console.error(`Tipo de borrado desconocido: ${type}`);
+  currentConfig = types[type];
+  if (!currentConfig) return;
+
+  const modalShow = document.getElementById("exampleModal");
+  const title = document.getElementById("exampleModalLabel");
+  const modalBody = document.getElementById("modalBody");
+  const modalFooter = document.getElementById("modalFooter");
+
+  const dialog = modalShow?.querySelector(".modal-dialog");
+  if (dialog) {
+    dialog.className = "modal-dialog";
+  }
+
+  if (title) {
+    title.textContent = currentConfig.title;
+  }
+
+  if (modalBody) {
+    modalBody.innerHTML = `<p class="mb-0">${currentConfig.text}</p>`;
+  }
+
+  if (modalFooter) {
+    modalFooter.classList.remove("d-none");
+    modalFooter.innerHTML = `
+      <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+      <button type="button" class="btn btn-danger" id="modalConfirmBtn" onclick="setDelete()">Delete</button>
+    `;
+  }
+
+  bootstrap.Modal.getOrCreateInstance(modalShow).show();
+}
+
+async function setDelete() {
+  if (!currentConfig) return;
+
+  const modalBody = document.getElementById("modalBody");
+  const modalInstance = bootstrap.Modal.getOrCreateInstance(document.getElementById("exampleModal"));
+
+  const deleteResponse = await fetch(currentConfig.deleteUrl, {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json"
+    }
+  });
+
+  const result = await deleteResponse.json();
+
+  if (result.deletedOk === false) {
+    if (modalBody) {
+      modalBody.innerHTML = `<p class="text-danger mb-0">${result.message}</p>`;
+    }
     return;
   }
 
-  currentDeleteAction = route.action;
-
-  const response = await fetch(route.info);
-  const data = await response.json();
-
-  document.getElementById("modalBody").innerHTML = `<p>${data.message}</p>`;
-  bootstrap.Modal.getOrCreateInstance(document.getElementById("exampleModal")).show();
+  modalInstance.hide();
+  currentConfig.onSuccess(result);
 }
 
-document.addEventListener("DOMContentLoaded", () => {
-  const exampleModal = document.getElementById("exampleModal");
-  if (exampleModal) {
-    exampleModal.addEventListener("hide.bs.modal", () => {
-      if (triggerButton) triggerButton.focus();
-      else document.activeElement?.blur();
-    });
-  }
-});
+function showForm() {
+  const modalEl = document.getElementById("exampleModal");
+  const label = document.getElementById("exampleModalLabel");
+  const modalBody = document.getElementById("modalBody");
+  const modalFooter = document.getElementById("modalFooter");
+  const tpl = document.getElementById("addModelTemplate");
 
-function showErrorModal(message) {
-  const errorBody = document.getElementById("errorModalBody");
-  if (errorBody) {
-    errorBody.textContent = message || "Ha ocurrido un error.";
+  if (!modalEl || !label || !modalBody || !tpl) return;
+
+  const dialog = modalEl.querySelector(".modal-dialog");
+  if (dialog) {
+    dialog.className = "modal-dialog modal-xl modal-dialog-centered modal-dialog-scrollable";
   }
 
-  const modalElement = document.getElementById("errorModal");
-  if (modalElement) {
-    bootstrap.Modal.getOrCreateInstance(modalElement).show();
+  label.textContent = "Model creation section";
+
+  modalBody.innerHTML = "";
+  modalBody.appendChild(tpl.content.cloneNode(true));
+
+  if (modalFooter) {
+    modalFooter.innerHTML = "";
+    modalFooter.classList.add("d-none");
   }
+
+  bootstrap.Modal.getOrCreateInstance(modalEl).show();
 }
 
-  document.getElementById("errorModalText").textContent = message;
-
-  const modalElement = document.getElementById("errorModal");
-  const modalInstance = bootstrap.Modal.getOrCreateInstance(modalElement);
-
-  modalElement.addEventListener("hidden.bs.modal", () => {
-    modalInstance.dispose();
-    errorContainer.innerHTML = "";
-  }, { once: true });
-
-  modalInstance.show();
-}
-
-function showDeletedModal(message) {
-  const modalBody = document.getElementById("deletedModalBody");
-  if (modalBody) {
-    modalBody.textContent = message || "Borrado completado correctamente.";
-  }
-
-  const deletedModalEl = document.getElementById("deletedModal");
-  if (deletedModalEl) {
-    bootstrap.Modal.getOrCreateInstance(deletedModalEl).show();
-  }
-}
-
-
-
-async function setDelete(event) {
+async function checkData(event) {
   event.preventDefault();
 
-  if (!currentDeleteAction) return;
+  const formData = new FormData(event.target);
 
-  const confirmModalEl = document.getElementById("exampleModal");
-  const confirmModal = bootstrap.Modal.getInstance(confirmModalEl);
-  if (confirmModal) {
-    confirmModal.hide();
-  }
-
-  const form = new FormData(event.target);
-
-  const response = await fetch(currentDeleteAction, {
+  const response = await fetch("/processData", {
     method: "POST",
-    body: new URLSearchParams(form)
+    body: formData
   });
 
-  const info = await response.json();
-  
-    showDeletedModal(info.message);
+  const result = await response.json();
+
+  console.log(result.message);
 }
