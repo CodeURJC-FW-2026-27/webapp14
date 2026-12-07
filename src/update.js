@@ -70,8 +70,10 @@ export async function setModelUpdate(brandId, modelId, body, file) {
   }
 
   // 3. Preparar los datos actualizados
+  const newModelName = body.model.trim();
+
   const updatedModel = {
-    "cars.$.model": body.model.trim(),
+    "cars.$.model": newModelName,
     "cars.$.plate": body.plate.trim(),
     "cars.$.km": body.km,
     "cars.$.year": body.year,
@@ -100,7 +102,7 @@ export async function setModelUpdate(brandId, modelId, body, file) {
 
   // 5. Retornar los datos para el render de éxito
   return {
-    message: "The model has been edited",
+    message: `The model ${brand.name} ${newModelName} has been edited`,
     name: brand.name,
     id: brandId
   };
@@ -130,13 +132,17 @@ export async function modelDelete(brandId, modelId) {
     return { redirect: "/" };
   }
 
+  const model = (brand.cars || []).find(
+    (car) => car._id.toString() === modelId
+  );
+
   await carsCollection.updateOne(
     { _id: new ObjectId(brandId) },
     { $pull: { cars: { _id: new ObjectId(modelId) } } },
   );
 
   return {
-    message: "The model has been deleted",
+    message: `The model ${model.brand} ${model.model} has been deleted`,
     name: brand.name,
     id: brandId,
   };

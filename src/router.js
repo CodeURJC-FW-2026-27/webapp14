@@ -10,7 +10,6 @@ import { validateBrandData } from "./brandValidator.js";
 import { validateModelData } from "./modelValidator.js";
 import { getEditModelData } from "./getEditData.js";
 
-
 const router = express.Router();
 export default router;
 
@@ -77,7 +76,7 @@ router.get("/createElement", (req, res) => {
     cancelUrl: "/",
     submitText: "CREATE",
     isEdit: false,
-    noSegment: true
+    noSegment: true,
   });
 });
 
@@ -108,7 +107,7 @@ router.get("/detalle/:id", async (req, res) => {
     description: brand.description || "No disponible",
     segment: brand.segment,
     modelsCount: Cars.length,
-    Cars,
+    Cars
   });
 });
 
@@ -134,34 +133,33 @@ router.post("/createElement", upload.single("bImage"), async (req, res) => {
 });
 
 router.post("/detalle", upload.single("image"), async (req, res) => {
-  const carsCollection = db.collection('cars');
+  const carsCollection = db.collection("cars");
   const brandName = req.query.name;
 
   const brand = await carsCollection.findOne({ name: brandName });
 
-  if (!brand) {
-    return res.render("errorPage", {
-      error: "The brand does not exist."
-    });
-  }
-  const validationError = await validateModelData(carsCollection, req.body, brand._id, null, req.file);
-  if (validationError) {
-    return res.render("errorPage", {
-      error: validationError
-    });
-  }
+  if (!brand)
+    return res.json({ errorMessage: "No se encuentra ninguna marca" });
+  const validationError = await validateModelData(
+    carsCollection,
+    req.body,
+    brand._id,
+    null,
+    req.file,
+  );
+  if (validationError) res.json({ error: validationError });
 
   const model = creator.createModel(req);
 
   await carsCollection.updateOne(
     { _id: brand._id },
-    { $push: { cars: model } }
+    { $push: { cars: model } },
   );
 
-  return res.render("success", {
-    message: `The model ${model.model} has been added successfully`,
+  return res.json({
+    successMessage: `The model ${model.model} has been added successfully`,
     name: brandName,
-    id: brand._id.toString()
+    id: brand._id.toString(),
   });
 });
 
@@ -208,12 +206,12 @@ router.get("/detalle/:id/edit", async (req, res) => {
   }
 
   const brand = await carsCollection.findOne({
-    _id: new ObjectId(req.params.id)
+    _id: new ObjectId(req.params.id),
   });
 
   if (!brand) {
     return res.status(404).render("errorPage", {
-      error: "Brand not found"
+      error: "Brand not found",
     });
   }
 
@@ -239,33 +237,27 @@ router.get("/detalle/:id/edit", async (req, res) => {
 
     isLowCost: brand.segment === "lowCost",
     isMidRange: brand.segment === "midRange",
-    isLuxury: brand.segment === "luxury"
+    isLuxury: brand.segment === "luxury",
   });
 });
-
 
 // Update brand
 router.post("/detalle/:id/edit", upload.single("bImage"), async (req, res) => {
-  
-  const result = await setters.setBrandUpdate(req.params.id, req.body, req.file);
+  const result = await setters.setBrandUpdate(
+    req.params.id,
+    req.body,
+    req.file,
+  );
   if (result.redirect) return res.redirect(result.redirect);
-  if (result.error) return res.render("errorPage", {error: result.error});
+  if (result.error) return res.render("errorPage", { error: result.error });
 
-  return res.render("success", {
-    message: result.message,
-    name: result.name,
-    id: result.id
-  });
+  return res.json({successMessage: "Editado correctamente"});
 });
-
 
 //Edit model page
 
 router.get("/detalle/:brandId/model/:modelId/edit", async (req, res) => {
-  const result = await getEditModelData(
-    req.params.brandId,
-    req.params.modelId
-  );
+  const result = await getEditModelData(req.params.brandId, req.params.modelId);
 
   if (result.redirect) {
     return res.redirect(result.redirect);
@@ -274,40 +266,43 @@ router.get("/detalle/:brandId/model/:modelId/edit", async (req, res) => {
   res.render("formEditorModel", result);
 });
 //Update model
-router.post("/detalle/:brandId/model/:modelId/edit", upload.single("image"), async (req, res) => {
-  const result = 
-  await setters.setModelUpdate(req.params.brandId, req.params.modelId, req.body, req.file);
+router.post(
+  "/detalle/:brandId/model/:modelId/edit",
+  upload.single("image"),
+  async (req, res) => {
+    const result = await setters.setModelUpdate(
+      req.params.brandId,
+      req.params.modelId,
+      req.body,
+      req.file,
+    );
 
-  if (result.redirect) return res.redirect(result.redirect);
-  if (result.error) return res.render("errorPage", { error: result.error });
+    if (result.redirect) return res.redirect(result.redirect);
+    if (result.error) return res.render("errorPage", { error: result.error });
 
-  return res.render("success", {
-    message: result.message,
-    name: result.name,
-    id: result.id
-  });
-});
+    return res.json({successMessage: "Editado correctamente"});
+  },
+);
 
 router.post("/detalle/:id/delete", async (req, res) => {
   const result = await setters.setBrandDelete(req.params.id);
 
-  return res.render("success", {
-    message: result.message,
-    deletedOk: result.deletedOk
-  });
+  return res.json({message: result.message, deletedOk: result.deletedOk})
 });
 
 // Delete model
 router.post("/detalle/:brandId/model/:modelId/delete", async (req, res) => {
-  const result = await setters.modelDelete(req.params.brandId, req.params.modelId);
+  const result = await setters.modelDelete(
+    req.params.brandId,
+    req.params.modelId,
+  );
 
-  if (result.redirect) {
+  if (result.redirect) 
     return res.redirect(result.redirect);
-  }
+  
+  return res.json({message: result.message, name: result.name, id: result.id})
+});
 
-  return res.render("success", {
-    message: result.message,
-    name: result.name,
-    id: result.id,
-  });
+router.post("/processData", upload.single("image"), async (req, res) => {
+  res.json({message: "Hola mundo"});
 });
