@@ -89,14 +89,14 @@
           action="{{formAction}}"
           id="formCreator"
           enctype="multipart/form-data"
-          method="post">
+          method="post" onsubmit="validateFormBrand(event)">
 
           <!-- Brand name and foundation date -->
           <div class="row g-3 mt-1">
 
             <div class="col-12 col-md-6" id="brandDiv">
 
-              <div class="mb-3">
+              <div class="mb-3" id="nameDiv">
 
                 <label
                   class="form-label text-white small text-uppercase fw-bold mb-2"
@@ -109,9 +109,10 @@
                   class="form-control"
                   id="brand"
                   placeholder="Name of brand"
-                  name="bName"
+                  name="bName" required
+                  oninput="validateFormBrand(this.value)"
                   value="{{name}}">
-
+                
               </div>
 
             </div>
@@ -130,7 +131,8 @@
                   type="date"
                   class="form-control"
                   id="year"
-                  name="bYear"
+                  name="bYear" required
+                  oninput="validateFormBrand()"
                   value="{{year}}">
 
               </div>
@@ -157,7 +159,8 @@
                   class="form-control"
                   id="country"
                   placeholder="Country"
-                  name="bCountry"
+                  oninput="validateFormBrand()"
+                  name="bCountry" required
                   value="{{country}}">
 
               </div>
@@ -183,7 +186,7 @@
                       type="radio"
                       name="stars"
                       id="rate1"
-                      value="1"
+                      value="1" required
                       {{#rate1}}checked{{/rate1}}>
 
                     <label
@@ -201,7 +204,8 @@
                       type="radio"
                       name="stars"
                       id="rate2"
-                      value="2"
+                      value="2" required
+                      oninput="validateFormBrand()"
                       {{#rate2}}checked{{/rate2}}>
 
                     <label
@@ -219,7 +223,8 @@
                       type="radio"
                       name="stars"
                       id="rate3"
-                      value="3"
+                      oninput="validateFormBrand()"
+                      value="3" required
                       {{#rate3}}checked{{/rate3}}>
 
                     <label
@@ -237,6 +242,7 @@
                       type="radio"
                       name="stars"
                       id="rate4"
+                      oninput="validateFormBrand()"
                       value="4"
                       {{#rate4}}checked{{/rate4}}>
 
@@ -255,6 +261,7 @@
                       type="radio"
                       name="stars"
                       id="rate5"
+                      oninput="validateFormBrand()"
                       value="5"
                       {{#rate5}}checked{{/rate5}}>
 
@@ -292,7 +299,8 @@
                   id="description"
                   rows="3"
                   placeholder="Enter brand description"
-                  name="bDescription">{{description}}</textarea>
+                  oninput="validateFormBrand()"
+                  name="bDescription" required>{{description}}</textarea>
 
               </div>
 
@@ -336,6 +344,7 @@
                   class="form-control"
                   id="imageFile"
                   name="bImage"
+                  oninput="validateFormBrand()"
                   accept="image/*">
 
               </div>
@@ -426,3 +435,4 @@
 </body>
 
 </html>
+<script src="validator.js"></script>

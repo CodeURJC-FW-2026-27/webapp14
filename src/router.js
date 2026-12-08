@@ -111,22 +111,20 @@ router.get("/detalle/:id", async (req, res) => {
 // Route to create a new element/brand
 router.post("/createElement", upload.single("bImage"), async (req, res) => {
   const CarsCollection = db.collection("cars");
-  // 1. Ejecutar validaciones de negocio
   const validationError = await validateBrandData(req.body, req.file);
-  if (validationError) {
-    return res.render("errorPage", { error: validationError });
-  }
 
-  // 2. Crear objeto e insertar en base de datos
+  if (!validationError.valid) {
+    res.json(validationError);
+  }else{
+    // 2. Crear objeto e insertar en base de datos
   const brand = creator.createBrand(req);
   console.log(brand);
   const result = await CarsCollection.insertOne(brand);
 
-  return res.render("success", {
-    message: `The brand ${brand.name} has been created successfully`,
-    name: brand.name,
-    id: result.insertedId.toString(),
-  });
+  res.json(validationError);
+
+}
+
 });
 
 router.post("/detalle", upload.single("image"), async (req, res) => {
@@ -306,4 +304,18 @@ router.post("/detalle/:brandId/model/:modelId/delete", async (req, res) => {
     name: result.name,
     id: result.id,
   });
+});
+
+router.post("/upload_image", upload.single("bImage"), (req, res) => {
+ let response = { valid: false, message: "" };
+
+
+ if (req.file) {
+ filename = req.file.filename;
+ response.valid = true;
+ response.message = `The image ${filename} has been uploaded`;
+ } else {
+ response.message = "File not found!";
+ }
+ res.json(response);
 });
