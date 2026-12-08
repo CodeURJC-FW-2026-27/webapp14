@@ -96,7 +96,7 @@
 
             <div class="col-12 col-md-6" id="brandDiv">
 
-              <div class="mb-3" id="nameDiv">
+              <div class="mb-3">
 
                 <label
                   class="form-label text-white small text-uppercase fw-bold mb-2"
@@ -110,14 +110,14 @@
                   id="brand"
                   placeholder="Name of brand"
                   name="bName" required
-                  oninput="validateFormBrand(this.value)"
+                  oninput="validateFormBrand(event)"
                   value="{{name}}">
                 
               </div>
-
+            <div id="nameDiv" class="mt-2"></div>
             </div>
 
-            <div class="col-12 col-md-6" id="yearDiv">
+            <div class="col-12 col-md-6" >
 
               <div class="mb-3">
 
@@ -132,9 +132,9 @@
                   class="form-control"
                   id="year"
                   name="bYear" required
-                  oninput="validateFormBrand()"
+                  oninput="validateFormBrand(event)"
                   value="{{year}}">
-
+                <div id="yearDiv" class="mt-2"></div>
               </div>
 
             </div>
@@ -144,7 +144,7 @@
           <!-- Country and rating -->
           <div class="row g-3 mt-1">
 
-            <div class="col-12 col-md-6" id="countryDiv">
+            <div class="col-12 col-md-6" >
 
               <div class="mb-3">
 
@@ -159,15 +159,15 @@
                   class="form-control"
                   id="country"
                   placeholder="Country"
-                  oninput="validateFormBrand()"
+                  oninput="validateFormBrand(event)"
                   name="bCountry" required
                   value="{{country}}">
-
+                <div id="countryDiv" class="mt-2"></div>
               </div>
 
             </div>
 
-            <div class="col-12 col-md-6" id="ratingDiv">
+            <div class="col-12 col-md-6" >
 
               <div class="mb-3 d-flex flex-column justify-content-center">
 
@@ -186,6 +186,7 @@
                       type="radio"
                       name="stars"
                       id="rate1"
+                      onchange="validateFormBrand(event)"
                       value="1" required
                       {{#rate1}}checked{{/rate1}}>
 
@@ -205,7 +206,7 @@
                       name="stars"
                       id="rate2"
                       value="2" required
-                      oninput="validateFormBrand()"
+                      oninput="validateFormBrand(event)"
                       {{#rate2}}checked{{/rate2}}>
 
                     <label
@@ -223,7 +224,7 @@
                       type="radio"
                       name="stars"
                       id="rate3"
-                      oninput="validateFormBrand()"
+                      oninput="validateFormBrand(event)"
                       value="3" required
                       {{#rate3}}checked{{/rate3}}>
 
@@ -242,7 +243,7 @@
                       type="radio"
                       name="stars"
                       id="rate4"
-                      oninput="validateFormBrand()"
+                      oninput="validateFormBrand(event)"
                       value="4"
                       {{#rate4}}checked{{/rate4}}>
 
@@ -261,7 +262,7 @@
                       type="radio"
                       name="stars"
                       id="rate5"
-                      oninput="validateFormBrand()"
+                      oninput="validateFormBrand(event)"
                       value="5"
                       {{#rate5}}checked{{/rate5}}>
 
@@ -271,8 +272,9 @@
                       5
                     </label>
 
-                  </div>
 
+                  </div>
+                  <div id="ratingDiv" class="mt-2"></div>
                 </div>
 
               </div>
@@ -284,7 +286,7 @@
           <!-- Description -->
           <div class="row g-3 mt-1">
 
-            <div class="col-12" id="descriptionDiv">
+            <div class="col-12" >
 
               <div class="mb-3">
 
@@ -299,8 +301,10 @@
                   id="description"
                   rows="3"
                   placeholder="Enter brand description"
-                  oninput="validateFormBrand()"
+                  oninput="validateFormBrand(event)"
                   name="bDescription" required>{{description}}</textarea>
+
+                  <div id="descriptionDiv" class="mt-2"></div>
 
               </div>
 
@@ -311,7 +315,7 @@
           <!-- Image and segment -->
           <div class="row g-3 mt-1">
 
-            <div class="col-12 col-md-6" id="imageDiv">
+            <div class="col-12 col-md-6">
 
               <div class="mb-3">
 
@@ -344,14 +348,14 @@
                   class="form-control"
                   id="imageFile"
                   name="bImage"
-                  oninput="validateFormBrand()"
+                  oninput="validateFormBrand(event)"
                   accept="image/*">
-
+                  <div id="imageDiv" class="mt-2"></div>
               </div>
 
             </div>
 
-            <div class="col-12 col-md-6" id="segmentDiv">
+            <div class="col-12 col-md-6">
 
               <div class="mb-3">
 
@@ -364,6 +368,7 @@
                 <select
                   class="form-select"
                   name="segment"
+                  onchange="validateFormBrand(event)"
                   id="segment">
 
                   <option
@@ -394,7 +399,7 @@
                 </select>
 
               </div>
-
+              <div id="segmentDiv" class="mt-2"></div>
             </div>
 
           </div>
