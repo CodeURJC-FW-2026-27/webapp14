@@ -1,15 +1,17 @@
-<!-- Modal único reutilizado -->
+<!-- Modal -->
 <div class="modal fade" id="exampleModal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
   <div class="modal-dialog">
-    <div class="modal-content bg-dark text-white border-secondary shadow">
-      <div class="modal-header border-secondary">
-        <h5 class="modal-title fs-4 fw-bold text-capitalize m-0" id="exampleModalLabel">Confirmar borrado</h5>
-        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title text-black" id="exampleModalLabel">Modal title</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
       </div>
-      <div class="modal-body" id="modalBody"></div>
-      <div class="modal-footer border-secondary" id="modalFooter">
-        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
-        <button type="button" class="btn btn-danger" id="modalConfirmBtn" onclick="setDelete()">Delete</button>
+      <div class="modal-body text-black" id="exampleModalBody">
+        Hola mundo
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+        <div id="newButton"></div>
       </div>
     </div>
   </div>

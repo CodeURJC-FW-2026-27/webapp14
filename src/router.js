@@ -96,6 +96,7 @@ router.get("/detalle/:id", async (req, res) => {
     brandId: brand._id.toString(),
     modelId: car._id.toString(),
   }));
+  
 
   res.render("detalle", {
     id: brand._id.toString(),
@@ -286,8 +287,8 @@ router.post(
 
 router.post("/detalle/:id/delete", async (req, res) => {
   const result = await setters.setBrandDelete(req.params.id);
-
-  return res.json({message: result.message, deletedOk: result.deletedOk})
+  if (result.deletedOk === true)
+    return res.json({message: result.message, deletedOk: result.deletedOk})
 });
 
 // Delete model
@@ -295,11 +296,7 @@ router.post("/detalle/:brandId/model/:modelId/delete", async (req, res) => {
   const result = await setters.modelDelete(
     req.params.brandId,
     req.params.modelId,
-  );
-
-  if (result.redirect) 
-    return res.redirect(result.redirect);
-  
+  );  
   return res.json({message: result.message, name: result.name, id: result.id})
 });
 

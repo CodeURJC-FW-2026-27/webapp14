@@ -1,83 +1,41 @@
-let currentConfig = null;
+function addButton(typeButton, route) {
+  const titleButton = document.getElementById("exampleModalLabel");
+  const bodyButton = document.getElementById("exampleModalBody");
+  const newButton = document.getElementById("newButton");
 
-function showModal(id, model, type) {
-  const types = {
-    brand: {
-      title: "Borrar marca",
-      infoUrl: `/detalle?id=${id}&type=brand`,
-      deleteUrl: `/detalle/${id}/delete`,
-      text: "¿Estás seguro de que quieres borrar esta marca y todos sus modelos?",
-      onSuccess: () => {
-        window.location.href = "/";
-      }
-    },
-    model: {
-      title: "Borrar modelo",
-      infoUrl: `/detalle?id=${id}&model=${model}&type=model`,
-      deleteUrl: `/detalle/${id}/model/${model}/delete`,
-      text: "¿Estás seguro de que quieres borrar este modelo?",
-      onSuccess: () => {
-        window.location.reload();
-      }
-    }
-  };
-
-  currentConfig = types[type];
-  if (!currentConfig) return;
-
-  const modalShow = document.getElementById("exampleModal");
-  const title = document.getElementById("exampleModalLabel");
-  const modalBody = document.getElementById("modalBody");
-  const modalFooter = document.getElementById("modalFooter");
-
-  const dialog = modalShow?.querySelector(".modal-dialog");
-  if (dialog) {
-    dialog.className = "modal-dialog";
-  }
-
-  if (title) {
-    title.textContent = currentConfig.title;
-  }
-
-  if (modalBody) {
-    modalBody.innerHTML = `<p class="mb-0">${currentConfig.text}</p>`;
-  }
-
-  if (modalFooter) {
-    modalFooter.classList.remove("d-none");
-    modalFooter.innerHTML = `
-      <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
-      <button type="button" class="btn btn-danger" id="modalConfirmBtn" onclick="setDelete()">Delete</button>
-    `;
-  }
-
-  bootstrap.Modal.getOrCreateInstance(modalShow).show();
+  if (typeButton === "marcaDelete") {
+    titleButton.textContent = "Confirmar eliminación de marca";
+    bodyButton.textContent = "¿Estás seguro de que quieres eliminar esta marca?";
+    newButton.innerHTML = `
+    <button type="button" id="confirmButton" class="btn btn-danger"
+            onclick="setDelete('${route}')">Delete Brand</button>
+  `;
+  } else if (typeButton === "marcaEdit") {
+    titleButton.textContent = "Confirmar edición";
+    bodyButton.textContent = "¿Estás seguro de que quieres editarlo?";
+  } else if (typeButton === "modelDelete") {
+    titleButton.textContent = "Confirmar eliminación de modelo";
+    newButton.innerHTML = `
+    <button type="button" id="confirmButton" class="btn btn-danger"
+            onclick="setDelete('${route}')">Delete Model</button>
+  `;
+    bodyButton.textContent = "¿Estás seguro de que quieres eliminar este modelo?";
+  }else if (typeButton === "modelEdit") {
+    titleButton.textContent = "Confirmar edición de modelo";
+    bodyButton.textContent = "¿Estás seguro de que quieres editar este modelo?";
+  }  
 }
 
-async function setDelete() {
-  if (!currentConfig) return;
+async function setDelete(route) {
+  try {
+    const response = await fetch(route, { method: "POST" });
+    const info = await response.json();
 
-  const modalBody = document.getElementById("modalBody");
-  const modalInstance = bootstrap.Modal.getOrCreateInstance(document.getElementById("exampleModal"));
-
-  const deleteResponse = await fetch(currentConfig.deleteUrl, {
-    method: "POST",
-    headers: {
-      "Content-Type": "application/json"
-    }
-  });
-
-  const result = await deleteResponse.json();
-
-  if (result.deletedOk === false) {
-    if (modalBody) {
-      modalBody.innerHTML = `<p class="text-danger mb-0">${result.message}</p>`;
-    }
-    return;
+      window.location.href = "/";
+      alert(info.message);
+  } catch (error) {
+    console.error("No se pudo completar la acción:", error);
   }
-
-  modalInstance.hide();
-  currentConfig.onSuccess(result);
 }
 
 function showForm() {
