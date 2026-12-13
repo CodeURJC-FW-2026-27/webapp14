@@ -112,6 +112,34 @@ router.get("/detalle/:id", async (req, res) => {
   });
 });
 
+router.get("/api/detalle/:id", async (req, res) => {
+  const carsCollection = db.collection("cars");
+  const brand = await carsCollection.findOne({ _id: new ObjectId(req.params.id) });
+
+  if (!brand) {
+    return res.status(404).json({ error: "Marca no encontrada" });
+  }
+
+  const cars = (brand.cars || []).map((car) => ({
+    ...car,
+    brandId: brand._id.toString(),
+    modelId: car._id.toString(),
+  }));
+
+  res.json({
+    id: brand._id.toString(),
+    name: brand.name,
+    img: brand.img,
+    country: brand.country,
+    year: brand.year,
+    rating: brand.rating,
+    description: brand.description || "No disponible",
+    segment: brand.segment,
+    modelsCount: cars.length,
+    cars,
+  });
+});
+
 // Route to create a new element/brand
 router.post("/createElement", upload.single("bImage"), async (req, res) => {
   const CarsCollection = db.collection("cars");
@@ -297,6 +325,7 @@ router.post("/detalle/:brandId/model/:modelId/delete", async (req, res) => {
     req.params.brandId,
     req.params.modelId,
   );  
+  
   return res.json({message: result.message, name: result.name, id: result.id})
 });
 

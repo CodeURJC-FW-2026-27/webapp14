@@ -142,7 +142,7 @@ export async function modelDelete(brandId, modelId) {
   );
 
   return {
-    message: `The model ${model.brand} ${model.model} has been deleted`,
+    message: `The model ${brand.name} has been deleted`,
     name: brand.name,
     id: brandId,
   };
