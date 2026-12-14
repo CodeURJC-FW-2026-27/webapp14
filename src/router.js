@@ -330,5 +330,61 @@ router.post("/detalle/:brandId/model/:modelId/delete", async (req, res) => {
 });
 
 router.post("/processData", upload.single("image"), async (req, res) => {
-  res.json({message: "Hola mundo"});
+  try {
+    const carsCollection = db.collection("cars");
+    const brandId = req.query.brandId || req.body.brandId;
+
+    if (!brandId || !ObjectId.isValid(brandId)) {
+      return res.status(400).json({
+        ok: false,
+        error: "ID de marca no válido.",
+      });
+    }
+
+    const brand = await carsCollection.findOne({ _id: new ObjectId(brandId) });
+    if (!brand) {
+      return res.status(404).json({
+        ok: false,
+        error: "No se encuentra ninguna marca.",
+      });
+    }
+
+    const validationError = await validateModelData(
+      carsCollection,
+      req.body,
+      brand._id,
+      null,
+      req.file,
+    );
+
+    if (validationError) {
+      return res.status(400).json({
+        ok: false,
+        error: validationError,
+      });
+    }
+
+    const model = creator.createModel(req);
+
+    await carsCollection.updateOne(
+      { _id: brand._id },
+      { $push: { cars: model } },
+    );
+
+    return res.json({
+      ok: true,
+      message: `The model ${model.model} has been added successfully`,
+      model: {
+        ...model,
+        brandId: brand._id.toString(),
+        modelId: model._id ? model._id.toString() : undefined,
+      },
+    });
+  } catch (err) {
+    console.error("Error en /processData:", err);
+    return res.status(500).json({
+      ok: false,
+      error: err.message || "Error interno del servidor.",
+    });
+  }
 });

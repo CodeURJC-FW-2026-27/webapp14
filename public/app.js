@@ -121,7 +121,7 @@ async function setDelete(typeButton, route, id) {
   bootstrap.Modal.getInstance(modalEl)?.hide();
 }
 
-function showForm() {
+function addModel() {
   const modalEl = document.getElementById("exampleModal");
   const label = document.getElementById("exampleModalLabel");
   const modalBody = document.getElementById("modalBody");
@@ -151,19 +151,45 @@ function showForm() {
 async function checkData(event) {
   event.preventDefault();
 
+  const brandId = window.location.pathname.split("/")[2];
   const formData = new FormData(event.target);
+  const errorBox = document.getElementById("formErrorAlert");
+
+  if (errorBox) {
+    errorBox.classList.add("d-none");
+    errorBox.textContent = "";
+  }
+
   setSpinner(true);
-  const response = await fetch("/processData", {
-    method: "POST",
-    body: formData,
-  });
 
-  const result = await response.json();
-  setSpinner(false);
-  addModelContainer.innerHTML = "";
+  try {
+    const response = await fetch(`/processData?brandId=${encodeURIComponent(brandId)}`, {
+      method: "POST",
+      body: formData,
+    });
+
+    const result = await response.json();
+
+    if (!response.ok || !result.ok) {
+      if (errorBox) {
+        errorBox.textContent = result.error || "Error al validar los datos";
+        errorBox.classList.remove("d-none");
+      }
+      return;
+    }
+
+    document.getElementById("addModelContainer").innerHTML = "";
+    await loadBrand();
+  } catch (err) {
+    if (errorBox) {
+      errorBox.textContent = err.message || "No se pudo conectar con el servidor";
+      errorBox.classList.remove("d-none");
+    }
+  } finally {
+    setSpinner(false);
+  }
 }
-
-function addModel() {
+function showForm() {
   const addModelContainer = document.getElementById("addModelContainer");
   addModelContainer.innerHTML = `
 <div class="position-fixed top-0 start-0 w-100 h-100 d-flex overflow-auto p-3"
@@ -171,6 +197,7 @@ function addModel() {
   <div class="card bg-dark border-secondary text-white m-auto p-4 w-100 shadow-lg"
        style="max-width: 1100px;">
     <h2 class="text-white text-center mb-4">Model Creation Section</h2>
+    <div id="formErrorAlert" class="alert alert-danger d-none" role="alert"></div>
 
     <form onsubmit="checkData(event)" id="formCreator" enctype="multipart/form-data">
       <div class="row g-3">
