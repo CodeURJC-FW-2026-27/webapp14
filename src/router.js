@@ -4,7 +4,7 @@ import { ObjectId } from "mongodb";
 import * as fPag from "./filtersAndPagination.js";
 import * as creator from "./creatorBrands.js";
 import * as setters from "./update.js";
-import { db, carsCollection } from "./db.js";
+import { carsCollection } from "./db.js";
 import { cargarJson } from "./load_data.js";
 import { validateBrandData, nameValidator } from "./brandValidator.js";
 import { validateModelData } from "./modelValidator.js";
@@ -109,13 +109,11 @@ router.get("/detalle/:id", async (req, res) => {
 
 // Route to create a new element/brand
 router.post("/createElement", upload.single("bImage"), async (req, res) => {
-    const cars = db.collection("cars");
     const errors = await validateBrandData(req.body, req.file);
 
     if (!errors.valid) {
         return res.json(errors);
     }
-  const CarsCollection = db.collection("cars");
   // it validates the data
   const validationError = await validateBrandData(req.body, req.file);
   if (validationError) {
@@ -123,9 +121,8 @@ router.post("/createElement", upload.single("bImage"), async (req, res) => {
   }
 
   // 2. it sends it to the databas
-
     const brand = creator.createBrand(req);
-    const result = await cars.insertOne(brand);
+    const result = await carsCollection.insertOne(brand);
 
     res.json({
         valid: true,
@@ -269,7 +266,7 @@ router.post(
 router.post("/detalle/:id/delete", async (req, res) => {
   const result = await setters.setBrandDelete(req.params.id);
   if (result.deletedOk === true)
-    return res.json({ message: result.message, deletedOk: result.deletedOk });
+    return res.json({ ok: true, message: result.message, deletedOk: result.deletedOk });
 });
 
 // Delete model
@@ -280,6 +277,7 @@ router.post("/detalle/:brandId/model/:modelId/delete", async (req, res) => {
   );
 
   return res.json({
+    ok: true,
     message: result.message,
     name: result.name,
     id: result.id,

@@ -37,12 +37,13 @@ async function setDelete(typeButton, route, id) {
 
   const data = await response.json();
 
-  if (!data.ok) return;
+  if (!response.ok || !data.ok) return;
 
   if (typeButton === "marcaDelete") {
     window.location.href = "/";
     return;
   }
+  console.log(data);
   const carDelete = document.getElementById(`car-${id}`);
   carDelete.remove();
   if (data.modelsCount === 0) {
