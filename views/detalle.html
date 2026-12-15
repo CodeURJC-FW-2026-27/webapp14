@@ -82,7 +82,7 @@
                 <a href="/detalle/{{id}}/edit" class="btn btn-sm btn-warning text-dark fw-bold">
                   <i class="fas fa-edit me-1"></i>Edit
                 </a>
-                <button type="button" data-bs-toggle="modal" data-bs-target="#exampleModal" onclick="addButton(`marcaDelete`, `/detalle/{{id}}/delete`)"
+                <button type="button" data-bs-toggle="modal" data-bs-target="#exampleModal" onclick="addButton(`marcaDelete`, `/detalle/{{id}}/delete`, `{{id}}`)"
                   class="btn btn-sm btn-outline-danger fw-bold">
                   <i class="fas fa-trash me-1"></i>Delete
                 </button>
@@ -101,11 +101,16 @@
         </button>
       </div>
 
-      <div id="carContainer" class="row g-4"></div>
+      {{>carCard}}
+      <div class="col-12">
+                    <div id="noCars" class="text-white-50 text-center py-4 mb-0"></div>
+
+    </div>
+
     </section>
 
   </main>
-  <div id="addModelContainer"></div>
+  {{> addModel}}
   {{> modal}}
   {{> spinner}}
   {{> footer}}

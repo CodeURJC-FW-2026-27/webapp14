@@ -4,7 +4,7 @@ import { ObjectId } from "mongodb";
 import * as fPag from "./filtersAndPagination.js";
 import * as creator from "./creatorBrands.js";
 import * as setters from "./update.js";
-import { db } from "./db.js";
+import { db, carsCollection } from "./db.js";
 import { cargarJson } from "./load_data.js";
 import { validateBrandData } from "./brandValidator.js";
 import { validateModelData } from "./modelValidator.js";
@@ -43,24 +43,22 @@ const upload = multer({ storage: storage });
 // Home route: Displays the brands
 
 router.get("/", async (req, res) => {
-  const carsCollection = db.collection("cars");
 
   const brandCars = await carsCollection
     .find()
     .sort({ _id: 1 })
     .limit(6)
     .toArray();
-  const uniqueCountries = await db.collection("cars").distinct("country");
+  const uniqueCountries = await carsCollection.distinct("country");
 
   res.render("index", {
-    brandCars: brandCars,
+    brandCars,
     uniqueCountries,
   });
 });
 
 router.get("/MoreBrands", async (req, res) => {
-  const carsCollection = db.collection("cars");
-  const skipped = parseInt(req.query.skipped);
+  const skipped = Number.parseInt(req.query.skipped);
 
   const newBrandCars = await carsCollection
     .find()
@@ -88,52 +86,29 @@ router.get("/createElement", (req, res) => {
 
 // Detail route
 router.get("/detalle/:id", async (req, res) => {
-  const carsCollection = db.collection("cars");
-  const brand = await carsCollection.findOne({
-    _id: new ObjectId(req.params.id),
-  });
+  const brand = await carsCollection.findOne({_id: new ObjectId(req.params.id)});
 
   if (!brand) {
     return res.redirect("/");
   }
-
-  const Cars = (brand.cars || []).map((car) => ({
-    ...car,
-    brandId: brand._id.toString(),
-    modelId: car._id.toString(),
-  }));
-
+  const brandId = brand._id.toString();
+  let cars = [];
+  const modelCars = brand.cars;
+  console.log(modelCars);
+  for (const model of modelCars) {
+    const modelId = model._id.toString();
+    cars.push({...model, brandId, modelId,});
+  }
   res.render("detalle", {
-    ...brand, // it takes all of the parameters of brand
-    id: brand._id.toString(),
-    modelsCount: Cars.length,
-    Cars,
-  });
-});
-
-router.get("/api/detalle/:id", async (req, res) => {
-  const carsCollection = db.collection("cars");
-  const brand = await carsCollection.findOne({
-    _id: new ObjectId(req.params.id),
-  });
-
-  const cars = (brand.cars || []).map((car) => ({
-    ...car,
-    brandId: brand._id.toString(),
-    modelId: car._id.toString(),
-  }));
-
-  res.json({
-    ...brand, // it takes all of the parameters of brand
-    id: brand._id.toString(),
+    ...brand, // it takes all of thew parameters of brand
+    id: brandId,
     modelsCount: cars.length,
-    cars,
+    cars
   });
 });
 
 // Route to create a new element/brand
 router.post("/createElement", upload.single("bImage"), async (req, res) => {
-  const CarsCollection = db.collection("cars");
   // it validates the data
   const validationError = await validateBrandData(req.body, req.file);
   if (validationError) {
@@ -142,8 +117,7 @@ router.post("/createElement", upload.single("bImage"), async (req, res) => {
 
   // 2. it sends it to the database
   const brand = creator.createBrand(req);
-  console.log(brand);
-  const result = await CarsCollection.insertOne(brand);
+  const result = await carsCollection.insertOne(brand);
 
   return res.render("success", {
     message: `The brand ${brand.name} has been created successfully`,
@@ -153,7 +127,6 @@ router.post("/createElement", upload.single("bImage"), async (req, res) => {
 });
 
 router.post("/detalle", upload.single("image"), async (req, res) => {
-  const carsCollection = db.collection("cars");
   const brand = await carsCollection.findOne({ name: req.query.name });
 
   if (!brand) {
@@ -185,7 +158,7 @@ router.post("/detalle", upload.single("image"), async (req, res) => {
 });
 
 router.get("/search", async (req, res) => {
-  const allCars = await db.collection("cars").find().toArray();
+  const allCars = await carsCollection.find().toArray();
   const results = fPag.filterCars(allCars, req.query);
 
   const queryParams = new URLSearchParams(req.query);
@@ -202,8 +175,8 @@ router.get("/search", async (req, res) => {
 });
 
 router.get("/detalle/:id/edit", async (req, res) => {
-  const { id } = req.params;
-  const brand = await db.collection("cars").findOne({ _id: new ObjectId(id) });
+  const id  = req.params.id;
+  const brand = await carsCollection.findOne({ _id: new ObjectId(id) });
 
   const viewData = {
     pageTitle: "Brand Editor",
@@ -291,29 +264,22 @@ router.post("/detalle/:brandId/model/:modelId/delete", async (req, res) => {
     message: result.message,
     name: result.name,
     id: result.id,
+    modelsCount: result.modelsCount - 1
   });  
   
 });
 
-router.post("/processData", upload.single("image"), async (req, res) => {
-  try {
-    const carsCollection = db.collection("cars");
-    const brandId = req.query.brandId || req.body.brandId;
+router.post("/processData/:id", upload.single("image"), async (req, res) => {
 
-    if (!brandId || !ObjectId.isValid(brandId)) {
-      return res.status(400).json({
-        ok: false,
-        error: "ID de marca no válido.",
-      });
-    }
+    const id = req.params.id;
 
-    const brand = await carsCollection.findOne({ _id: new ObjectId(brandId) });
-    if (!brand) {
-      return res.status(404).json({
-        ok: false,
-        error: "No se encuentra ninguna marca.",
-      });
-    }
+    if (!id) 
+      return res.status(400).json({ok: false,error: "ID de marca no válido."});
+    
+    const brand = await carsCollection.findOne({ _id: new ObjectId(id) });
+    if (!brand)
+      return res.status(404).json({ok: false,error: "No se encuentra ninguna marca."});
+    
 
     const validationError = await validateModelData(
       carsCollection,
@@ -346,12 +312,5 @@ router.post("/processData", upload.single("image"), async (req, res) => {
         modelId: model._id ? model._id.toString() : undefined,
       },
     });
-  } catch (err) {
-    console.error("Error en /processData:", err);
-    return res.status(500).json({
-      ok: false,
-      error: err.message || "Error interno del servidor.",
-    });
-  }
 });
 
