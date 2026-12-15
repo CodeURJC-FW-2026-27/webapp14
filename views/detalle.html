@@ -96,76 +96,19 @@
     <section>
       <div class="d-flex justify-content-between align-items-center mb-4">
         <h3 class="h4 mb-0">Models</h3>
-        <button onclick="showForm()" class="btn btn-success btn-sm">
+        <button type="button" onclick="showForm()" class="btn btn-success btn-sm">
           <i class="fas fa-plus me-1"></i>add Model
         </button>
       </div>
 
-      <div class="row g-4">
-        {{#Cars}}
-        <div class="col-12 col-md-6 col-lg-4">
-          <div class="card bg-dark text-white border-secondary h-100 shadow-sm">
-            <img src="/uploads/img/{{image}}" class="card-img-top" alt="{{model}}"
-              style="height: 200px; object-fit: cover" />
-            <div class="card-body">
-              <div class="d-flex justify-content-between align-items-start mb-2">
-                <h4 class="h5 card-title mb-0">{{model}}</h4>
-                <span class="badge bg-info text-dark">{{year}}</span>
-              </div>
-              <p class="text-white-50 small mb-2">
-                Plate: <strong>{{plate}}</strong>
-              </p>
-              <div class="mb-3">
-                <h1 class="h5 text-white mb-0" style="font-size: x-large">
-                  <strong>{{price}}</strong>
-                </h1>
-                <span class="discount">{{originalPrice}}</span>
-                <span class="small bg-warning badge">-{{discount}}%</span>
-              </div>
-              <div class="mb-3">
-                <span class="badge bg-info">{{condition}}</span>
-                <span class="badge bg-primary text-end">Financing options: {{financingOptions}}</span>
-              </div>
-              <ul class="list-unstyled small text-white-50 mb-0">
-                <li class="mb-1">
-                  <i class="fas fa-tachometer-alt me-2 text-white"></i><strong>Km:</strong> {{km}}
-                </li>
-                <li class="mb-1">
-                  <i class="fas fa-bolt me-2 text-white"></i><strong>Horsepower:</strong> {{horsepower}}
-                </li>
-                <li class="mb-1">
-                  <i class="fas fa-gas-pump me-2 text-white"></i><strong>Motor:</strong> {{motor}}
-                </li>
-                <li class="mb-1">
-                  <i class="fas fa-cog me-2 text-white"></i><strong>Gearbox:</strong> {{gearbox}}
-                </li>
-                <li class="mb-1">
-                  <i class="fas fa-door-closed me-2 text-white"></i><strong>Doors:</strong> {{doors}}
-                </li>
-              </ul>
-            </div>
-            <div class="card-footer border-secondary bg-transparent d-flex justify-content-between">
-              <button type="button" data-bs-toggle="modal" data-bs-target="#exampleModal"         
-              onclick="addButton('modelDelete', '/detalle/{{brandId}}/model/{{modelId}}/delete')"
-                class="btn btn-sm btn-outline-danger">
-                <i class="fas fa-trash"></i>
-              </button>
-              <a href="/detalle/{{brandId}}/model/{{modelId}}/edit" class="btn btn-sm btn-warning text-dark fw-bold">
-                <i class="fas fa-edit me-1"></i>
-                Edit
-              </a>
-            </div>
-          </div>
-        </div>
-        {{/Cars}}
-      </div>
+      <div id="carContainer" class="row g-4"></div>
     </section>
 
-  {{> addModel}}
   </main>
-
-  {{> footer}}
+  <div id="addModelContainer"></div>
   {{> modal}}
+  {{> spinner}}
+  {{> footer}}
 </body>
 
 </html>
