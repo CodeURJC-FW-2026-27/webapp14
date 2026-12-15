@@ -286,12 +286,12 @@ Para realizar búsquedas avanzadas sobre la entidad principal, se dispondrá de 
   * he correguido algunos datos menores para la correcta funcionalidad.
 
 
-### Commits Más Significativos
-- [Commit 1](https://github.com/CodeURJC-FW-2026-27/webapp14/commit/0cdb6807b53db4d565207ed6799389e768ba1eab)
-- [Commit 2](https://github.com/CodeURJC-FW-2026-27/webapp14/commit/01d07848ac2975b5a42f6837828b6c6465e860f6)
-- [Commit 3](https://github.com/CodeURJC-FW-2026-27/webapp14/commit/c1f28cbeb87658366115f6a0b9d9b48b12badf1b)
-- [Commit 4](https://github.com/CodeURJC-FW-2026-27/webapp14/commit/1b216d95f784840a70a3af8ca56cb750a4d4d16e)
-- [Commit 5](https://github.com/CodeURJC-FW-2026-27/webapp14/commit/9ee03ad3c5ee70882970c43b0af77c2f1a11c1f8)
+### Commits Más Significativos (ACTUALIZADO)
+* [Commit 1](https://github.com/CodeURJC-FW-2026-27/webapp14/commit/34762cff0e24bfc181e902bdc92f52f69806fdc9)
+* [Commit 2](https://github.com/CodeURJC-FW-2026-27/webapp14/commit/e061eb2bad5f587e739a000c69b2cd042374f0c5)
+* [Commit 3](https://github.com/CodeURJC-FW-2026-27/webapp14/commit/c65c706c8defd7c8c7a98496fd30f1c00560721e)
+* [Commit 4](https://github.com/CodeURJC-FW-2026-27/webapp14/commit/ba25d46954eb7cd89907b072019143b521a23cf4)
+* [Commit 5](https://github.com/CodeURJC-FW-2026-27/webapp14/commit/4a7bd9fe74764adccad2813a787f6c62c23f2052)
 
 ---
 
