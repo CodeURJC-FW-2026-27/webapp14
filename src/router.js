@@ -291,10 +291,8 @@ router.post("/detalle/:brandId/model/:modelId/delete", async (req, res) => {
     message: result.message,
     name: result.name,
     id: result.id,
-  });
-  );  
+  });  
   
-  return res.json({message: result.message, name: result.name, id: result.id})
 });
 
 router.post("/processData", upload.single("image"), async (req, res) => {

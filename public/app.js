@@ -95,6 +95,7 @@ function addButton(typeButton, route, id) {
 }
 
 async function setDelete(typeButton, route, id) {
+  console.log("Hola");
   document.getElementById(`car-${id}`)?.remove();
 
   const carContainer = document.getElementById("carContainer");
