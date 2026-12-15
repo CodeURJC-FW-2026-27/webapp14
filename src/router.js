@@ -146,10 +146,7 @@ router.post("/createElement", upload.single("bImage"), async (req, res) => {
     return res.render("errorPage", { error: validationError });
   }
 
-  // 2. it sends it to the database
-  const brand = creator.createBrand(req);
-  console.log(brand);
-  const result = await CarsCollection.insertOne(brand);
+  // 2. it sends it to the databas
 
     const brand = creator.createBrand(req);
     const result = await cars.insertOne(brand);

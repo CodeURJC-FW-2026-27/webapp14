@@ -1,6 +1,7 @@
 const spinner = document.getElementById("spinner");
 const addModelContainer = document.getElementById("addModelContainer");
 
+
 function setSpinner(isLoading){
   spinner.classList.toggle("d-none", !isLoading);
 };

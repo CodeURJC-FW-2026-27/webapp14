@@ -1,22 +1,26 @@
-
+const spinner = document.getElementById("spinner");
 const perPage = 6;
 let requestsmade = 1;
 let isLoading = false;
 
-async function loadMoreBrands(){
-    // Stop if a request is already running
-  if (isLoading) return;
-  isLoading = true;
+function setSpinner(isLoading) {
+  spinner.classList.toggle("d-none", !isLoading);
+}
 
-const skipped = requestsmade * perPage;
+async function loadMoreBrands() {
 
-const response = await fetch(`/MoreBrands?skipped=${skipped}`);
+  setSpinner(true);
 
-const newBrands = await response.json();
+  const skipped = requestsmade * perPage;
 
-console.log("Datos recibidos del servidor:", newBrands);
+  const response = await fetch(`/MoreBrands?skipped=${skipped}`);
 
-const rendered = newBrands.map(brand => `
+  const newBrands = await response.json();
+
+  const divOfBrands = await document.getElementById("Brand_Container");
+
+  for (const brand of newBrands) {
+    divOfBrands.innerHTML += `
       <div class="col-12 col-sm-6 col-lg-4">
         <div class="card h-100 text-center border-0 shadow-sm py-4">
           <div class="card-body">
@@ -32,21 +36,17 @@ const rendered = newBrands.map(brand => `
           </div>
         </div>
       </div>
-    `).join('');
+    `;
+  }
 
-const divOfBrands = await document.getElementById("Brand_Container");
-
-divOfBrands.innerHTML += rendered;
-
-requestsmade++;
-isLoading = false;
-
-}; 
+  requestsmade++;
+  setSpinner(false);
+}
 
 window.loadMoreBrands = loadMoreBrands;
 
 // makes the page look if its at the end of it
-document.querySelectorAll('[data-infinite-scroll]').forEach(el => {
+document.querySelectorAll("[data-infinite-scroll]").forEach((el) => {
   new IntersectionObserver(([e]) => {
     if (e.isIntersecting) window[el.dataset.infiniteScroll]();
   }).observe(el);
