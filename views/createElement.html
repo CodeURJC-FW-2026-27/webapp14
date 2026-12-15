@@ -85,10 +85,10 @@
                   value="{{name}}">
 
               </div>
-
+              <div id="nameDiv" class="mt-2"></div>
             </div>
 
-            <div class="col-12 col-md-6" id="yearDiv">
+            <div class="col-12 col-md-6">
 
               <div class="mb-3">
 
@@ -107,7 +107,7 @@
           <!-- Country and rating -->
           <div class="row g-3 mt-1">
 
-            <div class="col-12 col-md-6" id="countryDiv">
+            <div class="col-12 col-md-6">
 
               <div class="mb-3">
 
@@ -117,12 +117,12 @@
 
                 <input type="text" class="form-control" id="country" placeholder="Country" name="bCountry"
                   value="{{country}}">
-
+                <div id="countryDiv" class="mt-2"></div>
               </div>
 
             </div>
 
-            <div class="col-12 col-md-6" id="ratingDiv">
+            <div class="col-12 col-md-6">
 
               <div class="mb-3 d-flex flex-column justify-content-center">
 
@@ -186,8 +186,9 @@
                       5
                     </label>
 
-                  </div>
 
+                  </div>
+                  <div id="ratingDiv" class="mt-2"></div>
                 </div>
 
               </div>
@@ -199,7 +200,7 @@
           <!-- Description -->
           <div class="row g-3 mt-1">
 
-            <div class="col-12" id="descriptionDiv">
+            <div class="col-12">
 
               <div class="mb-3">
 
@@ -219,7 +220,7 @@
           <!-- Image and segment -->
           <div class="row g-3 mt-1">
 
-            <div class="col-12 col-md-6" id="imageDiv">
+            <div class="col-12 col-md-6">
 
               <div class="mb-3">
 
@@ -243,12 +244,13 @@
                 {{/isEdit}}
 
                 <input type="file" class="form-control" id="imageFile" name="bImage" accept="image/*">
+                <div id="imageDiv" class="mt-2"></div>
 
               </div>
 
             </div>
 
-            <div class="col-12 col-md-6" id="segmentDiv">
+            <div class="col-12 col-md-6">
 
               <div class="mb-3">
 
@@ -277,7 +279,7 @@
                 </select>
 
               </div>
-
+              <div id="segmentDiv" class="mt-2"></div>
             </div>
 
           </div>
@@ -292,6 +294,7 @@
               </a>
 
               <button type="submit" class="btn btn-primary" id="send">
+                <span id="spinner" class="spinner-border spinner-border-sm d-none"></span>
                 {{submitText}}
               </button>
 
@@ -300,7 +303,24 @@
           </div>
 
         </form>
-
+        <div class="modal fade" id="errorModal" tabindex="-1">
+          <div class="modal-dialog">
+            <div class="modal-content">
+              <div class="modal-header">
+                <h5 class="modal-title">Error</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+              </div>
+              <div class="modal-body" id="errorMessage">
+                There was an error creating the brand.
+              </div>
+              <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
+                  Close
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
       </div>
 
     </section>
@@ -308,7 +328,8 @@
   </main>
 
   {{> footer}}
-
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="validator.js"></script>
 </body>
 
 </html>

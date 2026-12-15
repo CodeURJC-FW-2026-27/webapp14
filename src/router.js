@@ -6,7 +6,7 @@ import * as creator from "./creatorBrands.js";
 import * as setters from "./update.js";
 import { db, carsCollection } from "./db.js";
 import { cargarJson } from "./load_data.js";
-import { validateBrandData } from "./brandValidator.js";
+import { validateBrandData, nameValidator } from "./brandValidator.js";
 import { validateModelData } from "./modelValidator.js";
 import { getEditModelData } from "./getEditData.js";
 
@@ -109,21 +109,40 @@ router.get("/detalle/:id", async (req, res) => {
 
 // Route to create a new element/brand
 router.post("/createElement", upload.single("bImage"), async (req, res) => {
+    const cars = db.collection("cars");
+    const errors = await validateBrandData(req.body, req.file);
+
+    if (!errors.valid) {
+        return res.json(errors);
+    }
+  const CarsCollection = db.collection("cars");
   // it validates the data
   const validationError = await validateBrandData(req.body, req.file);
   if (validationError) {
     return res.render("errorPage", { error: validationError });
   }
 
-  // 2. it sends it to the database
-  const brand = creator.createBrand(req);
-  const result = await carsCollection.insertOne(brand);
+  // 2. it sends it to the databas
 
-  return res.render("success", {
-    message: `The brand ${brand.name} has been created successfully`,
-    name: brand.name,
-    id: result.insertedId.toString(),
-  });
+    const brand = creator.createBrand(req);
+    const result = await cars.insertOne(brand);
+
+    res.json({
+        valid: true,
+        redirect: `/detalle/${result.insertedId}`
+    });
+});
+
+router.get("/validateBrandName", async (req, res) => {
+    const name = (req.query.name || "").trim();
+
+    if (name === "") {
+        return res.json({ exists: false });
+    }
+
+    const brand = await nameValidator(name);
+
+    res.json({ exists: Boolean(brand) });
 });
 
 router.post("/detalle", upload.single("image"), async (req, res) => {

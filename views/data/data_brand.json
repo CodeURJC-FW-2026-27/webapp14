@@ -106,5 +106,59 @@
     "segment": "midRange",
     "img": "toyota.svg",
     "description": "Gigante automotriz japonés fundado en 1937, mundialmente famoso por su fiabilidad, eficiencia e innovación."
+  },
+  {
+    "name": "Renault",
+    "country": "France",
+    "year": "25-02-1899",
+    "rating": "3",
+    "segment": "midRange",
+    "img": "renault.svg",
+    "description": "Histórico fabricante francés fundado en 1899, conocido por sus vehículos versátiles, urbanos y su presencia en competición."
+  },
+  {
+    "name": "Honda",
+    "country": "Japan",
+    "year": "24-09-1948",
+    "rating": "4",
+    "segment": "midRange",
+    "img": "honda.svg",
+    "description": "Fabricante japonés fundado en 1948, reconocido mundialmente por la durabilidad de sus motores e ingeniería eficiente."
+  },
+  {
+    "name": "Hyundai",
+    "country": "South Korea",
+    "year": "29-12-1967",
+    "rating": "4",
+    "segment": "midRange",
+    "img": "hyundai.svg",
+    "description": "Marca surcoreana fundada en 1967, destacada por su rápido crecimiento, buena relación calidad-precio y tecnología híbrida y eléctrica."
+  },
+  {
+    "name": "Seat",
+    "country": "Spain",
+    "year": "09-05-1950",
+    "rating": "3",
+    "segment": "midRange",
+    "img": "seat.svg",
+    "description": "Fabricante español fundado en 1950 e integrado en el Grupo Volkswagen, enfocado en vehículos dinámicos y juveniles."
+  },
+  {
+    "name": "Peugeot",
+    "country": "France",
+    "year": "26-09-1810",
+    "rating": "3",
+    "segment": "midRange",
+    "img": "peugeot.svg",
+    "description": "Una de las marcas automotrices más antiguas del mundo, fundada en Francia en 1810 y reconocida por su diseño moderno y confort."
+  },
+  {
+    "name": "Aston Martin",
+    "country": "UK",
+    "year": "15-01-1913",
+    "rating": "5",
+    "segment": "luxury",
+    "img": "aston-martin.svg",
+    "description": "Prestigioso fabricante británico de deportivos de lujo fundado en 1913, célebre por su artesanía, exclusividad y elegancia."
   }
 ]
