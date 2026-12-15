@@ -4,27 +4,18 @@
 <head>
   <meta charset="utf-8">
 
-  <meta
-    name="viewport"
-    content="width=device-width, initial-scale=1, shrink-to-fit=no">
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
 
   <meta name="description" content="">
   <meta name="author" content="">
 
   <title>{{pageTitle}}</title>
 
-  <link
-    rel="icon"
-    type="image/x-icon"
-    href="/assets/favicon.ico">
+  <link rel="icon" type="image/x-icon" href="/assets/favicon.ico">
 
-  <link
-    href="https://fonts.googleapis.com/css?family=Varela+Round"
-    rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css?family=Varela+Round" rel="stylesheet">
 
-  <link
-    href="https://fonts.googleapis.com/css?family=Nunito:200,300,400,600,700,800,900"
-    rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css?family=Nunito:200,300,400,600,700,800,900" rel="stylesheet">
 
   <link href="/css/styles.css" rel="stylesheet">
   <link href="/css/global.css" rel="stylesheet">
@@ -39,19 +30,13 @@
 
     <div class="position-relative">
 
-      <img
-        src="/uploads/img/coche_fondoOscuro.jpg"
-        class="img-fluid rounded-3"
-        alt="Car background"
-        id="carBg">
+      <img src="/uploads/img/coche_fondoOscuro.jpg" class="img-fluid rounded-3" alt="Car background" id="carBg">
 
       <div class="position-absolute top-50 start-50 translate-middle w-75">
 
         <div class="text-center text-white">
 
-          <h1
-            class="mx-auto my-0 text-uppercase"
-            id="titleCreate">
+          <h1 class="mx-auto my-0 text-uppercase" id="titleCreate">
             {{mainTitle}}
           </h1>
 
@@ -81,15 +66,9 @@
 
       </div>
 
-      <div
-        class="container bg-dark border border-secondary rounded-4 shadow p-4 p-md-5 mt-5"
-        id="formulario">
+      <div class="container bg-dark border border-secondary rounded-4 shadow p-4 p-md-5 mt-5" id="formulario">
 
-        <form
-          action="{{formAction}}"
-          id="formCreator"
-          enctype="multipart/form-data"
-          method="post" onsubmit="validateFormBrand(event)">
+        <form action="{{formAction}}" id="formCreator" enctype="multipart/form-data" method="post" novalidate>
 
           <!-- Brand name and foundation date -->
           <div class="row g-3 mt-1">
@@ -98,42 +77,26 @@
 
               <div class="mb-3">
 
-                <label
-                  class="form-label text-white small text-uppercase fw-bold mb-2"
-                  for="brand">
+                <label class="form-label text-white small text-uppercase fw-bold mb-2" for="brand">
                   Brand Name
                 </label>
 
-                <input
-                  type="text"
-                  class="form-control"
-                  id="brand"
-                  placeholder="Name of brand"
-                  name="bName" required
-                  oninput="validateFormBrand(event)"
+                <input type="text" class="form-control" id="brand" placeholder="Name of brand" name="bName" required
                   value="{{name}}">
-                
+
               </div>
-            <div id="nameDiv" class="mt-2"></div>
+              <div id="nameDiv" class="mt-2"></div>
             </div>
 
-            <div class="col-12 col-md-6" >
+            <div class="col-12 col-md-6">
 
               <div class="mb-3">
 
-                <label
-                  class="form-label text-white small text-uppercase fw-bold mb-2"
-                  for="year">
+                <label class="form-label text-white small text-uppercase fw-bold mb-2" for="year">
                   Foundation Date
                 </label>
 
-                <input
-                  type="date"
-                  class="form-control"
-                  id="year"
-                  name="bYear" required
-                  oninput="validateFormBrand(event)"
-                  value="{{year}}">
+                <input type="date" class="form-control" id="year" name="bYear" required value="{{year}}">
                 <div id="yearDiv" class="mt-2"></div>
               </div>
 
@@ -144,35 +107,26 @@
           <!-- Country and rating -->
           <div class="row g-3 mt-1">
 
-            <div class="col-12 col-md-6" >
+            <div class="col-12 col-md-6">
 
               <div class="mb-3">
 
-                <label
-                  class="form-label text-white small text-uppercase fw-bold mb-2"
-                  for="country">
+                <label class="form-label text-white small text-uppercase fw-bold mb-2" for="country">
                   Country
                 </label>
 
-                <input
-                  type="text"
-                  class="form-control"
-                  id="country"
-                  placeholder="Country"
-                  oninput="validateFormBrand(event)"
-                  name="bCountry" required
+                <input type="text" class="form-control" id="country" placeholder="Country" name="bCountry" required
                   value="{{country}}">
                 <div id="countryDiv" class="mt-2"></div>
               </div>
 
             </div>
 
-            <div class="col-12 col-md-6" >
+            <div class="col-12 col-md-6">
 
               <div class="mb-3 d-flex flex-column justify-content-center">
 
-                <label
-                  class="form-label text-white small text-uppercase fw-bold mb-2">
+                <label class="form-label text-white small text-uppercase fw-bold mb-2">
                   Rating
                 </label>
 
@@ -181,18 +135,10 @@
 
                   <div class="form-check m-0">
 
-                    <input
-                      class="form-check-input"
-                      type="radio"
-                      name="stars"
-                      id="rate1"
-                      onchange="validateFormBrand(event)"
-                      value="1" required
+                    <input class="form-check-input" type="radio" name="stars" id="rate1" value="1" required
                       {{#rate1}}checked{{/rate1}}>
 
-                    <label
-                      class="form-check-label text-white fw-bold"
-                      for="rate1">
+                    <label class="form-check-label text-white fw-bold" for="rate1">
                       1
                     </label>
 
@@ -200,18 +146,10 @@
 
                   <div class="form-check m-0">
 
-                    <input
-                      class="form-check-input"
-                      type="radio"
-                      name="stars"
-                      id="rate2"
-                      value="2" required
-                      oninput="validateFormBrand(event)"
+                    <input class="form-check-input" type="radio" name="stars" id="rate2" value="2" required
                       {{#rate2}}checked{{/rate2}}>
 
-                    <label
-                      class="form-check-label text-white fw-bold"
-                      for="rate2">
+                    <label class="form-check-label text-white fw-bold" for="rate2">
                       2
                     </label>
 
@@ -219,18 +157,10 @@
 
                   <div class="form-check m-0">
 
-                    <input
-                      class="form-check-input"
-                      type="radio"
-                      name="stars"
-                      id="rate3"
-                      oninput="validateFormBrand(event)"
-                      value="3" required
+                    <input class="form-check-input" type="radio" name="stars" id="rate3" value="3" required
                       {{#rate3}}checked{{/rate3}}>
 
-                    <label
-                      class="form-check-label text-white fw-bold"
-                      for="rate3">
+                    <label class="form-check-label text-white fw-bold" for="rate3">
                       3
                     </label>
 
@@ -238,18 +168,10 @@
 
                   <div class="form-check m-0">
 
-                    <input
-                      class="form-check-input"
-                      type="radio"
-                      name="stars"
-                      id="rate4"
-                      oninput="validateFormBrand(event)"
-                      value="4"
+                    <input class="form-check-input" type="radio" name="stars" id="rate4" value="4"
                       {{#rate4}}checked{{/rate4}}>
 
-                    <label
-                      class="form-check-label text-white fw-bold"
-                      for="rate4">
+                    <label class="form-check-label text-white fw-bold" for="rate4">
                       4
                     </label>
 
@@ -257,18 +179,10 @@
 
                   <div class="form-check m-0">
 
-                    <input
-                      class="form-check-input"
-                      type="radio"
-                      name="stars"
-                      id="rate5"
-                      oninput="validateFormBrand(event)"
-                      value="5"
+                    <input class="form-check-input" type="radio" name="stars" id="rate5" value="5"
                       {{#rate5}}checked{{/rate5}}>
 
-                    <label
-                      class="form-check-label text-white fw-bold"
-                      for="rate5">
+                    <label class="form-check-label text-white fw-bold" for="rate5">
                       5
                     </label>
 
@@ -286,25 +200,18 @@
           <!-- Description -->
           <div class="row g-3 mt-1">
 
-            <div class="col-12" >
+            <div class="col-12">
 
               <div class="mb-3">
 
-                <label
-                  class="form-label text-white small text-uppercase fw-bold mb-2"
-                  for="description">
+                <label class="form-label text-white small text-uppercase fw-bold mb-2" for="description">
                   Description
                 </label>
 
-                <textarea
-                  class="form-control"
-                  id="description"
-                  rows="3"
-                  placeholder="Enter brand description"
-                  oninput="validateFormBrand(event)"
+                <textarea class="form-control" id="description" rows="3" placeholder="Enter brand description"
                   name="bDescription" required>{{description}}</textarea>
 
-                  <div id="descriptionDiv" class="mt-2"></div>
+                <div id="descriptionDiv" class="mt-2"></div>
 
               </div>
 
@@ -319,38 +226,27 @@
 
               <div class="mb-3">
 
-                <label
-                  class="form-label text-white small text-uppercase fw-bold mb-2"
-                  for="imageFile">
+                <label class="form-label text-white small text-uppercase fw-bold mb-2" for="imageFile">
                   Image
                 </label>
 
                 {{#isEdit}}
-                  {{#img}}
-                    <div class="mb-3">
+                {{#img}}
+                <div class="mb-3">
 
-                      <img
-                        src="/uploads/logos/{{img}}"
-                        alt="Current brand image"
-                        width="100"
-                        class="rounded border border-secondary">
+                  <img src="/uploads/logos/{{img}}" alt="Current brand image" width="100"
+                    class="rounded border border-secondary">
 
-                      <p class="small text-light mt-2 mb-0">
-                        Current image
-                      </p>
+                  <p class="small text-light mt-2 mb-0">
+                    Current image
+                  </p>
 
-                    </div>
-                  {{/img}}
+                </div>
+                {{/img}}
                 {{/isEdit}}
 
-                <input
-                  type="file"
-                  class="form-control"
-                  id="imageFile"
-                  name="bImage"
-                  oninput="validateFormBrand(event)"
-                  accept="image/*">
-                  <div id="imageDiv" class="mt-2"></div>
+                <input type="file" class="form-control" id="imageFile" name="bImage" accept="image/*">
+                <div id="imageDiv" class="mt-2"></div>
               </div>
 
             </div>
@@ -359,40 +255,25 @@
 
               <div class="mb-3">
 
-                <label
-                  class="form-label text-white small text-uppercase fw-bold mb-2"
-                  for="segment">
+                <label class="form-label text-white small text-uppercase fw-bold mb-2" for="segment">
                   Segment
                 </label>
 
-                <select
-                  class="form-select"
-                  name="segment"
-                  onchange="validateFormBrand(event)"
-                  id="segment">
+                <select class="form-select" name="segment" id="segment">
 
-                  <option
-                    disabled
-                    value=""
-                    {{#noSegment}}selected{{/noSegment}}>
+                  <option disabled value="" {{#noSegment}}selected{{/noSegment}}>
                     Choose the segment
                   </option>
 
-                  <option
-                    value="lowCost"
-                    {{#isLowCost}}selected{{/isLowCost}}>
+                  <option value="lowCost" {{#isLowCost}}selected{{/isLowCost}}>
                     Low-cost
                   </option>
 
-                  <option
-                    value="midRange"
-                    {{#isMidRange}}selected{{/isMidRange}}>
+                  <option value="midRange" {{#isMidRange}}selected{{/isMidRange}}>
                     Mid-range
                   </option>
 
-                  <option
-                    value="luxury"
-                    {{#isLuxury}}selected{{/isLuxury}}>
+                  <option value="luxury" {{#isLuxury}}selected{{/isLuxury}}>
                     Luxury
                   </option>
 
@@ -409,17 +290,12 @@
 
             <div class="col-12 d-flex justify-content-end gap-2">
 
-              <a
-                href="{{cancelUrl}}"
-                class="btn btn-secondary"
-                id="cancel">
+              <a href="{{cancelUrl}}" class="btn btn-secondary" id="cancel">
                 CANCEL
               </a>
 
-              <button
-                type="submit"
-                class="btn btn-primary"
-                id="send">
+              <button type="submit" class="btn btn-primary" id="send">
+                <span id="spinner" class="spinner-border spinner-border-sm d-none"></span>
                 {{submitText}}
               </button>
 
@@ -428,7 +304,24 @@
           </div>
 
         </form>
-
+        <div class="modal fade" id="errorModal" tabindex="-1">
+          <div class="modal-dialog">
+            <div class="modal-content">
+              <div class="modal-header">
+                <h5 class="modal-title">Error</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+              </div>
+              <div class="modal-body" id="errorMessage">
+                There was an error creating the brand.
+              </div>
+              <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
+                  Close
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
       </div>
 
     </section>
@@ -436,8 +329,8 @@
   </main>
 
   {{> footer}}
-
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="validator.js"></script>
 </body>
 
 </html>
-<script src="validator.js"></script>

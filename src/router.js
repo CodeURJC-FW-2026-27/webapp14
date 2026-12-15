@@ -6,7 +6,7 @@ import * as creator from "./creatorBrands.js";
 import * as setters from "./update.js";
 import { db } from "./db.js";
 import { cargarJson } from "./load_data.js";
-import { validateBrandData } from "./brandValidator.js";
+import { validateBrandData, nameValidator } from "./brandValidator.js";
 import { validateModelData } from "./modelValidator.js";
 import { getEditModelData } from "./getEditData.js";
 
@@ -110,21 +110,32 @@ router.get("/detalle/:id", async (req, res) => {
 
 // Route to create a new element/brand
 router.post("/createElement", upload.single("bImage"), async (req, res) => {
-  const CarsCollection = db.collection("cars");
-  const validationError = await validateBrandData(req.body, req.file);
+    const cars = db.collection("cars");
+    const errors = await validateBrandData(req.body, req.file);
 
-  if (!validationError.valid) {
-    res.json(validationError);
-  }else{
-    // 2. Crear objeto e insertar en base de datos
-  const brand = creator.createBrand(req);
-  console.log(brand);
-  const result = await CarsCollection.insertOne(brand);
+    if (!errors.valid) {
+        return res.json(errors);
+    }
 
-  res.json(validationError);
+    const brand = creator.createBrand(req);
+    const result = await cars.insertOne(brand);
 
-}
+    res.json({
+        valid: true,
+        redirect: `/detalle/${result.insertedId}`
+    });
+});
 
+router.get("/validateBrandName", async (req, res) => {
+    const name = (req.query.name || "").trim();
+
+    if (name === "") {
+        return res.json({ exists: false });
+    }
+
+    const brand = await nameValidator(name);
+
+    res.json({ exists: Boolean(brand) });
 });
 
 router.post("/detalle", upload.single("image"), async (req, res) => {
