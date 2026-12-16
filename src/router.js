@@ -94,7 +94,6 @@ router.get("/detalle/:id", async (req, res) => {
   const brandId = brand._id.toString();
   let cars = [];
   const modelCars = brand.cars;
-  console.log(modelCars);
   for (const model of modelCars) {
     const modelId = model._id.toString();
     cars.push({...model, brandId, modelId,});

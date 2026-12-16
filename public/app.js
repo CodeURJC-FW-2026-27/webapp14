@@ -54,6 +54,20 @@ async function setDelete(typeButton, route, id) {
   bootstrap.Modal.getInstance(modalEl)?.hide();
 }
 
+
+async function addNewModel(model) {
+  if (!model.brandId || !model.modelId) return;
+  const response = await fetch("/newModel.html");
+  const newModel = await response.text();
+
+  const html = Mustache.render(newModel, model);
+  const doc = new DOMParser().parseFromString(html, "text/html");
+  const newNode = doc.body.firstElementChild;
+
+  if (newNode) {
+    document.getElementById("carContainer").appendChild(newNode);
+  }
+}
 async function checkData(event, id) {
   event.preventDefault();
 
@@ -80,7 +94,7 @@ async function checkData(event, id) {
     }
     return;
   }
-
+  await addNewModel(result.model);
   event.target.reset();
   addModelContainer.classList.add("d-none");
 }
