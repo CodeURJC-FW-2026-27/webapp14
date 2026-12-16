@@ -232,33 +232,38 @@ router.post("/detalle/:id/edit", upload.single("bImage"), async (req, res) => {
   return res.json({ successMessage: "Editado correctamente" });
 });
 
-//Edit model page
 
-router.get("/detalle/:brandId/model/:modelId/edit", async (req, res) => {
-  const result = await getEditModelData(req.params.brandId, req.params.modelId);
-
-  if (result.redirect) {
-    return res.redirect(result.redirect);
-  }
-
-  res.render("formEditorModel", result);
-});
 //Update model
-router.post(
-  "/detalle/:brandId/model/:modelId/edit",
-  upload.single("image"),
-  async (req, res) => {
-    const result = await setters.setModelUpdate(
-      req.params.brandId,
-      req.params.modelId,
-      req.body,
-      req.file,
-    );
+router.post("/detalle/:brandId/model/:modelId/edit",upload.single("image"), async (req, res) => {
+    try {
+      const { brandId, modelId } = req.params;
+      const actualData = await getEditModelData(brandId, modelId);
 
-    if (result.redirect) return res.redirect(result.redirect);
-    if (result.error) return res.render("errorPage", { error: result.error });
+      if (actualData?.redirect) {
+        return res.status(404).json({ error: "Modelo o marca no encontrados" });
+      }
 
-    return res.json({ successMessage: "Editado correctamente" });
+      const mergedBody = {
+        ...actualData,
+        ...req.body,
+      };
+
+      const result = await setters.setModelUpdate(
+        brandId,
+        modelId,
+        mergedBody,
+        req.file,
+      );
+
+      if (!result || result.error) {
+        return res.status(400).json({ error: result?.error || "Error al editar" });
+      }
+
+      return res.json({ successMessage: "Editado correctamente" });
+    } catch (err) {
+      console.error(err);
+      return res.status(500).json({ error: err.message || "Error interno del servidor" });
+    }
   },
 );
 

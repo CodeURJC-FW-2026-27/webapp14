@@ -39,8 +39,9 @@ export async function setBrandUpdate(brandId, body, file) {
 
 // Función de actualización renombrada a setUpdate para el modelo (o marca)
 export async function setModelUpdate(brandId, modelId, body, file) {
-  const carsCollection = db.collection("cars");
-
+  if (!body || typeof body !== "object") {
+    return { error: "No se recibieron datos para actualizar" };
+  }
   const brandObjectId = new ObjectId(brandId);
   const modelObjectId = new ObjectId(modelId);
 
