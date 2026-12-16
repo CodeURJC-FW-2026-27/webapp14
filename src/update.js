@@ -3,13 +3,12 @@ import { ObjectId } from "mongodb";
 import { validateBrandData } from "./brandValidator.js";
 import { validateModelData } from "./modelValidator.js";
 
-
-
 export async function setBrandUpdate(brandId, body, file) {
-
   if (!ObjectId.isValid(brandId)) return { redirect: "/" };
 
-  const currentBrand = await carsCollection.findOne({ _id: new ObjectId(brandId) });
+  const currentBrand = await carsCollection.findOne({
+    _id: new ObjectId(brandId),
+  });
   if (!currentBrand) return { redirect: "/" };
 
   const validationError = await validateBrandData(body, file, currentBrand);
@@ -22,18 +21,18 @@ export async function setBrandUpdate(brandId, body, file) {
     rating: body.stars,
     segment: body.segment,
     description: body.bDescription.trim(),
-    img: file ? file.filename : currentBrand.img
+    img: file ? file.filename : currentBrand.img,
   };
 
   await carsCollection.updateOne(
     { _id: new ObjectId(brandId) },
-    { $set: updatedBrand }
+    { $set: updatedBrand },
   );
 
   return {
     message: "The brand has been edited",
     name: updatedBrand.name,
-    id: brandId
+    id: brandId,
   };
 }
 
@@ -52,7 +51,7 @@ export async function setModelUpdate(brandId, modelId, body, file) {
   }
 
   const currentModel = (brand.cars || []).find(
-    (car) => car._id.toString() === modelId
+    (car) => car._id.toString() === modelId,
   );
 
   // 2. Ejecutar las validaciones centralizadas
@@ -62,7 +61,7 @@ export async function setModelUpdate(brandId, modelId, body, file) {
     brandObjectId,
     modelObjectId,
     file,
-    currentModel
+    currentModel,
   );
 
   if (validationError) {
@@ -86,25 +85,27 @@ export async function setModelUpdate(brandId, modelId, body, file) {
     "cars.$.price": body.price,
     "cars.$.originalPrice": body.originalPrice,
     "cars.$.discount": body.discount,
-    "cars.$.image": file ? file.filename : (currentModel ? currentModel.image : "")
+    "cars.$.image": file
+      ? file.filename
+      : currentModel
+        ? currentModel.image
+        : "",
   };
-
   // 4. Actualizar en la base de datos
-  await carsCollection.updateOne(
+  const updateResult = await carsCollection.updateOne(
     {
       _id: brandObjectId,
-      "cars._id": modelObjectId
+      "cars._id": modelObjectId,
     },
     {
-      $set: updatedModel
-    }
+      $set: updatedModel,
+    },
   );
-
   // 5. Retornar los datos para el render de éxito
   return {
     message: `The model ${brand.name} ${newModelName} has been edited`,
     name: brand.name,
-    id: brandId
+    id: brandId,
   };
 }
 
@@ -115,12 +116,11 @@ export async function setBrandDelete(brandId) {
 
   return {
     message: `The brand ${brand} has been deleted.`,
-    deletedOk: true
+    deletedOk: true,
   };
 }
 
 export async function modelDelete(brandId, modelId) {
-
   const brand = await carsCollection.findOne({
     _id: new ObjectId(brandId),
   });
@@ -138,6 +138,6 @@ export async function modelDelete(brandId, modelId) {
     message: `The model ${brand.name} has been deleted`,
     name: brand.name,
     id: brandId,
-    modelsCount: brand.cars.length
+    modelsCount: brand.cars.length,
   };
 }

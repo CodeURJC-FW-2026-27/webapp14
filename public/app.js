@@ -54,7 +54,6 @@ async function setDelete(typeButton, route, id) {
   bootstrap.Modal.getInstance(modalEl)?.hide();
 }
 
-
 async function addNewModel(model) {
   if (!model.brandId || !model.modelId) return;
   const response = await fetch("/newModel.html");
@@ -99,81 +98,6 @@ async function checkData(event, id) {
   addModelContainer.classList.add("d-none");
 }
 
-
 function showForm() {
   addModelContainer.classList.toggle("d-none");
-}
-
-function editModel(brandId, modelId) {
-  const card = document.getElementById(`car-${modelId}`);
-  const editBtn = document.getElementById(`editModelBtn-${modelId}`);
-  if (!card || !editBtn) return;
-
-  const camposEditables = card.getElementsByClassName("editable");
-
-  for (const campo of camposEditables) {
-    campo.contentEditable = "true";
-    campo.classList.add("border", "border-warning", "px-1", "rounded");
-  }
-
-  editBtn.innerHTML = `<i class="fas fa-save me-1"></i> Save changes`;
-  editBtn.classList.replace("btn-warning", "btn-success");
-  editBtn.classList.replace("text-dark", "text-white");
-  editBtn.setAttribute("onclick", `updateModel('${brandId}', '${modelId}')`);
-
-  if (camposEditables[0]) {
-    camposEditables[0].focus();
-  }
-}
-
-async function updateModel(brandId, modelId) {
-  const card = document.getElementById(`car-${modelId}`);
-  const editBtn = document.getElementById(`editModelBtn-${modelId}`);
-  if (!card || !editBtn) return;
-
-  const camposEditables = card.getElementsByClassName("editable");
-  const payload = {};
-
-  for (const campo of camposEditables) {
-    const key = campo.dataset.field;
-    if (key) {
-      payload[key] = campo.textContent.trim();
-    }
-  }
-
-  editBtn.disabled = true;
-  editBtn.innerHTML = `<i class="fas fa-spinner fa-spin me-1"></i> Saving...`;
-
-  try {
-    const response = await fetch(`/detalle/${brandId}/model/${modelId}/edit`, {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-      },
-      body: JSON.stringify(payload),
-    });
-
-    const data = await response.json();
-    if (!response.ok || data.error) {
-      alert(data.error || `Error HTTP ${response.status}`);
-      editBtn.innerHTML = `<i class="fas fa-save me-1"></i> Save changes`;
-      return;
-    }
-
-    for (const campo of camposEditables) {
-      campo.contentEditable = "false";
-      campo.classList.remove("border", "border-warning", "px-1", "rounded");
-    }
-
-    editBtn.innerHTML = `<i class="fas fa-edit me-1"></i> Edit`;
-    editBtn.classList.replace("btn-success", "btn-warning");
-    editBtn.classList.replace("text-white", "text-dark");
-    editBtn.setAttribute("onclick", `editModel('${brandId}', '${modelId}')`);
-  } catch (err) {
-    console.error("Error al guardar:", err);
-    alert("Error al guardar los cambios.");
-    editBtn.innerHTML = `<i class="fas fa-save me-1"></i> Save changes`;
-  } finally {
-    editBtn.disabled = false;
-  }
 }

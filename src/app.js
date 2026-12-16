@@ -11,6 +11,7 @@ app.set('view engine', 'html');
 app.engine('html', mustacheExpress(), '.html');
 app.set('views', './views');
 app.use(bodyParser.urlencoded({ extended: true }));
+app.use(express.json());
 
 app.get('/newModel.html', (req, res) => {
   res.sendFile(path.resolve('./views/newModel.html'));
