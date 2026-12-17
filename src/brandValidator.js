@@ -8,8 +8,8 @@ export const nameValidator = async (nameNew, excludeId = null) => {
     if (excludeId) {
         query._id = { $ne: new ObjectId(excludeId) };
     }
-    
-    return await CarsCollection.findOne(query);
+
+    return await carsCollection.findOne(query);
 };
 
 

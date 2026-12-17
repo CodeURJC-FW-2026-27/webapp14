@@ -68,7 +68,7 @@
 
       <div class="container bg-dark border border-secondary rounded-4 shadow p-4 p-md-5 mt-5" id="formulario">
 
-        <form action="{{formAction}}" id="formCreator" enctype="multipart/form-data" method="post">
+        <form action="{{formAction}}" id="formCreator" enctype="multipart/form-data" method="post" novalidate>
 
           <!-- Brand name and foundation date -->
           <div class="row g-3 mt-1">
@@ -81,7 +81,7 @@
                   Brand Name
                 </label>
 
-                <input type="text" class="form-control" id="brand" placeholder="Name of brand" name="bName"
+                <input type="text" class="form-control" id="brand" placeholder="Name of brand" name="bName" required
                   value="{{name}}">
 
               </div>
@@ -96,8 +96,8 @@
                   Foundation Date
                 </label>
 
-                <input type="date" class="form-control" id="year" name="bYear" value="{{year}}">
-
+                <input type="date" class="form-control" id="year" name="bYear" required value="{{year}}">
+                <div id="yearDiv" class="mt-2"></div>
               </div>
 
             </div>
@@ -115,7 +115,7 @@
                   Country
                 </label>
 
-                <input type="text" class="form-control" id="country" placeholder="Country" name="bCountry"
+                <input type="text" class="form-control" id="country" placeholder="Country" name="bCountry" required
                   value="{{country}}">
                 <div id="countryDiv" class="mt-2"></div>
               </div>
@@ -135,7 +135,7 @@
 
                   <div class="form-check m-0">
 
-                    <input class="form-check-input" type="radio" name="stars" id="rate1" value="1"
+                    <input class="form-check-input" type="radio" name="stars" id="rate1" value="1" required
                       {{#rate1}}checked{{/rate1}}>
 
                     <label class="form-check-label text-white fw-bold" for="rate1">
@@ -146,7 +146,7 @@
 
                   <div class="form-check m-0">
 
-                    <input class="form-check-input" type="radio" name="stars" id="rate2" value="2"
+                    <input class="form-check-input" type="radio" name="stars" id="rate2" value="2" required
                       {{#rate2}}checked{{/rate2}}>
 
                     <label class="form-check-label text-white fw-bold" for="rate2">
@@ -157,7 +157,7 @@
 
                   <div class="form-check m-0">
 
-                    <input class="form-check-input" type="radio" name="stars" id="rate3" value="3"
+                    <input class="form-check-input" type="radio" name="stars" id="rate3" value="3" required
                       {{#rate3}}checked{{/rate3}}>
 
                     <label class="form-check-label text-white fw-bold" for="rate3">
@@ -209,7 +209,9 @@
                 </label>
 
                 <textarea class="form-control" id="description" rows="3" placeholder="Enter brand description"
-                  name="bDescription">{{description}}</textarea>
+                  name="bDescription" required>{{description}}</textarea>
+
+                <div id="descriptionDiv" class="mt-2"></div>
 
               </div>
 
@@ -218,8 +220,13 @@
           </div>
 
           <!-- Image and segment -->
+
+
+
+     
           <div class="row g-3 mt-1">
 
+           
             <div class="col-12 col-md-6">
 
               <div class="mb-3">
@@ -232,8 +239,8 @@
                 {{#img}}
                 <div class="mb-3">
 
-                  <img src="/uploads/logos/{{img}}" alt="Current brand image" width="100"
-                    class="rounded border border-secondary">
+                  <img src="/uploads/logos/{{img}}" alt="Current brand image"
+                    class="img-fluid rounded border border-secondary" style="max-height: 100px;">
 
                   <p class="small text-light mt-2 mb-0">
                     Current image
@@ -243,13 +250,35 @@
                 {{/img}}
                 {{/isEdit}}
 
+                <!-- Traditional file input -->
                 <input type="file" class="form-control" id="imageFile" name="bImage" accept="image/*">
+
+                <!-- Image preview -->
+                <div class="mt-3 p-3 rounded border border-secondary bg-black bg-opacity-25">
+
+                  <p class="text-white small text-uppercase fw-bold mb-2">
+                    Image Preview
+                  </p>
+
+                  <div id="imagePreview"
+                    class="d-flex justify-content-center align-items-center rounded bg-dark border border-secondary w-100"
+                    style="min-height: 200px; overflow: hidden;">
+
+                    <p class="text-secondary small mb-0">
+                      No image selected
+                    </p>
+
+                  </div>
+
+                </div>
+
                 <div id="imageDiv" class="mt-2"></div>
 
               </div>
 
             </div>
 
+            <!-- Segment -->
             <div class="col-12 col-md-6">
 
               <div class="mb-3">
@@ -279,7 +308,9 @@
                 </select>
 
               </div>
+
               <div id="segmentDiv" class="mt-2"></div>
+
             </div>
 
           </div>
