@@ -41,7 +41,6 @@ const storage = multer.diskStorage({
 const upload = multer({ storage: storage });
 
 // Home route: Displays the brands
-
 router.get("/", async (req, res) => {
   const brandCars = await carsCollection
     .find()
@@ -57,7 +56,7 @@ router.get("/", async (req, res) => {
 });
 
 router.get("/MoreBrands", async (req, res) => {
-  const skipped = Number.parseInt(req.query.skipped);
+  const skipped = Number.parseInt(req.query.skipped, 10) || 0;
 
   const newBrandCars = await carsCollection
     .find()
@@ -85,6 +84,10 @@ router.get("/createElement", (req, res) => {
 
 // Detail route
 router.get("/detalle/:id", async (req, res) => {
+  if (!ObjectId.isValid(req.params.id)) {
+    return res.redirect("/");
+  }
+
   const brand = await carsCollection.findOne({
     _id: new ObjectId(req.params.id),
   });
@@ -92,15 +95,18 @@ router.get("/detalle/:id", async (req, res) => {
   if (!brand) {
     return res.redirect("/");
   }
+
   const brandId = brand._id.toString();
-  let cars = [];
-  const modelCars = brand.cars;
+  const cars = [];
+  const modelCars = Array.isArray(brand.cars) ? brand.cars : [];
+
   for (const model of modelCars) {
-    const modelId = model._id.toString();
+    const modelId = model._id ? model._id.toString() : undefined;
     cars.push({ ...model, brandId, modelId });
   }
+
   res.render("detalle", {
-    ...brand, // it takes all of thew parameters of brand
+    ...brand,
     id: brandId,
     modelsCount: cars.length,
     cars,
@@ -109,37 +115,63 @@ router.get("/detalle/:id", async (req, res) => {
 
 // Route to create a new element/brand
 router.post("/createElement", upload.single("bImage"), async (req, res) => {
-  const errors = await validateBrandData(req.body, req.file);
+  const wantsJson =
+    req.headers.accept && req.headers.accept.includes("application/json");
 
-  if (!errors.valid) {
-    return res.json(errors);
+  try {
+    const validation = await validateBrandData(req.body, req.file);
+
+    if (!validation || validation.valid === false) {
+      const payload = {
+        valid: false,
+        messages: validation?.messages || {
+          general: ["Validation failed."],
+        },
+      };
+
+      return wantsJson
+        ? res.status(400).json(payload)
+        : res.render("errorPage", { error: payload });
+    }
+
+    const brand = creator.createBrand(req);
+    const result = await carsCollection.insertOne(brand);
+
+    return res.json({
+      valid: true,
+      redirect: `/detalle/${result.insertedId}`,
+    });
+  } catch (err) {
+    console.error("Error in POST /createElement:", err);
+
+    if (wantsJson) {
+      return res.status(500).json({
+        valid: false,
+        messages: {
+          general: [err.message || "Internal server error."],
+        },
+      });
+    }
+
+    return res.status(500).render("errorPage", { error: err });
   }
-  // it validates the data
-  const validationError = await validateBrandData(req.body, req.file);
-  if (validationError) {
-    return res.render("errorPage", { error: validationError });
-  }
-
-  // 2. it sends it to the databas
-  const brand = creator.createBrand(req);
-  const result = await carsCollection.insertOne(brand);
-
-  res.json({
-    valid: true,
-    redirect: `/detalle/${result.insertedId}`,
-  });
 });
 
 router.get("/validateBrandName", async (req, res) => {
-  const name = (req.query.name || "").trim();
+  try {
+    const name = (req.query.name || "").trim();
 
-  if (name === "") {
-    return res.json({ exists: false });
+    if (name === "") {
+      return res.json({ exists: false });
+    }
+
+    const brand = await nameValidator(name);
+
+    return res.json({ exists: Boolean(brand) });
+  } catch (err) {
+    console.error("Error in GET /validateBrandName:", err);
+    return res.status(500).json({ exists: false, error: err.message });
   }
-
-  const brand = await nameValidator(name);
-
-  res.json({ exists: Boolean(brand) });
 });
 
 router.post("/detalle", upload.single("image"), async (req, res) => {
@@ -190,50 +222,85 @@ router.get("/search", async (req, res) => {
   });
 });
 
-router.get("/detalle/:id/edit", async (req, res) => {
+router.post("/detalle/:id/edit", upload.single("bImage"), async (req, res) => {
   const id = req.params.id;
-  const brand = await carsCollection.findOne({ _id: new ObjectId(id) });
+  const wantsJson =
+    req.headers.accept && req.headers.accept.includes("application/json");
 
-  const viewData = {
-    pageTitle: "Brand Editor",
+  try {
+    const result = await setters.setBrandUpdate(id, req.body, req.file);
+
+    if (result?.redirect) {
+      return wantsJson
+        ? res.json({ valid: true, redirect: result.redirect })
+        : res.redirect(result.redirect);
+    }
+
+    if (result?.error) {
+      return wantsJson
+        ? res.status(400).json({
+            valid: false,
+            messages: result.error.messages || {},
+          })
+        : res.json({ result });
+    }
+
+    const redirectUrl = `/detalle/${id}`;
+    return wantsJson
+      ? res.json({ valid: true, redirect: redirectUrl })
+      : res.render("detalle", { result });
+  } catch (err) {
+    console.error("Error in POST /detalle/:id/edit:", err);
+    return wantsJson
+      ? res.status(500).json({
+          valid: false,
+          messages: {
+            general: [err.message || "Internal server error."],
+          },
+        })
+      : res.status(500).render("errorPage", { error: err });
+  }
+});
+
+router.get("/detalle/:id/edit", async (req, res) => {
+  const { id } = req.params;
+
+  if (!ObjectId.isValid(id)) {
+    return res.redirect("/");
+  }
+
+  const brand = await carsCollection.findOne({ _id: new ObjectId(id) });
+  if (!brand) {
+    return res.redirect("/");
+  }
+
+  res.render("createElement", {
+    pageTitle: "Edit brand",
     mainTitle: "BRAND EDITOR",
-    subtitle: "Edit your brand.",
+    subtitle: "Edit brand details.",
     formTitle: "Edit your brand here",
     formAction: `/detalle/${id}/edit`,
     cancelUrl: `/detalle/${id}`,
-    submitText: "EDIT",
+    submitText: "SAVE CHANGES",
     isEdit: true,
     name: brand.name,
-    year: brand.year.split("-").reverse().join("-"),
+    year: brand.year,
     country: brand.country,
     description: brand.description,
     img: brand.img,
+    rate1: brand.rating === "1",
+    rate2: brand.rating === "2",
+    rate3: brand.rating === "3",
+    rate4: brand.rating === "4",
+    rate5: brand.rating === "5",
+    noSegment: !brand.segment,
     isLowCost: brand.segment === "lowCost",
     isMidRange: brand.segment === "midRange",
     isLuxury: brand.segment === "luxury",
-  };
-
-  if (brand.rating) {
-    viewData[`rate${brand.rating}`] = true;
-  }
-
-  res.render("createElement", viewData);
+  });
 });
 
-// Update brand
-router.post("/detalle/:id/edit", upload.single("bImage"), async (req, res) => {
-  const result = await setters.setBrandUpdate(
-    req.params.id,
-    req.body,
-    req.file,
-  );
-  if (result.redirect) return res.redirect(result.redirect);
-  if (result.error) return res.render("errorPage", { error: result.error });
-
-  return res.json({ successMessage: "Editado correctamente" });
-});
-
-//Update model
+// Update model
 router.post(
   "/detalle/:brandId/model/:modelId/edit",
   upload.single("image"),

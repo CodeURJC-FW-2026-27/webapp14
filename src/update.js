@@ -12,15 +12,15 @@ export async function setBrandUpdate(brandId, body, file) {
   if (!currentBrand) return { redirect: "/" };
 
   const validationError = await validateBrandData(body, file, currentBrand);
-  if (validationError) return { error: validationError };
+  if (!validationError.valid) return { error: validationError };
 
   const updatedBrand = {
-    name: body.bName.trim(),
-    country: body.bCountry.trim(),
-    year: body.bYear.trim(),
+    name: (body.bName || "").trim(),
+    country: (body.bCountry || "").trim(),
+    year: (body.bYear || "").trim(),
     rating: body.stars,
     segment: body.segment,
-    description: body.bDescription.trim(),
+    description: (body.bDescription || "").trim(),
     img: file ? file.filename : currentBrand.img,
   };
 
