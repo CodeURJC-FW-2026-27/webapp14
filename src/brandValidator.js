@@ -27,7 +27,6 @@ export const validateBrandData = async (body, file, currentBrand = null) => {
             segmentDiv: []
         }
     };
-    // Si es edición, la imagen es válida si se sube una nueva O si ya existe una previa en la base de datos
     const hasImage = file || (currentBrand && currentBrand.img);
 
     const fields = {
@@ -90,6 +89,20 @@ export const validateBrandData = async (body, file, currentBrand = null) => {
             message => message !== "The brand name must start with a capital letter");
     }
 
+    const countryText = bCountry.trim();
+    let expReg = /^[^0-9]+$/;
+    if (expReg.test(countryText === false)) {
+        if (!errors.messages.countryDiv.includes("The country cannot contain numbers")) {
+            errors.messages.countryDiv.push("The country cannot contain numbers");
+            errors.valid = false;
+        }
+        else {
+            errors.messages.countryDiv = errors.messages.countryDiv.filter(
+                message => message !== "The country cannot contain numbers");
+        }
+    }
+
+
     const descriptionLength = bDescription.trim().length;
     if (descriptionLength < 10 || descriptionLength > 150) {
         if (!errors.messages.descriptionDiv.includes("The description must contain at least 10 characters and fewer than 151")) {
@@ -108,5 +121,7 @@ export const validateBrandData = async (body, file, currentBrand = null) => {
         errors.messages.yearDiv.push("Enter a valid date.");
         errors.valid = false;
     }
+
+    
     return errors;
 };

@@ -31,11 +31,13 @@ if (form && form.dataset.edit !== "true") {
         let message = "";
         if (brand.value.trim() === "") {
             message = "Enter a brand name.";
+             return error("nameDiv", brand, message);
         } else if (brand.value.trim()[0] !== brand.value.trim()[0].toUpperCase()) {
             message = "The brand name must start with a capital letter.";
+             return error("nameDiv", brand, message);
         }
-
-        return error("nameDiv", brand, message);
+        return error("nameDiv", brand, "");
+       
     }
 
     function checkYear() {
@@ -43,11 +45,13 @@ if (form && form.dataset.edit !== "true") {
 
         if (year.value === "") {
             message = "Enter a foundation date.";
+             return error("yearDiv", year, message);
         } else if (year.value > new Date().toISOString().slice(0, 10)) {
             message = "The date cannot be in the future.";
+             return error("yearDiv", year, message);
         }
-
-        return error("yearDiv", year, message);
+        return error("yearDiv", year, "");
+       
     }
 
     function checkCountry() {
@@ -60,7 +64,7 @@ if (form && form.dataset.edit !== "true") {
             let message = "The country cannot contain numbers";
             return error("countryDiv", country, message);
         }
-
+        return error("countryDiv", country, "");
 
     }
 
@@ -79,7 +83,7 @@ if (form && form.dataset.edit !== "true") {
             let message = "The description must contain between 10 and 150 characters"
             return error("descriptionDiv", description, message);
         }
-
+       return error("descriptionDiv", description, "");
 
     }
 
@@ -97,17 +101,18 @@ if (form && form.dataset.edit !== "true") {
         }
         photo.innerHTML = "";
         const img = document.createElement("img");
+         let deleteB = document.getElementById("deleteImage");
+         deleteB.classList.remove("d-none");
         img.src = URL.createObjectURL(image.files[0]);
         img.classList.add("img-fluid", "rounded");
-
+        img.id = "imagePre";
         img.style.maxHeight = "190px";
         img.style.maxWidth = "100%";
         img.style.objectFit = "contain";
 
         photo.appendChild(img);
-
-
-
+        return error("imageDiv", image, "");
+       
 
     }
 
@@ -116,7 +121,7 @@ if (form && form.dataset.edit !== "true") {
             let message = "Select a segment";
             return error("segmentDiv", segment, message);
         }
-
+        return error("segmentDiv", segment, "");
 
     }
 
@@ -211,6 +216,14 @@ if (form && form.dataset.edit !== "true") {
         }, 3000);
     });
 
-
+function removeImage() {
+    let deleteB = document.getElementById("deleteImage");
+    let imageUpload = document.getElementById("imagePre");
+        deleteB.classList.add("d-none");
+        image.value = "";
+        imageUpload.src = "";
+   
+ }
 
 }
+ 
