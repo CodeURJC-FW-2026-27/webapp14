@@ -27,7 +27,7 @@ function editModel(brandId, modelId) {
         new Option(label, label, false, label.toLowerCase() === current),
       );
     }
-
+    console.log(select);
     element.replaceWith(select);
   }
 
