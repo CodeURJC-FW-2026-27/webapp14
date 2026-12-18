@@ -10,6 +10,7 @@ import { validateBrandData, nameValidator } from "./brandValidator.js";
 import { validateModelData } from "./modelValidator.js";
 import { getEditModelData } from "./getEditData.js";
 
+
 const router = express.Router();
 export default router;
 
@@ -50,7 +51,10 @@ router.get("/", async (req, res) => {
   const uniqueCountries = await carsCollection.distinct("country");
 
   res.render("index", {
-    brandCars,
+    brandCars: paginatedResults,
+    pages,
+    totalPages,
+    hasMultiplePages,
     uniqueCountries,
   });
 });
@@ -78,7 +82,7 @@ router.get("/createElement", (req, res) => {
     cancelUrl: "/",
     submitText: "CREATE",
     isEdit: false,
-    noSegment: true,
+    noSegment: true
   });
 });
 
@@ -121,17 +125,8 @@ router.post("/createElement", upload.single("bImage"), async (req, res) => {
   try {
     const validation = await validateBrandData(req.body, req.file);
 
-    if (!validation || validation.valid === false) {
-      const payload = {
-        valid: false,
-        messages: validation?.messages || {
-          general: ["Validation failed."],
-        },
-      };
-
-      return wantsJson
-        ? res.status(400).json(payload)
-        : res.render("errorPage", { error: payload });
+    if (!errors.valid) {
+        return res.json(errors);
     }
 
     const brand = creator.createBrand(req);
@@ -174,51 +169,71 @@ router.get("/validateBrandName", async (req, res) => {
   }
 });
 
+
 router.post("/detalle", upload.single("image"), async (req, res) => {
-  const brand = await carsCollection.findOne({ name: req.query.name });
+  const carsCollection = db.collection('cars');
+  const brandName = req.query.name;
+
+  const brand = await carsCollection.findOne({ name: brandName });
 
   if (!brand) {
-    return res.json({ errorMessage: "No se encuentra ninguna marca" });
+    return res.render("errorPage", {
+      error: "The brand does not exist."
+    });
   }
-
-  const validationError = await validateModelData(
-    carsCollection,
-    req.body,
-    brand._id,
-    null,
-    req.file,
-  );
+  const validationError = await validateModelData(carsCollection, req.body, brand._id, null, req.file);
   if (validationError) {
-    return res.json({ error: validationError });
+    return res.render("errorPage", {
+      error: validationError
+    });
   }
 
   const model = creator.createModel(req);
+
   await carsCollection.updateOne(
     { _id: brand._id },
-    { $push: { cars: model } },
+    { $push: { cars: model } }
   );
 
-  res.json({
-    successMessage: `The model ${model.model} has been added successfully`,
-    name: brand.name,
-    id: brand._id.toString(),
+  return res.render("success", {
+    message: `The model ${model.model} has been added successfully`,
+    name: brandName,
+    id: brand._id.toString()
   });
 });
 
 router.get("/search", async (req, res) => {
+  const carsCollection = db.collection("cars");
   const allCars = await carsCollection.find().toArray();
+
+  // Use imports from script.js
   const results = fPag.filterCars(allCars, req.query);
 
+  // Get the params
+  const { paginatedResults, pages, hasMultiplePages } = fPag.generatePagination(
+    results,
+    req.query.page,
+  );
+
+  // Build string to keep filters active
   const queryParams = new URLSearchParams(req.query);
   queryParams.delete("page");
-  const extraQuery = queryParams.toString();
+  const queryString = queryParams.toString()
+    ? `&${queryParams.toString()}`
+    : "";
+
+  let errorMessage = null;
+  if (results.length === 0) {
+    errorMessage =
+      "No se encontraron elementos con los requisitos seleccionados.";
+  }
 
   res.render("search", {
-    cars: results,
-    queryString: extraQuery ? `&${extraQuery}` : "",
-    error: results.length
-      ? null
-      : "No se encontraron elementos con los requisitos seleccionados.",
+    cars: paginatedResults,
+    pages,
+    hasMultiplePages,
+    queryString,
+    error: errorMessage,
   });
 });
 
@@ -283,6 +298,7 @@ router.get("/detalle/:id/edit", async (req, res) => {
     cancelUrl: `/detalle/${id}`,
     submitText: "SAVE CHANGES",
     isEdit: true,
+
     name: brand.name,
     year: brand.year,
     country: brand.country,
@@ -355,10 +371,7 @@ router.post("/detalle/:id/delete", async (req, res) => {
 
 // Delete model
 router.post("/detalle/:brandId/model/:modelId/delete", async (req, res) => {
-  const result = await setters.modelDelete(
-    req.params.brandId,
-    req.params.modelId,
-  );
+  const result = await setters.modelDelete(req.params.brandId, req.params.modelId);
 
   return res.json({
     ok: true,

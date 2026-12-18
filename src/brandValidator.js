@@ -4,15 +4,25 @@ import { ObjectId } from "mongodb";
 export const nameValidator = async (nameNew, excludeId = null) => {
   const query = { name: { $regex: new RegExp(`^${nameNew}$`, "i") } };
 
+<<<<<<< HEAD
   // Si se pasa un excludeId (en edición), ignoramos la propia marca para que no dé conflicto consigo misma
   if (excludeId) {
     query._id = { $ne: new ObjectId(excludeId) };
   }
 
   return await carsCollection.findOne(query);
+=======
+    // Si se pasa un excludeId (en edición), ignoramos la propia marca para que no de conflicto consigo misma
+    if (excludeId) {
+        query._id = { $ne: new ObjectId(excludeId) };
+    }
+
+    return await carsCollection.findOne(query);
+>>>>>>> validationsCreateElement
 };
 
 export const validateBrandData = async (body, file, currentBrand = null) => {
+<<<<<<< HEAD
   const { bName, bCountry, bYear, segment, stars, bDescription } = body;
   const errors = {
     valid: true,
@@ -26,6 +36,22 @@ export const validateBrandData = async (body, file, currentBrand = null) => {
       segmentDiv: [],
     },
   };
+=======
+    const { bName, bCountry, bYear, segment, stars, bDescription } = body;
+    const errors = {
+        valid: true,
+        messages: {
+            nameDiv: [],
+            yearDiv: [],
+            countryDiv: [],
+            ratingDiv: [],
+            descriptionDiv: [],
+            imageDiv: [],
+            segmentDiv: []
+        }
+    };
+    const hasImage = file || (currentBrand && currentBrand.img);
+>>>>>>> validationsCreateElement
 
   // Si es edición, la imagen es válida si se sube una nueva O si ya existe una previa en la base de datos
   const hasImage = file || (currentBrand && currentBrand.img);
@@ -76,6 +102,7 @@ export const validateBrandData = async (body, file, currentBrand = null) => {
     );
   }
 
+<<<<<<< HEAD
   const firstLetter = nameNew.charAt(0);
   if (nameNew && firstLetter !== firstLetter.toUpperCase()) {
     if (
@@ -86,6 +113,31 @@ export const validateBrandData = async (body, file, currentBrand = null) => {
       errors.messages.nameDiv.push(
         "The brand name must start with a capital letter",
       );
+=======
+    const countryText = bCountry.trim();
+    let expReg = /^[^0-9]+$/;
+    if (expReg.test(countryText === false)) {
+        if (!errors.messages.countryDiv.includes("The country cannot contain numbers")) {
+            errors.messages.countryDiv.push("The country cannot contain numbers");
+            errors.valid = false;
+        }
+        else {
+            errors.messages.countryDiv = errors.messages.countryDiv.filter(
+                message => message !== "The country cannot contain numbers");
+        }
+    }
+
+
+    const descriptionLength = bDescription.trim().length;
+    if (descriptionLength < 10 || descriptionLength > 150) {
+        if (!errors.messages.descriptionDiv.includes("The description must contain at least 10 characters and fewer than 151")) {
+            errors.messages.descriptionDiv.push("The description must contain at least 10 characters and fewer than 151");
+        }
+        errors.valid = false;
+    } else {
+        errors.messages.descriptionDiv = errors.messages.descriptionDiv.filter(
+            message => message !== "The description must contain at least 10 characters and fewer than 151");
+>>>>>>> validationsCreateElement
     }
     errors.valid = false;
   } else {
@@ -105,6 +157,7 @@ export const validateBrandData = async (body, file, currentBrand = null) => {
         "The description must contain at least 10 characters and fewer than 151",
       );
     }
+<<<<<<< HEAD
     errors.valid = false;
   } else {
     errors.messages.descriptionDiv = errors.messages.descriptionDiv.filter(
@@ -123,4 +176,9 @@ export const validateBrandData = async (body, file, currentBrand = null) => {
   }
 
   return errors;
+=======
+
+    
+    return errors;
+>>>>>>> validationsCreateElement
 };
