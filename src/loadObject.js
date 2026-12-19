@@ -1,6 +1,6 @@
 import { ObjectId } from "mongodb";
 
-export const createBrand = (req) => {
+export const loadBrand = (req) => {
     return {
         name: req.body.bName.trim(),
         country: req.body.bCountry,
@@ -13,7 +13,7 @@ export const createBrand = (req) => {
     };
 };
 
-export const createModel = (req) => {
+export const loadModel = (req) => {
     return {
         _id: new ObjectId(),
         model: req.body.model,

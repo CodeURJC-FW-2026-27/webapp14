@@ -1,7 +1,6 @@
 import { carsCollection } from "./db.js";
 import { ObjectId } from "mongodb";
-import { validateBrandData } from "./brandValidator.js";
-import { validateModelData } from "./modelValidator.js";
+import { validateBrandData, validateModelData } from "./validation.js";
 
 export async function setBrandUpdate(brandId, body, file) {
   if (!ObjectId.isValid(brandId)) return { redirect: "/" };
@@ -109,35 +108,3 @@ export async function setModelUpdate(brandId, modelId, body, file) {
   };
 }
 
-export async function setBrandDelete(brandId) {
-  const brand = await carsCollection.findOne({ _id: new ObjectId(brandId) });
-
-  await carsCollection.deleteOne({ _id: new ObjectId(brandId) });
-
-  return {
-    message: `The brand ${brand} has been deleted.`,
-    deletedOk: true,
-  };
-}
-
-export async function modelDelete(brandId, modelId) {
-  const brand = await carsCollection.findOne({
-    _id: new ObjectId(brandId),
-  });
-
-  if (!brand) {
-    return { redirect: "/" };
-  }
-
-  await carsCollection.updateOne(
-    { _id: new ObjectId(brandId) },
-    { $pull: { cars: { _id: new ObjectId(modelId) } } },
-  );
-
-  return {
-    message: `The model ${brand.name} has been deleted`,
-    name: brand.name,
-    id: brandId,
-    modelsCount: brand.cars.length,
-  };
-}

@@ -1,13 +1,13 @@
 import express from "express";
 import multer from "multer";
 import { ObjectId } from "mongodb";
-import * as fPag from "./filtersAndPagination.js";
-import * as creator from "./creatorBrands.js";
-import * as setters from "./update.js";
+import { filterCars } from "./filters.js";
+import { loadBrand, loadModel } from "./loadObject.js";
+import  {setBrandUpdate, setModelUpdate} from "./update.js";
+import { setBrandDelete, modelDelete } from "./deletes.js";
 import { carsCollection } from "./db.js";
 import { cargarJson } from "./load_data.js";
-import { validateBrandData, nameValidator } from "./brandValidator.js";
-import { validateModelData } from "./modelValidator.js";
+import { validateBrandData, validateModelData, nameValidator } from "./validation.js";
 import { getEditModelData } from "./getEditData.js";
 
 
@@ -51,10 +51,7 @@ router.get("/", async (req, res) => {
   const uniqueCountries = await carsCollection.distinct("country");
 
   res.render("index", {
-    brandCars: paginatedResults,
-    pages,
-    totalPages,
-    hasMultiplePages,
+    brandCars,
     uniqueCountries,
   });
 });
@@ -119,41 +116,23 @@ router.get("/detalle/:id", async (req, res) => {
 
 // Route to create a new element/brand
 router.post("/createElement", upload.single("bImage"), async (req, res) => {
-  const wantsJson =
-    req.headers.accept && req.headers.accept.includes("application/json");
 
-  try {
     const validation = await validateBrandData(req.body, req.file);
 
-    if (!errors.valid) {
+    if (validation.errors.valid === false) {
         return res.json(errors);
     }
-
-    const brand = creator.createBrand(req);
+    const brand = loadBrand(req);
     const result = await carsCollection.insertOne(brand);
 
     return res.json({
       valid: true,
       redirect: `/detalle/${result.insertedId}`,
     });
-  } catch (err) {
-    console.error("Error in POST /createElement:", err);
-
-    if (wantsJson) {
-      return res.status(500).json({
-        valid: false,
-        messages: {
-          general: [err.message || "Internal server error."],
-        },
-      });
-    }
-
-    return res.status(500).render("errorPage", { error: err });
-  }
 });
 
 router.get("/validateBrandName", async (req, res) => {
-  try {
+
     const name = (req.query.name || "").trim();
 
     if (name === "") {
@@ -162,11 +141,7 @@ router.get("/validateBrandName", async (req, res) => {
 
     const brand = await nameValidator(name);
 
-    return res.json({ exists: Boolean(brand) });
-  } catch (err) {
-    console.error("Error in GET /validateBrandName:", err);
-    return res.status(500).json({ exists: false, error: err.message });
-  }
+    return res.json({ exists: brand === name });
 });
 
 
@@ -176,44 +151,28 @@ router.post("/detalle", upload.single("image"), async (req, res) => {
 
   const brand = await carsCollection.findOne({ name: brandName });
 
-  if (!brand) {
-    return res.render("errorPage", {
-      error: "The brand does not exist."
-    });
-  }
+  if (!brand) 
+    return res.json({error: "The brand does not exist."});
+  
   const validationError = await validateModelData(carsCollection, req.body, brand._id, null, req.file);
-  if (validationError) {
-    return res.render("errorPage", {
-      error: validationError
-    });
-  }
-
-  const model = creator.createModel(req);
+  if (validationError) 
+    return res.json({error: validationError});
+  
+  const model = loadModel(req);
 
   await carsCollection.updateOne(
     { _id: brand._id },
     { $push: { cars: model } }
   );
 
-  return res.render("success", {
-    message: `The model ${model.model} has been added successfully`,
-    name: brandName,
-    id: brand._id.toString()
-  });
+  res.json({brandName});
 });
 
 router.get("/search", async (req, res) => {
-  const carsCollection = db.collection("cars");
   const allCars = await carsCollection.find().toArray();
 
   // Use imports from script.js
-  const results = fPag.filterCars(allCars, req.query);
-
-  // Get the params
-  const { paginatedResults, pages, hasMultiplePages } = fPag.generatePagination(
-    results,
-    req.query.page,
-  );
+  const results = filterCars(allCars, req.query);
 
   // Build string to keep filters active
   const queryParams = new URLSearchParams(req.query);
@@ -229,9 +188,7 @@ router.get("/search", async (req, res) => {
   }
 
   res.render("search", {
-    cars: paginatedResults,
-    pages,
-    hasMultiplePages,
+    cars: results,
     queryString,
     error: errorMessage,
   });
@@ -243,7 +200,7 @@ router.post("/detalle/:id/edit", upload.single("bImage"), async (req, res) => {
     req.headers.accept && req.headers.accept.includes("application/json");
 
   try {
-    const result = await setters.setBrandUpdate(id, req.body, req.file);
+    const result = await setBrandUpdate(id, req.body, req.file);
 
     if (result?.redirect) {
       return wantsJson
@@ -336,7 +293,7 @@ router.post(
       };
       console.log("mergedBody:", mergedBody);
 
-      const result = await setters.setModelUpdate(
+      const result = await setModelUpdate(
         brandId,
         modelId,
         mergedBody,
@@ -360,7 +317,7 @@ router.post(
 );
 
 router.post("/detalle/:id/delete", async (req, res) => {
-  const result = await setters.setBrandDelete(req.params.id);
+  const result = await setBrandDelete(req.params.id);
   if (result.deletedOk === true)
     return res.json({
       ok: true,
@@ -371,7 +328,7 @@ router.post("/detalle/:id/delete", async (req, res) => {
 
 // Delete model
 router.post("/detalle/:brandId/model/:modelId/delete", async (req, res) => {
-  const result = await setters.modelDelete(req.params.brandId, req.params.modelId);
+  const result = await modelDelete(req.params.brandId, req.params.modelId);
 
   return res.json({
     ok: true,
