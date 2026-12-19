@@ -286,12 +286,10 @@ router.post(
         return res.status(404).json({ error: "Modelo o marca no encontrados" });
       }
 
-      console.log("req.body:", req.body);
       const mergedBody = {
         ...actualData,
         ...req.body,
       };
-      console.log("mergedBody:", mergedBody);
 
       const result = await setModelUpdate(
         brandId,

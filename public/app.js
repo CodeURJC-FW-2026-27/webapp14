@@ -43,7 +43,6 @@ async function setDelete(typeButton, route, id) {
     window.location.href = "/";
     return;
   }
-  console.log(data);
   const carDelete = document.getElementById(`car-${id}`);
   carDelete.remove();
   if (data.modelsCount === 0) {

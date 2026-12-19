@@ -1,54 +1,66 @@
+function setEditButtonState(btn, mode, brandId, modelId) {
+  const isSave = mode === "save";
+  btn.innerHTML = isSave
+    ? `<i class="fas fa-save me-1"></i> Save changes`
+    : `<i class="fas fa-edit me-1"></i> Edit`;
+
+  btn.classList.toggle("btn-warning", !isSave);
+  btn.classList.toggle("text-dark", !isSave);
+  btn.classList.toggle("btn-success", isSave);
+  btn.classList.toggle("text-white", isSave);
+  btn.onclick = () => (isSave ? updateModel(brandId, modelId) : editModel(brandId, modelId));
+}
+
+function toggleTextFields(card, enabled) {
+  for (const campo of card.querySelectorAll(".editable")) {
+    campo.contentEditable = String(enabled);
+    campo.classList.toggle("border", enabled);
+    campo.classList.toggle("border-warning", enabled);
+    campo.classList.toggle("px-1", enabled);
+    campo.classList.toggle("rounded", enabled);
+  }
+}
+
+function collectModelData(card) {
+  const data = {};
+
+  for (const campo of card.querySelectorAll(".editable[data-field]")) {
+    data[campo.dataset.field] = (campo.textContent || "").replace(/\s+/g, " ").trim();
+  }
+
+  for (const select of card.querySelectorAll("select.editable-select[data-field]")) {
+    data[select.dataset.field] = (select.value || "").trim();
+  }
+
+  return data;
+}
+
 function editModel(brandId, modelId) {
   const card = document.getElementById(`car-${modelId}`);
   const editBtn = document.getElementById(`editModelBtn-${modelId}`);
   if (!card || !editBtn) return;
 
-  // Make regular editable text elements editable inline
-  const camposEditables = card.getElementsByClassName("editable");
-  for (const campo of camposEditables) {
-    campo.contentEditable = "true";
-    campo.classList.add("border", "border-warning", "px-1", "rounded");
-  }
+  toggleTextFields(card, true);
 
-  // Replace .editable-select elements with <select> dropdowns
-  for (const element of [...card.getElementsByClassName("editable-select")]) {
-    const current = element.textContent.trim().toLowerCase();
+  for (const el of card.querySelectorAll("span.editable-select")) {
+    const current = el.textContent.trim().toLowerCase();
     const select = document.createElement("select");
-    select.className =
-      "editable-select form-select form-select-sm d-inline-block w-auto";
-    select.dataset.field = element.dataset.field;
-    select.dataset.options = element.dataset.options || "";
+    select.className = "editable-select form-select form-select-sm d-inline-block w-auto";
+    select.dataset.field = el.dataset.field || "";
+    select.dataset.options = el.dataset.options || "";
 
-    // Add each comma-separated option and keep the current value selected
-    for (const raw of element.dataset.options.split(",")) {
+    for (const raw of select.dataset.options.split(",")) {
       const label = raw.trim();
-      if (!label) continue;
-      select.add(
-        new Option(label, label, false, label.toLowerCase() === current),
-      );
+      if (label) {
+        select.add(new Option(label, label, false, label.toLowerCase() === current));
+      }
     }
 
-    element.replaceWith(select);
+    el.replaceWith(select);
   }
 
-  // Switch button to Save mode
-  editBtn.innerHTML = `<i class="fas fa-save me-1"></i> Save changes`;
-  editBtn.classList.replace("btn-warning", "btn-success");
-  editBtn.classList.replace("text-dark", "text-white");
-  editBtn.setAttribute("onclick", `updateModel('${brandId}', '${modelId}')`);
-
-  camposEditables[0]?.focus();
-}
-
-function getEditableValue(node) {
-  if (
-    node.tagName === "SELECT" ||
-    node.tagName === "INPUT" ||
-    node.tagName === "TEXTAREA"
-  ) {
-    return (node.value || "").trim();
-  }
-  return (node.textContent || "").replace(/\s+/g, " ").trim();
+  setEditButtonState(editBtn, "save", brandId, modelId);
+  card.querySelector(".editable")?.focus();
 }
 
 async function updateModel(brandId, modelId) {
@@ -56,77 +68,48 @@ async function updateModel(brandId, modelId) {
   const editBtn = document.getElementById(`editModelBtn-${modelId}`);
   if (!card || !editBtn) return;
 
-  const camposEditables = card.getElementsByClassName("editable");
-  const selectsEditables = card.getElementsByClassName("editable-select");
-  const updatedData = {};
-
-  // Recoger valores de elementos editables regulares
-  for (const campo of camposEditables) {
-    if (!campo.dataset.field) continue;
-    updatedData[campo.dataset.field] = getEditableValue(campo);
-  }
-
-  // Recoger valores de los <select>
-  for (const selectItem of selectsEditables) {
-    if (!selectItem.dataset.field) continue;
-    updatedData[selectItem.dataset.field] = getEditableValue(selectItem);
-  }
-
+  const updatedData = collectModelData(card);
   const previousBtnHtml = editBtn.innerHTML;
+
   editBtn.disabled = true;
   editBtn.innerHTML = `<i class="fas fa-spinner fa-spin me-1"></i> Saving...`;
 
   try {
     const response = await fetch(`/detalle/${brandId}/model/${modelId}/edit`, {
       method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-      },
+      headers: { "Content-Type": "application/json" },
       body: JSON.stringify(updatedData),
     });
 
     const rawText = await response.text();
     let data = {};
-    try {
-      data = rawText ? JSON.parse(rawText) : {};
-    } catch {
-      throw new Error(
-        `Respuesta no JSON (${response.status}): ${rawText.slice(0, 120)}`,
-      );
+    if (rawText) {
+      try {
+        data = JSON.parse(rawText);
+      } catch {
+        throw new Error(`Respuesta no JSON (${response.status}): ${rawText.slice(0, 120)}`);
+      }
     }
 
     if (!response.ok || data.error) {
-      alert(data.error || `Error HTTP ${response.status}`);
-      editBtn.innerHTML = previousBtnHtml;
-      return;
+      throw new Error(data.error || `Error HTTP ${response.status}`);
     }
 
-    // Desactivar edición inline en campos regulares
-    for (const campo of camposEditables) {
-      campo.contentEditable = "false";
-      campo.classList.remove("border", "border-warning", "px-1", "rounded");
-    }
+    toggleTextFields(card, false);
 
-    // Convertir <select> de vuelta a <span>
-    for (const selectItem of [...selectsEditables]) {
-      if (selectItem.tagName !== "SELECT") continue;
-
+    for (const select of card.querySelectorAll("select.editable-select")) {
       const span = document.createElement("span");
       span.className = "editable-select";
-      span.dataset.field = selectItem.dataset.field;
-      span.dataset.options = selectItem.dataset.options || "";
-      span.textContent = selectItem.value;
-      selectItem.replaceWith(span);
+      span.dataset.field = select.dataset.field || "";
+      span.dataset.options = select.dataset.options || "";
+      span.textContent = select.value;
+      select.replaceWith(span);
     }
 
-    // Restaurar botón a modo Edit
-    editBtn.innerHTML = `<i class="fas fa-edit me-1"></i> Edit`;
-    editBtn.classList.replace("btn-success", "btn-warning");
-    editBtn.classList.replace("text-white", "text-dark");
-    editBtn.setAttribute("onclick", `editModel('${brandId}', '${modelId}')`);
+    setEditButtonState(editBtn, "edit", brandId, modelId);
   } catch (err) {
     console.error("Error al guardar:", err);
-    alert("Error al guardar los cambios.");
+    alert(err.message || "Error al guardar los cambios.");
     editBtn.innerHTML = previousBtnHtml;
   } finally {
     editBtn.disabled = false;
