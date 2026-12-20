@@ -97,7 +97,7 @@
         <h3 class="h4 mb-0">Models</h3>
         <button type="button" onclick="showForm()" class="btn btn-success btn-sm">
           <i class="fas fa-plus me-1"></i>add Model
-        </button>
+        </button> 
       </div>
 
       {{>carCard}}
@@ -111,11 +111,14 @@
   </main>
   {{> addModel}}
   {{> modal}}
+  {{> successModal}}
   {{> spinner}}
   {{> footer}}
   <script src="/app.js"></script>
   <script src="/EditModel.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/mustache@4.2.0/mustache.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/mustache@4.2.0/mustache.min.js"></script>
+  <script src="/createModelValidator.js"></script>
+  <script src="/formZoneImage.js"></script>
 </body>
 
 </html>

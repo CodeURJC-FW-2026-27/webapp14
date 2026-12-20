@@ -1,7 +1,7 @@
 
 const form = document.getElementById("formCreator");
 
-if (form && form.dataset.edit !== "true") {
+if (form) {
     const brand = document.getElementById("brand");
     const year = document.getElementById("year");
     const country = document.getElementById("country");
@@ -11,7 +11,16 @@ if (form && form.dataset.edit !== "true") {
     const segment = document.getElementById("segment");
     const button = document.getElementById("send");
     const spinner = document.getElementById("spinner");
+    const isEdit = document.getElementById("modeIsEdit").value;
+    const successModal = document.getElementById("errorModal");
+    let uri = "";
 
+    successModal.addEventListener("hidden.bs.modal", () => {
+        if (uri !== "") {
+            window.location.href = uri;
+        }
+    });
+    console.log(isEdit);
     function error(id, input, message) {
         const div = document.getElementById(id);
         div.innerHTML = "";
@@ -31,13 +40,13 @@ if (form && form.dataset.edit !== "true") {
         let message = "";
         if (brand.value.trim() === "") {
             message = "Enter a brand name.";
-             return error("nameDiv", brand, message);
+            return error("nameDiv", brand, message);
         } else if (brand.value.trim()[0] !== brand.value.trim()[0].toUpperCase()) {
             message = "The brand name must start with a capital letter.";
-             return error("nameDiv", brand, message);
+            return error("nameDiv", brand, message);
         }
         return error("nameDiv", brand, "");
-       
+
     }
 
     function checkYear() {
@@ -45,13 +54,13 @@ if (form && form.dataset.edit !== "true") {
 
         if (year.value === "") {
             message = "Enter a foundation date.";
-             return error("yearDiv", year, message);
+            return error("yearDiv", year, message);
         } else if (year.value > new Date().toISOString().slice(0, 10)) {
             message = "The date cannot be in the future.";
-             return error("yearDiv", year, message);
+            return error("yearDiv", year, message);
         }
         return error("yearDiv", year, "");
-       
+
     }
 
     function checkCountry() {
@@ -83,38 +92,24 @@ if (form && form.dataset.edit !== "true") {
             let message = "The description must contain between 10 and 150 characters"
             return error("descriptionDiv", description, message);
         }
-       return error("descriptionDiv", description, "");
+        return error("descriptionDiv", description, "");
 
     }
+
 
     function checkImage() {
         let file = image.files[0];
         let message = "";
-        const photo = document.getElementById("imagePreview");
 
-        if (!file) {
+        if (!file && isEdit !== "true") {
             message = "Select an image.";
-            return error("imageDiv", image, message);
-        } else if (!file.type.startsWith("image/")) {
+        } else if (file && !file.type.startsWith("image/")) {
             message = "The file must be an image.";
-            return error("imageDiv", image, message);
         }
-        photo.innerHTML = "";
-        const img = document.createElement("img");
-         let deleteB = document.getElementById("deleteImage");
-         deleteB.classList.remove("d-none");
-        img.src = URL.createObjectURL(image.files[0]);
-        img.classList.add("img-fluid", "rounded");
-        img.id = "imagePre";
-        img.style.maxHeight = "190px";
-        img.style.maxWidth = "100%";
-        img.style.objectFit = "contain";
 
-        photo.appendChild(img);
-        return error("imageDiv", image, "");
-       
-
+        return error("imageDiv", image, message);
     }
+
 
     function checkSegment() {
         if (segment.value === "") {
@@ -125,24 +120,10 @@ if (form && form.dataset.edit !== "true") {
 
     }
 
-    async function checkName() {
-        const res = await fetch("/validateBrandName?name=" + brand.value.trim());
-        const data = await res.json();
 
-        if (data.exists) {
-            error("nameDiv", brand, "This name already exists.");
-            return false;
-        }
-
-        return true;
-    }
 
     brand.addEventListener("input", checkBrand);
-    brand.addEventListener("blur", async () => {
-        if (checkBrand()) {
-            await checkName();
-        }
-    });
+
 
     year.addEventListener("change", checkYear);
     country.addEventListener("input", checkCountry);
@@ -172,14 +153,6 @@ if (form && form.dataset.edit !== "true") {
         button.disabled = true;
         spinner.classList.remove("d-none");
 
-        const nameOk = await checkName();
-
-        if (!nameOk) {
-            button.disabled = false;
-            spinner.classList.add("d-none");
-            return;
-        }
-
         const res = await fetch(form.action, {
             method: "POST",
             body: new FormData(form),
@@ -202,6 +175,8 @@ if (form && form.dataset.edit !== "true") {
                 }
             }
 
+            uri = "";
+            document.getElementById("resultTitle").textContent = "There have been errors";
             document.getElementById("errorMessage").innerHTML = message;
 
             bootstrap.Modal.getOrCreateInstance(
@@ -211,19 +186,21 @@ if (form && form.dataset.edit !== "true") {
             return;
         }
 
-        setTimeout(() => {
-            window.location.href = data.redirect;
-        }, 3000);
+        spinner.classList.add("d-none");
+        uri = data.redirect;
+        document.getElementById("resultTitle").textContent = "It has worked correctly";
+        document.getElementById("errorMessage").innerHTML = "It has been created correctly";
+
+        bootstrap.Modal.getOrCreateInstance(successModal).show();
     });
 
-function removeImage() {
-    let deleteB = document.getElementById("deleteImage");
-    let imageUpload = document.getElementById("imagePre");
+    function removeImage() {
+        let deleteB = document.getElementById("deleteImage");
+        let imageUpload = document.getElementById("imagePre");
         deleteB.classList.add("d-none");
         image.value = "";
         imageUpload.src = "";
-   
- }
+
+    }
 
 }
- 
