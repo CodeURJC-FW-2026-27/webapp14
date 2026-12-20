@@ -12,6 +12,14 @@ if (form) {
     const button = document.getElementById("send");
     const spinner = document.getElementById("spinner");
     const isEdit = document.getElementById("modeIsEdit").value;
+    const successModal = document.getElementById("errorModal");
+    let uri = "";
+
+    successModal.addEventListener("hidden.bs.modal", () => {
+        if (uri !== "") {
+            window.location.href = uri;
+        }
+    });
     console.log(isEdit);
     function error(id, input, message) {
         const div = document.getElementById(id);
@@ -95,7 +103,7 @@ if (form) {
 
         if (!file && isEdit !== "true") {
             message = "Select an image.";
-        } else if (!file.type.startsWith("image/")) {
+        } else if (file && !file.type.startsWith("image/")) {
             message = "The file must be an image.";
         }
 
@@ -112,24 +120,10 @@ if (form) {
 
     }
 
-    async function checkName() {
-        const res = await fetch("/validateBrandName?name=" + brand.value.trim());
-        const data = await res.json();
 
-        if (data.exists) {
-            error("nameDiv", brand, "This name already exists.");
-            return false;
-        }
-
-        return true;
-    }
 
     brand.addEventListener("input", checkBrand);
-    brand.addEventListener("blur", async () => {
-        if (checkBrand()) {
-            await checkName();
-        }
-    });
+
 
     year.addEventListener("change", checkYear);
     country.addEventListener("input", checkCountry);
@@ -159,14 +153,6 @@ if (form) {
         button.disabled = true;
         spinner.classList.remove("d-none");
 
-        const nameOk = await checkName();
-
-        if (!nameOk) {
-            button.disabled = false;
-            spinner.classList.add("d-none");
-            return;
-        }
-
         const res = await fetch(form.action, {
             method: "POST",
             body: new FormData(form),
@@ -189,6 +175,8 @@ if (form) {
                 }
             }
 
+            uri = "";
+            document.getElementById("resultTitle").textContent = "There have been errors";
             document.getElementById("errorMessage").innerHTML = message;
 
             bootstrap.Modal.getOrCreateInstance(
@@ -198,9 +186,12 @@ if (form) {
             return;
         }
 
-        setTimeout(() => {
-            window.location.href = data.redirect;
-        }, 3000);
+        spinner.classList.add("d-none");
+        uri = data.redirect;
+        document.getElementById("resultTitle").textContent = "It has worked correctly";
+        document.getElementById("errorMessage").innerHTML = "It has been created correctly";
+
+        bootstrap.Modal.getOrCreateInstance(successModal).show();
     });
 
     function removeImage() {

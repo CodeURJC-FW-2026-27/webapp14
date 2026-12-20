@@ -86,11 +86,22 @@ async function checkData(event, id) {
 
   const result = await response.json();
   setSpinner(false);
-  if (!response.ok || !result.ok) {
-    if (errorMessage) {
-      errorMessage.innerHTML = result.error || "Error al validar los datos";
-      errorMessage.classList.remove("d-none");
+  if (!response.ok || !result.valid) {
+    let message = "";
+
+    if (result.messages) {
+      for (const field in result.messages) {
+        if (result.messages[field].length > 0) {
+          message += result.messages[field].join("<br>") + "<br>";
+        }
+      }
+    } else {
+      message = result.error || "Error validating data";
     }
+
+    document.getElementById("resultTitle").textContent = "We have found errors";
+    document.getElementById("resultMessage").innerHTML = message;
+    bootstrap.Modal.getOrCreateInstance(document.getElementById("successModal")).show();
     return;
   }
   await addNewModel(result.model);
@@ -101,6 +112,9 @@ async function checkData(event, id) {
   dropHint.style.display = "block";
   deleteB.classList.add("d-none");
   addModelContainer.classList.add("d-none");
+  document.getElementById("resultTitle").textContent = "Success";
+  document.getElementById("resultMessage").innerHTML = result.message;
+  bootstrap.Modal.getOrCreateInstance(document.getElementById("resultModal")).show();
 }
 
 function showForm() {

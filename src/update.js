@@ -17,7 +17,7 @@ export async function setBrandUpdate(brandId, body, file) {
   const updatedBrand = {
     name: (body.bName || "").trim(),
     country: (body.bCountry || "").trim(),
-    year: (body.bYear || "").trim(),
+    year: (body.bYear || "").trim().split("-").reverse().join("-"),
     rating: body.stars,
     segment: body.segment,
     description: (body.bDescription || "").trim(),
@@ -55,7 +55,7 @@ export async function setModelUpdate(brandId, modelId, body, file) {
   );
 
   // 2. Ejecutar las validaciones centralizadas
-  const validationError = await validateModelData(
+  const errors = await validateModelData(
     carsCollection,
     body,
     brandObjectId,
@@ -64,8 +64,16 @@ export async function setModelUpdate(brandId, modelId, body, file) {
     currentModel,
   );
 
-  if (validationError) {
-    return { error: validationError };
+  if (!errors.valid) {
+    let message = "";
+
+    for (const field in errors.messages) {
+      if (errors.messages[field].length > 0) {
+        message += errors.messages[field].join(" ") + " ";
+      }
+    }
+
+    return { error: message };
   }
 
   // 3. Preparar los datos actualizados

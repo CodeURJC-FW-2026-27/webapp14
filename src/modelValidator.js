@@ -6,7 +6,6 @@ export const validateModelData = async (
   file = null,
   currentModel = null,
 ) => {
-  // **We take all the data so its easier to work with**
   const {
     model,
     plate,
@@ -22,79 +21,114 @@ export const validateModelData = async (
     discount,
   } = body;
 
-  // **We look if the user has uploaded a new image if not it keep the old one**
+  const errors = {
+    valid: true,
+    messages: {
+      modelDiv: [],
+      plateDiv: [],
+      kmDiv: [],
+      yearDiv: [],
+      doorsDiv: [],
+      conditionDiv: [],
+      engineDiv: [],
+      gearboxDiv: [],
+      horsePowerDiv: [],
+      priceDiv: [],
+      origPriceDiv: [],
+      discountDiv: [],
+      imageDiv: [],
+    },
+  };
+
   const hasImage = file || (currentModel && currentModel.image);
 
-  // **We look if any parameter is undefined, if is then message**
-  if (
-    !model ||
-    !plate ||
-    !km ||
-    !year ||
-    !doors ||
-    !condition ||
-    !motor ||
-    !gearbox ||
-    !horsepower ||
-    !price ||
-    !originalPrice ||
-    !discount ||
-    !hasImage
-  ) {
-    return "There are fields left to complete or an image is missing";
+  const fields = {
+    modelDiv: model,
+    plateDiv: plate,
+    kmDiv: km,
+    yearDiv: year,
+    doorsDiv: doors,
+    conditionDiv: condition,
+    engineDiv: motor,
+    gearboxDiv: gearbox,
+    horsePowerDiv: horsepower,
+    priceDiv: price,
+    origPriceDiv: originalPrice,
+    discountDiv: discount,
+    imageDiv: hasImage,
+  };
+
+  for (const field in errors.messages) {
+    if (!fields[field] || String(fields[field]).trim() === "") {
+      errors.messages[field].push(
+        "There are fields left to complete or an image is missing",
+      );
+      errors.valid = false;
+    }
   }
 
-  // **We look if the plate is the correct length**
-  if (plate.trim().length !== 7) {
-    return "The license plate must have 7 characters.";
+  const modelText = String(model || "").trim();
+  const plateText = String(plate || "").trim();
+  const yearText = String(year || "").trim();
+
+  if (modelText !== "") {
+    const firstLetter = modelText.charAt(0);
+
+    if (firstLetter !== firstLetter.toUpperCase()) {
+      errors.messages.modelDiv.push("The model name must start with a capital letter");
+      errors.valid = false;
+    }
   }
 
-  // **We look if the year is the correct length**
-  if (String(year).trim().length !== 4) {
-    return "The year must have 4 digits.";
+  if (plateText !== "" && plateText.length !== 7) {
+    errors.messages.plateDiv.push("The license plate must have 7 characters");
+    errors.valid = false;
   }
 
-  // **We take the first letter and see if  its capital letter**
-  const firstLetter = model.trim().charAt(0);
-
-  if (firstLetter !== firstLetter.toUpperCase()) {
-    return "The model name must start with a capital letter.";
+  if (yearText !== "" && yearText.length !== 4) {
+    errors.messages.yearDiv.push("The year must have 4 digits");
+    errors.valid = false;
   }
 
-  // **We look is the brand exists in the db, if not message**
+  if (file && !file.mimetype.startsWith("image/")) {
+    errors.messages.imageDiv.push("The file must be an image");
+    errors.valid = false;
+  }
+
   const brand = await carsCollection.findOne({ _id: brandObjectId });
 
   if (!brand) {
-    return "The brand does not exist.";
+    errors.messages.modelDiv.push("The brand does not exist");
+    errors.valid = false;
+    return errors;
   }
 
- //**It takes out spaces and takes away capital leters from model ,car plate and id of model**
-  const normalizedModel = model.trim().toLowerCase();
-  const normalizedPlate = plate.trim().toLowerCase();
+  const normalizedModel = modelText.toLowerCase();
+  const normalizedPlate = plateText.toLowerCase();
   const currentId = modelObjectId?.toString();
 
-  // Gets the brand's cars (or []) and skips the current car when checking duplicates
   const isOtherCar = (car) => !currentId || car._id.toString() !== currentId;
   const cars = brand.cars ?? [];
 
-  // We  check is there is other car  with the same model (name)
   if (
+    normalizedModel !== "" &&
     cars.some(
       (car) => isOtherCar(car) && car.model.toLowerCase() === normalizedModel,
     )
   ) {
-    return "This model already exists.";
+    errors.messages.modelDiv.push("This model already exists");
+    errors.valid = false;
   }
 
-  // We  check is there is other car with the same car plate
   if (
+    normalizedPlate !== "" &&
     cars.some(
       (car) => isOtherCar(car) && car.plate.toLowerCase() === normalizedPlate,
     )
   ) {
-    return "Another model already uses this license plate.";
+    errors.messages.plateDiv.push("This plate exists");
+    errors.valid = false;
   }
 
-  // if all is correct then we give back null
-  return null;
+  return errors;
 };

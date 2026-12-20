@@ -91,7 +91,7 @@ export const validateBrandData = async (body, file, currentBrand = null) => {
 
     const countryText = bCountry.trim();
     let expReg = /^[^0-9]+$/;
-    if (expReg.test(countryText === false)) {
+    if (expReg.test(countryText) === false) {
         if (!errors.messages.countryDiv.includes("The country cannot contain numbers")) {
             errors.messages.countryDiv.push("The country cannot contain numbers");
             errors.valid = false;
