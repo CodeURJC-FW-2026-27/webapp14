@@ -89,7 +89,6 @@ export async function setModelUpdate(brandId, modelId, body, file) {
     "cars.$.motor": body.motor,
     "cars.$.gearbox": body.gearbox,
     "cars.$.horsepower": body.horsepower,
-    "cars.$.financingOptions": body.financingOptions || "no",
     "cars.$.price": body.price,
     "cars.$.originalPrice": body.originalPrice,
     "cars.$.discount": body.discount,
