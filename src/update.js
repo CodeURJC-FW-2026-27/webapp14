@@ -1,6 +1,7 @@
 import { carsCollection } from "./db.js";
 import { ObjectId } from "mongodb";
-import { validateBrandData, validateModelData } from "./validation.js";
+import { validateBrandData} from "./brandValidator.js";
+import { validateModelData } from "./modelValidator.js";
 
 export async function setBrandUpdate(brandId, body, file) {
   if (!ObjectId.isValid(brandId)) return { redirect: "/" };
