@@ -26,7 +26,6 @@ export const loadModel = (req) => {
         motor: req.body.motor,
         gearbox: req.body.gearbox,
         horsepower: req.body.horsepower,
-        financingOptions: req.body.financingOptions,
         image: req.file ? req.file.filename : null,
         price: req.body.price,
         originalPrice: req.body.originalPrice,

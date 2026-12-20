@@ -31,6 +31,5 @@ export async function getEditModelData(brandId, modelId) {
     [`condition${cap(model.condition)}`]: true,
     [`motor${cap(model.motor)}`]: true,
     [`gearbox${cap(model.gearbox)}`]: true,
-    hasFinancing: model.financingOptions === "yes",
   };
 }

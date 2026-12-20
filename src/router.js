@@ -124,7 +124,7 @@ router.post("/createElement", upload.single("bImage"), async (req, res) => {
     return res.json(errors);
   }
 
-  const brand = creator.createBrand(req);
+  const brand = loadBrand(req);
   const result = await carsCollection.insertOne(brand);
 
   res.json({
@@ -331,7 +331,7 @@ router.post("/processData/:id", upload.single("image"), async (req, res) => {
     return res.json(errors);
   }
 
-  const model = creator.createModel(req);
+  const model = loadModel(req);
 
   await carsCollection.updateOne(
     { _id: brand._id },
