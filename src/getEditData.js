@@ -1,23 +1,13 @@
 import { ObjectId } from "mongodb";
-import { db } from "./db.js";
+import { carsCollection } from "./db.js";
 
 export async function getEditModelData(brandId, modelId) {
-  const carsCollection = db.collection("cars");
 
   // **It makes all words start  with captital leter**
   const cap = (str = "") => str.slice(0, 1).toUpperCase() + str.slice(1);
 
-  // **We look if the brandId is valid one, if not redirect**
-  if (!ObjectId.isValid(brandId)) {
-    return { redirect: "/" };
-  }
-
   // **Looks for brand, if not redirect**
   const brand = await carsCollection.findOne({ _id: new ObjectId(brandId) });
-
-  if (!brand) {
-    return { redirect: "/" };
-  }
 
   // **Looks and for model in all the aray, if not redirect to detail**
   const model = (brand.cars || []).find(

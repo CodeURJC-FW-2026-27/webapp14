@@ -1,3 +1,4 @@
+
 const form = document.getElementById("formCreator");
 
 if (form && form.dataset.edit !== "true") {
@@ -28,14 +29,15 @@ if (form && form.dataset.edit !== "true") {
 
     function checkBrand() {
         let message = "";
-
         if (brand.value.trim() === "") {
             message = "Enter a brand name.";
+             return error("nameDiv", brand, message);
         } else if (brand.value.trim()[0] !== brand.value.trim()[0].toUpperCase()) {
             message = "The brand name must start with a capital letter.";
+             return error("nameDiv", brand, message);
         }
-
-        return error("nameDiv", brand, message);
+        return error("nameDiv", brand, "");
+       
     }
 
     function checkYear() {
@@ -43,16 +45,27 @@ if (form && form.dataset.edit !== "true") {
 
         if (year.value === "") {
             message = "Enter a foundation date.";
+             return error("yearDiv", year, message);
         } else if (year.value > new Date().toISOString().slice(0, 10)) {
             message = "The date cannot be in the future.";
+             return error("yearDiv", year, message);
         }
-
-        return error("yearDiv", year, message);
+        return error("yearDiv", year, "");
+       
     }
 
     function checkCountry() {
-        let message = country.value.trim() === "" ? "Enter a country." : "";
-        return error("countryDiv", country, message);
+        let expReg = /^[^0-9]+$/
+        if (country.value.trim() === "") {
+            let message = "Enter a country";
+            return error("countryDiv", country, message);
+        }
+        if (expReg.test(country.value.trim()) === false) {
+            let message = "The country cannot contain numbers";
+            return error("countryDiv", country, message);
+        }
+        return error("countryDiv", country, "");
+
     }
 
     function checkStars() {
@@ -61,31 +74,59 @@ if (form && form.dataset.edit !== "true") {
     }
 
     function checkDescription() {
-        let n = description.value.trim().length;
-        let message = n < 10 || n > 150 ? "The description must contain between 10 and 150 characters." : "";
-        return error("descriptionDiv", description, message);
+        let descText = description.value.trim().length;
+        if (description.value.trim() === "") {
+            let message = "Enter a descripcion";
+            return error("descriptionDiv", description, message);
+        }
+        if (descText > 150 || descText < 10) {
+            let message = "The description must contain between 10 and 150 characters"
+            return error("descriptionDiv", description, message);
+        }
+       return error("descriptionDiv", description, "");
+
     }
 
     function checkImage() {
         let file = image.files[0];
         let message = "";
+        const photo = document.getElementById("imagePreview");
 
         if (!file) {
             message = "Select an image.";
+            return error("imageDiv", image, message);
         } else if (!file.type.startsWith("image/")) {
             message = "The file must be an image.";
+            return error("imageDiv", image, message);
         }
+        photo.innerHTML = "";
+        const img = document.createElement("img");
+         let deleteB = document.getElementById("deleteImage");
+         deleteB.classList.remove("d-none");
+        img.src = URL.createObjectURL(image.files[0]);
+        img.classList.add("img-fluid", "rounded");
+        img.id = "imagePre";
+        img.style.maxHeight = "190px";
+        img.style.maxWidth = "100%";
+        img.style.objectFit = "contain";
 
-        return error("imageDiv", image, message);
+        photo.appendChild(img);
+        return error("imageDiv", image, "");
+       
+
     }
 
     function checkSegment() {
-        let message = segment.value === "" ? "Select a segment." : "";
-        return error("segmentDiv", segment, message);
+        if (segment.value === "") {
+            let message = "Select a segment";
+            return error("segmentDiv", segment, message);
+        }
+        return error("segmentDiv", segment, "");
+
     }
 
     async function checkName() {
-        const res = await fetch("/validateBrandName?name=" + encodeURIComponent(brand.value.trim()));
+        const res = await fetch("/validateBrandName?name=" + brand.value.trim());
         const data = await res.json();
 
         if (data.exists) {
@@ -97,7 +138,6 @@ if (form && form.dataset.edit !== "true") {
     }
 
     brand.addEventListener("input", checkBrand);
-
     brand.addEventListener("blur", async () => {
         if (checkBrand()) {
             await checkName();
@@ -110,6 +150,9 @@ if (form && form.dataset.edit !== "true") {
     description.addEventListener("input", checkDescription);
     image.addEventListener("change", checkImage);
     segment.addEventListener("change", checkSegment);
+
+
+
 
     form.addEventListener("submit", async (event) => {
         event.preventDefault();
@@ -172,4 +215,15 @@ if (form && form.dataset.edit !== "true") {
             window.location.href = data.redirect;
         }, 3000);
     });
+
+function removeImage() {
+    let deleteB = document.getElementById("deleteImage");
+    let imageUpload = document.getElementById("imagePre");
+        deleteB.classList.add("d-none");
+        image.value = "";
+        imageUpload.src = "";
+   
+ }
+
 }
+ 
