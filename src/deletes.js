@@ -1,5 +1,8 @@
+import { carsCollection } from "./db.js";
+import { ObjectId } from "mongodb";
+
 export async function setBrandDelete(brandId) {
-  const brand = await carsCollection.findOne({ _id: new ObjectId(brandId) });
+  const brand = await carsCollection.findOne({ _id: new ObjectId(brandId)});
 
   await carsCollection.deleteOne({ _id: new ObjectId(brandId) });
 

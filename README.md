@@ -303,4 +303,61 @@ Para realizar búsquedas avanzadas sobre la entidad principal, se dispondrá de 
 - **[brandValidator](https://github.com/CodeURJC-FW-2026-27/webapp14/main/brandValidator.js)**: Validaciones de negocio para las marcas.
 - **[modelValidator](https://github.com/CodeURJC-FW-2026-27/webapp14/main/modelValidator.js)**: Validaciones de integridad para los modelos de coches.
 # Video explicativo: https://youtu.be/lRugIVFn3lM?si=AkBa0pmJd2gDLHMQ
+# Participación en la práctica 3
+## Fernando Cuesta
 
+
+
+ * **Commits más significativos:**
+* [Commit 1]
+* [Commit 2]
+* [Commit 3]
+* [Commit 4]
+* [Commit 5]
+
+* **ficheros en los que más he participado:**
+
+## Adrián Dueñas
+
+
+ * **Commits más significativos:**
+* [Commit 1]
+* [Commit 2]
+* [Commit 3]
+* [Commit 4]
+* [Commit 5]
+
+* **ficheros en los que más he participado:**
+
+## Joaquín Farias Ovelar
+
+* **implementación modales:**
+  * Modales tanto de confirmación de borrado de marca/modelo y de inserción de formulario de nuevo modelo.
+  * Modularización de la lógica.
+
+* **Implementación inserción y borrado mediante AJAX**
+  * Lógica añadida en el frontend para inserción y borrado de elementos de forma asíncrona.
+  * Se emplea un spinner para visualizar de forma visual la espera de la respuesta del servidor.
+
+* **Modularización del proyecto:**
+  * Añadido nuevos archivos separados según su respectiva lógica de negocio.
+
+* **Actualización y revisión de datos:**
+  * He cambiado nombres de archivos, variables, para que sean legibles a la hora de revisar y tengan sentido, así como la organización de este.
+
+
+### Commits Más Significativos (ACTUALIZADO)
+* [Commit 1](https://github.com/CodeURJC-FW-2026-27/webapp14/commit/b009fdadc43e763f4cecebf462325140b1e636c8)
+* [Commit 2](https://github.com/CodeURJC-FW-2026-27/webapp14/commit/5adc386905f913360490a3fcc3aa2dcf0bd4941e)
+* [Commit 3](https://github.com/CodeURJC-FW-2026-27/webapp14/commit/40adf376557f833e41dc8b1b85fa85a46ad09c87)
+* [Commit 4](https://github.com/CodeURJC-FW-2026-27/webapp14/commit/afe217d35a2e78382d1cbab870f168ae71f16406)
+* [Commit 5](https://github.com/CodeURJC-FW-2026-27/webapp14/commit/83f3253001b737d36df4b33a5b280aeda2b5a522)
+
+---
+
+### Ficheros con Mayor Participación
+- **[app](https://github.com/CodeURJC-FW-2026-27/webapp14/blob/main/public/app.js)**: Lógica de negocio de inserción y borrado de elementos.
+- **[editModel](https://github.com/CodeURJC-FW-2026-27/webapp14/blob/main/public/editModel.js)**: Lógica de negocio de la edición de un modelo.
+- **[router](https://github.com/CodeURJC-FW-2026-27/webapp14/blob/main/router.js)**: Revisión y actualización de variables, archivos y rutas.
+- **[validation](https://github.com/CodeURJC-FW-2026-27/webapp14/blob/main/validation.js)**: Comprobación y actualiación de las validaciones del backend.
+- **[loadObject](https://github.com/CodeURJC-FW-2026-27/webapp14/main/loadObject.js)**: Comprobación y actualiación de las validaciones del backend.
