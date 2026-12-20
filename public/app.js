@@ -95,6 +95,11 @@ async function checkData(event, id) {
   }
   await addNewModel(result.model);
   event.target.reset();
+  previewImg.removeAttribute("src");
+  previewImg.style.display = "none";
+  previewCard.style.display = "flex";
+  dropHint.style.display = "block";
+  deleteB.classList.add("d-none");
   addModelContainer.classList.add("d-none");
 }
 

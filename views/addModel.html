@@ -1,138 +1,183 @@
 <div id="addModelContainer" class="d-none">
-    <div class="position-fixed top-0 start-0 w-100 h-100 d-flex overflow-auto p-3"
-     style="background: rgba(0, 0, 0, 0.6); z-index: 1050;">
-  <div class="card bg-dark border-secondary text-white m-auto p-4 w-100 shadow-lg"
-       style="max-width: 1100px;">
-    <h2 class="text-white text-center mb-4">Model Creation Section</h2>
-    <div id="error" class="alert alert-danger d-none" role="alert"></div>
+  <div class="position-fixed top-0 start-0 w-100 h-100 d-flex overflow-auto p-3"
+    style="background: rgba(0, 0, 0, 0.6); z-index: 1050;">
+    <div class="card bg-dark border-secondary text-white m-auto p-4 w-100 shadow-lg" style="max-width: 1100px;">
+      <h2 class="text-white text-center mb-4">Model Creation Section</h2>
+      <div id="error" class="alert alert-danger d-none" role="alert"></div>
 
-    <form onsubmit="checkData(event, `{{id}}` )" id="formCreator" enctype="multipart/form-data">
-      <div class="row g-3">
-        <div class="col-12 col-md-6">
-          <div class="mb-3">
-            <label for="inputModel" class="form-label text-white">Model Name</label>
-            <input type="text" name="model" class="form-control" id="inputModel" placeholder="Name of model" />
+      <form onsubmit="checkData(event, `{{id}}` )" id="formCreator" enctype="multipart/form-data">
+        <div class="row g-3">
+          <div class="col-12 col-md-6">
+            <div class="mb-3">
+              <label for="inputModel" class="form-label text-white">Model Name</label>
+              <input type="text" name="model" class="form-control" id="inputModel" placeholder="Name of model" />
+              <div id="modelDiv"></div>
+            </div>
+          </div>
+          <div class="col-12 col-md-6">
+            <div class="mb-3">
+              <label for="inputPlate" class="form-label text-white">Plate</label>
+              <input type="text" minlength="7" maxlength="7" name="plate" class="form-control" id="inputPlate"
+                placeholder="Plate" />
+              <div id="plateDiv"></div>
+            </div>
           </div>
         </div>
-        <div class="col-12 col-md-6">
-          <div class="mb-3">
-            <label for="inputPlate" class="form-label text-white">Plate</label>
-            <input type="text" minlength="7" maxlength="7" name="plate" class="form-control" id="inputPlate"
-              placeholder="Plate" />
-          </div>
-        </div>
-      </div>
 
-      <div class="row g-3">
-        <div class="col-12 col-md-3">
-          <div class="mb-3">
-            <label for="inputKm" class="form-label text-white">Kilometers</label>
-            <input type="number" name="km" class="form-control" id="inputKm" placeholder="Km" />
+        <div class="row g-3">
+          <div class="col-12 col-md-3">
+            <div class="mb-3">
+              <label for="inputKm" class="form-label text-white">Kilometers</label>
+              <input type="number" name="km" class="form-control" id="inputKm" placeholder="Km" />
+              <div id="kmDiv"></div>
+            </div>
+          </div>
+          <div class="col-12 col-md-3">
+            <div class="mb-3">
+              <label for="inputYear" class="form-label text-white">Year</label>
+              <input type="number" min="1800" max="2026" step="1" name="year" class="form-control" id="inputYear"
+                placeholder="Year of model" />
+              <div id="yearDiv"></div>
+            </div>
+          </div>
+          <div class="col-12 col-md-3">
+            <div class="mb-3">
+              <label for="inputDoors" class="form-label text-white">Doors</label>
+              <input type="number" name="doors" class="form-control" id="inputDoors" placeholder="Number of doors" />
+              <div id="doorsDiv"></div>
+            </div>
+          </div>
+          <div class="col-12 col-md-3">
+            <div class="mb-3">
+              <label for="selectCondition" class="form-label text-white">Condition</label>
+              <select class="form-select" id="selectCondition" name="condition">
+                <option selected disabled>Car's condition</option>
+                <option value="poor">In poor condition</option>
+                <option value="preowned">Pre-owned</option>
+                <option value="new">New</option>
+              </select>
+              <div id="conditionDiv"></div>
+            </div>
           </div>
         </div>
-        <div class="col-12 col-md-3">
-          <div class="mb-3">
-            <label for="inputYear" class="form-label text-white">Year</label>
-            <input type="number" min="1800" max="2026" step="1" name="year" class="form-control" id="inputYear"
-              placeholder="Year of model" />
-          </div>
-        </div>
-        <div class="col-12 col-md-3">
-          <div class="mb-3">
-            <label for="inputDoors" class="form-label text-white">Doors</label>
-            <input type="number" name="doors" class="form-control" id="inputDoors" placeholder="Number of doors" />
-          </div>
-        </div>
-        <div class="col-12 col-md-3">
-          <div class="mb-3">
-            <label for="selectCondition" class="form-label text-white">Condition</label>
-            <select class="form-select" id="selectCondition" name="condition">
-              <option selected disabled>Car's condition</option>
-              <option value="poor">In poor condition</option>
-              <option value="preowned">Pre-owned</option>
-              <option value="new">New</option>
-            </select>
-          </div>
-        </div>
-      </div>
 
-      <div class="row g-3">
-        <div class="col-12 col-md-3">
-          <div class="mb-3">
-            <label for="selectMotor" class="form-label text-white">Engine Type</label>
-            <select class="form-select" id="selectMotor" name="motor">
-              <option selected disabled>Engine type</option>
-              <option value="diesel">Diesel</option>
-              <option value="petrol">Gasoline</option>
-              <option value="hybrid">Hybrid</option>
-              <option value="electric">Electric</option>
-            </select>
+        <div class="row g-3">
+          <div class="col-12 col-md-3">
+            <div class="mb-3">
+              <label for="selectMotor" class="form-label text-white">Engine Type</label>
+              <select class="form-select" id="selectMotor" name="motor">
+                <option selected disabled>Engine type</option>
+                <option value="diesel">Diesel</option>
+                <option value="petrol">Gasoline</option>
+                <option value="hybrid">Hybrid</option>
+                <option value="electric">Electric</option>
+              </select>
+              <div id="engineDiv"></div>
+            </div>
+          </div>
+          <div class="col-12 col-md-3">
+            <div class="mb-3">
+              <label for="selectGearbox" class="form-label text-white">Gearbox</label>
+              <select class="form-select" id="selectGearbox" name="gearbox">
+                <option selected disabled>Gearbox</option>
+                <option value="manual">Manual</option>
+                <option value="automatic">Automatic</option>
+              </select>
+              <div id="gearboxDiv"></div>
+            </div>
+          </div>
+          <div class="col-12 col-md-3">
+            <div class="mb-3">
+              <label for="inputHorsepower" class="form-label text-white">Horsepower</label>
+              <input type="number" name="horsepower" class="form-control" id="inputHorsepower"
+                placeholder="Horsepower" />
+              <div id="horsePowerDiv"></div>
+            </div>
+          </div>
+          <div class="col-12 col-md-3 d-flex align-items-center">
+            <div class="form-check mt-3">
+              <input class="form-check-input" type="checkbox" value="yes" id="checkFinancing" name="financingOptions" />
+              <label class="form-check-label text-white" for="checkFinancing">
+                Financing available
+              </label>
+            </div>
           </div>
         </div>
-        <div class="col-12 col-md-3">
-          <div class="mb-3">
-            <label for="selectGearbox" class="form-label text-white">Gearbox</label>
-            <select class="form-select" id="selectGearbox" name="gearbox">
-              <option selected disabled>Gearbox</option>
-              <option value="manual">Manual</option>
-              <option value="automatic">Automatic</option>
-            </select>
-          </div>
-        </div>
-        <div class="col-12 col-md-3">
-          <div class="mb-3">
-            <label for="inputHorsepower" class="form-label text-white">Horsepower</label>
-            <input type="number" name="horsepower" class="form-control" id="inputHorsepower" placeholder="Horsepower" />
-          </div>
-        </div>
-        <div class="col-12 col-md-3 d-flex align-items-center">
-          <div class="form-check mt-3">
-            <input class="form-check-input" type="checkbox" value="yes" id="checkFinancing" name="financingOptions" />
-            <label class="form-check-label text-white" for="checkFinancing">
-              Financing available
-            </label>
-          </div>
-        </div>
-      </div>
 
-      <div class="row g-3">
-        <div class="col-12 col-md-3">
-          <div class="mb-3">
-            <label for="inputPrice" class="form-label text-white">Price</label>
-            <input type="text" name="price" class="form-control" id="inputPrice" placeholder="Price" />
+        <div class="row g-3">
+          <div class="col-12 col-md-4">
+            <div class="mb-3">
+              <label for="inputPrice" class="form-label text-white">Price</label>
+              <input type="text" name="price" class="form-control" id="inputPrice" placeholder="Price" />
+              <div id="priceDiv"></div>
+            </div>
+          </div>
+          <div class="col-12 col-md-4">
+            <div class="mb-3">
+              <label for="inputOriginalPrice" class="form-label text-white">Original Price</label>
+              <input type="text" name="originalPrice" class="form-control" id="inputOriginalPrice"
+                placeholder="Original Price" />
+              <div id="origPriceDiv"></div>
+            </div>
+          </div>
+          <div class="col-12 col-md-4">
+            <div class="mb-3">
+              <label for="inputDiscount" class="form-label text-white">Discount</label>
+              <input type="text" name="discount" class="form-control" id="inputDiscount" placeholder="Discount" />
+              <div id="discountDiv"></div>
+            </div>
           </div>
         </div>
-        <div class="col-12 col-md-3">
-          <div class="mb-3">
-            <label for="inputOriginalPrice" class="form-label text-white">Original Price</label>
-            <input type="text" name="originalPrice" class="form-control" id="inputOriginalPrice"
-              placeholder="Original Price" />
-          </div>
-        </div>
-        <div class="col-12 col-md-3">
-          <div class="mb-3">
-            <label for="inputDiscount" class="form-label text-white">Discount</label>
-            <input type="text" name="discount" class="form-control" id="inputDiscount" placeholder="Discount" />
-          </div>
-        </div>
-        <div class="col-12 col-md-3">
-          <div class="mb-3">
-            <label for="inputImage" class="form-label text-white">Vehicle Image</label>
-            <input type="file" name="image" class="form-control" id="inputImage" />
-          </div>
-        </div>
-      </div>
 
-      <div class="d-flex justify-content-center gap-3 mt-4">
-        <button type="button" class="btn btn-secondary" id="cancel"
-                onclick="showForm()">
-          CANCEL
-        </button>
-        <button type="submit" class="btn btn-primary">
-          CREATE
-        </button>
-      </div>
-    </form>
+        <div class="row g-3">
+          <div class="col-12">
+            <div class="mb-3">
+              <label class="form-label text-white small text-uppercase fw-bold mb-2" for="imageFile">
+                Vehicle Image
+              </label>
+
+              <input type="file" class="form-control" id="imageFile" name="image" accept="image/*">
+
+              <div id="formImagePreviewBox" class="mt-3 p-3 rounded border border-secondary bg-black bg-opacity-25">
+                <div class="row g-3">
+                  <div class="col-12">
+                    <p class="text-white small text-uppercase fw-bold mb-2">
+                      New Image
+                    </p>
+
+                    <div id="imagePreview" class="d-flex justify-content-center align-items-center bg-dark rounded"
+                      style="min-height: 190px;">
+                      <img id="imagePreviewImg" class="img-fluid rounded"
+                        style="max-height: 190px; object-fit: contain; display: none;" alt="New image preview">
+
+                      <p id="dropHint" class="text-secondary mb-0">
+                        Drag an image here
+                      </p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div id="imageDiv" class="mt-2"></div>
+
+              <div class="d-grid d-md-flex justify-content-md-end mt-2">
+                <button type="button" class="btn btn-danger d-none" id="deleteImage">
+                  Delete Image
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="d-flex justify-content-center gap-3 mt-4">
+          <button type="button" class="btn btn-secondary" id="cancel" onclick="showForm()">
+            CANCEL
+          </button>
+          <button type="submit" class="btn btn-primary">
+            CREATE
+          </button>
+        </div>
+      </form>
+    </div>
   </div>
-</div>
 </div>

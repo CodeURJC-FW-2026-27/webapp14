@@ -3,20 +3,225 @@ const form = document.getElementById("formCreator");
 if (form && form.dataset.edit !== "true") {
 
     let model = document.getElementById("inputModel");
-    let plate = document.getElementById("");
-    let km = document.getElementById("");
-    let year = document.getElementById("");
-    let doors = document.getElementById("");
-    let condition = document.getElementById("");
-    let engine = document.getElementById("");
-    let gearbox = document.getElementById("");
-    let horsePower = document.getElementById("");
-    let financing = document.getElementById("");
-    let price = document.getElementById("");
-    let origPrice = document.getElementById("");
-    let discount = document.getElementById("");
-    let image = document.getElementById("");
+    let plate = document.getElementById("inputPlate");
+    let km = document.getElementById("inputKm");
+    let year = document.getElementById("inputYear");
+    let doors = document.getElementById("inputDoors");
+    let condition = document.getElementById("selectCondition");
+    let engine = document.getElementById("selectMotor");
+    let gearbox = document.getElementById("selectGearbox");
+    let horsePower = document.getElementById("inputHorsepower");
+    let price = document.getElementById("inputPrice");
+    let origPrice = document.getElementById("inputOriginalPrice");
+    let discount = document.getElementById("inputDiscount");
+    let image = document.getElementById("imageFile");
 
+    function error(id, input, message) {
+        const div = document.getElementById(id);
+        div.innerHTML = "";
 
+        if (input && !Array.isArray(input)) {
+            input.classList.toggle("isInvalid", message !== "");
+        }
 
+        if (message !== "") {
+            div.innerHTML = `<p class="text-danger small mt-1">${message}</p>`;
+        }
+
+        return message === "";
+    }
+
+    function checkModel() {
+        let message = "";
+
+        if (model.value.trim() === "") {
+            message = "Enter a model name.";
+            return error("modelDiv", model, message);
+        } else if (model.value.trim()[0] !== model.value.trim()[0].toUpperCase()) {
+            message = "The model name must start with a capital letter.";
+            return error("modelDiv", model, message);
+        }
+
+        return error("modelDiv", model, "");
+    }
+
+    function checkPlate() {
+        let message = "";
+
+        if (plate.value.trim() === "") {
+            message = "Enter a license plate.";
+            return error("plateDiv", plate, message);
+        } else if (plate.value.trim().length !== 7) {
+            message = "The license plate must have 7 characters.";
+            return error("plateDiv", plate, message);
+        }
+
+        return error("plateDiv", plate, "");
+    }
+
+    function checkKm() {
+        let message = "";
+
+        if (km.value.trim() === "") {
+            message = "Enter the kilometers.";
+            return error("kmDiv", km, message);
+        }
+
+        return error("kmDiv", km, "");
+    }
+
+    function checkYear() {
+        let message = "";
+
+        if (year.value === "") {
+            message = "Enter the year.";
+            return error("yearDiv", year, message);
+        } else if (year.value.length !== 4) {
+            message = "The year must have 4 digits.";
+            return error("yearDiv", year, message);
+        }
+
+        return error("yearDiv", year, "");
+    }
+
+    function checkDoors() {
+        let message = "";
+
+        if (doors.value === "") {
+            message = "Enter the number of doors.";
+            return error("doorsDiv", doors, message);
+        }
+
+        return error("doorsDiv", doors, "");
+    }
+
+    function checkCondition() {
+        let message = "";
+
+        if (condition.selectedIndex === 0) {
+            message = "Select the vehicle condition.";
+            return error("conditionDiv", condition, message);
+        }
+
+        return error("conditionDiv", condition, "");
+    }
+
+    function checkEngine() {
+        let message = "";
+
+        if (engine.selectedIndex === 0) {
+            message = "Select an engine type.";
+            return error("engineDiv", engine, message);
+        }
+
+        return error("engineDiv", engine, "");
+    }
+
+    function checkGearbox() {
+        let message = "";
+
+        if (gearbox.selectedIndex === 0) {
+            message = "Select a gearbox.";
+            return error("gearboxDiv", gearbox, message);
+        }
+
+        return error("gearboxDiv", gearbox, "");
+    }
+
+    function checkHorsePower() {
+        let message = "";
+
+        if (horsePower.value === "") {
+            message = "Enter the horsepower.";
+            return error("horsePowerDiv", horsePower, message);
+        }
+
+        return error("horsePowerDiv", horsePower, "");
+    }
+
+    function checkPrice() {
+        let message = "";
+
+        if (price.value.trim() === "") {
+            message = "Enter the price.";
+            return error("priceDiv", price, message);
+        }
+
+        return error("priceDiv", price, "");
+    }
+
+    function checkOrigPrice() {
+        let message = "";
+
+        if (origPrice.value.trim() === "") {
+            message = "Enter the original price.";
+            return error("origPriceDiv", origPrice, message);
+        }
+
+        return error("origPriceDiv", origPrice, "");
+    }
+
+    function checkDiscount() {
+        let message = "";
+
+        if (discount.value.trim() === "") {
+            message = "Enter the discount.";
+            return error("discountDiv", discount, message);
+        }
+
+        return error("discountDiv", discount, "");
+    }
+
+    function checkImage() {
+        let file = image.files[0];
+        let message = "";
+
+        if (!file) {
+            message = "Select an image.";
+        } else if (!file.type.startsWith("image/")) {
+            message = "The file must be an image.";
+        }
+
+        return error("imageDiv", image, message);
+    }
+
+    model.addEventListener("input", checkModel);
+    plate.addEventListener("input", checkPlate);
+    km.addEventListener("input", checkKm);
+    year.addEventListener("input", checkYear);
+    doors.addEventListener("input", checkDoors);
+    condition.addEventListener("change", checkCondition);
+    engine.addEventListener("change", checkEngine);
+    gearbox.addEventListener("change", checkGearbox);
+    horsePower.addEventListener("input", checkHorsePower);
+    price.addEventListener("input", checkPrice);
+    origPrice.addEventListener("input", checkOrigPrice);
+    discount.addEventListener("input", checkDiscount);
+    image.addEventListener("change", checkImage);
+
+    function checkForm() {
+        let valid = true;
+
+        if (!checkModel()) valid = false;
+        if (!checkPlate()) valid = false;
+        if (!checkKm()) valid = false;
+        if (!checkYear()) valid = false;
+        if (!checkDoors()) valid = false;
+        if (!checkCondition()) valid = false;
+        if (!checkEngine()) valid = false;
+        if (!checkGearbox()) valid = false;
+        if (!checkHorsePower()) valid = false;
+        if (!checkPrice()) valid = false;
+        if (!checkOrigPrice()) valid = false;
+        if (!checkDiscount()) valid = false;
+        if (!checkImage()) valid = false;
+
+        return valid;
+    }
+    form.addEventListener("submit", (event) => {
+        if (!checkForm()) {
+            event.preventDefault();
+            event.stopImmediatePropagation();
+        }
+    }, true);
 }
