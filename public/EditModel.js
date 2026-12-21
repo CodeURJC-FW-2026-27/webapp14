@@ -1,3 +1,70 @@
+function setEditableimage(carId) {
+  const editableimage = document.getElementById(`imagecar-${carId}`);
+  editableimage.innerHTML += `
+   <input type="file" class="form-control" id="imageFile" name="image" accept="image/*">
+
+              <div id="formImagePreviewBox" class="mt-3 p-3 rounded border border-secondary bg-black bg-opacity-25">
+                <div class="row g-3">
+                  <div class="col-12">
+                    <p class="text-white small text-uppercase fw-bold mb-2">
+                      New Image
+                    </p>
+
+                    <div id="imagePreview" class="d-flex justify-content-center align-items-center bg-dark rounded"
+                      style="min-height: 190px;">
+                      <img id="imagePreviewImg" class="img-fluid rounded"
+                        style="max-height: 190px; object-fit: contain; display: none;" alt="New image preview">
+
+                      <p id="dropHint" class="text-secondary mb-0">
+                        Drag an image here
+                      </p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div id="imageDiv" class="mt-2"></div>
+
+              <div class="d-grid d-md-flex justify-content-md-end mt-2">
+                <button type="button" class="btn btn-danger d-none" id="deleteImage">
+                  Delete Image
+                </button>
+              </div>`;
+
+  showImageChange();
+}
+
+function finishEditableImage(carId, savedImageUrl = "") {
+  const editableimage = document.getElementById(`imagecar-${carId}`);
+  if (!editableimage) return;
+
+  const mainImg = editableimage.querySelector("img.card-img-top");
+  const fileInput = editableimage.querySelector("#imageFile");
+  const file = fileInput && fileInput.files ? fileInput.files[0] : null;
+
+  if (mainImg && savedImageUrl) {
+    mainImg.src = savedImageUrl;
+  } else if (mainImg && file && file.type.startsWith("image/")) {
+    mainImg.src = URL.createObjectURL(file);
+    mainImg.alt = file.name;
+  }
+
+  if (fileInput) {
+    fileInput.remove();
+  }
+
+  const box = editableimage.querySelector("#formImagePreviewBox");
+  if (box) box.remove();
+
+  const imageDiv = editableimage.querySelector("#imageDiv");
+  if (imageDiv) imageDiv.remove();
+
+  const deleteBtn = editableimage.querySelector("#deleteImage");
+  if (deleteBtn) {
+    deleteBtn.parentElement ? deleteBtn.parentElement.remove() : deleteBtn.remove();
+  }
+}
+
 function setEditButtonState(btn, mode, brandId, modelId) {
   const isSave = mode === "save";
   btn.innerHTML = isSave
@@ -8,7 +75,8 @@ function setEditButtonState(btn, mode, brandId, modelId) {
   btn.classList.toggle("text-dark", !isSave);
   btn.classList.toggle("btn-success", isSave);
   btn.classList.toggle("text-white", isSave);
-  btn.onclick = () => (isSave ? updateModel(brandId, modelId) : editModel(brandId, modelId));
+  btn.onclick = () =>
+    isSave ? updateModel(brandId, modelId) : editModel(brandId, modelId);
 }
 
 function toggleTextFields(card, enabled) {
@@ -25,10 +93,14 @@ function collectModelData(card) {
   const data = {};
 
   for (const campo of card.querySelectorAll(".editable[data-field]")) {
-    data[campo.dataset.field] = (campo.textContent || "").replace(/\s+/g, " ").trim();
+    data[campo.dataset.field] = (campo.textContent || "")
+      .replace(/\s+/g, " ")
+      .trim();
   }
 
-  for (const select of card.querySelectorAll("select.editable-select[data-field]")) {
+  for (const select of card.querySelectorAll(
+    "select.editable-select[data-field]",
+  )) {
     data[select.dataset.field] = (select.value || "").trim();
   }
 
@@ -45,23 +117,123 @@ function editModel(brandId, modelId) {
   for (const el of card.querySelectorAll("span.editable-select")) {
     const current = el.textContent.trim().toLowerCase();
     const select = document.createElement("select");
-    select.className = "editable-select form-select form-select-sm d-inline-block w-auto";
+    select.className =
+      "editable-select form-select form-select-sm d-inline-block w-auto";
     select.dataset.field = el.dataset.field || "";
     select.dataset.options = el.dataset.options || "";
 
     for (const raw of select.dataset.options.split(",")) {
       const label = raw.trim();
       if (label) {
-        select.add(new Option(label, label, false, label.toLowerCase() === current));
+        select.add(
+          new Option(label, label, false, label.toLowerCase() === current),
+        );
       }
     }
 
     el.replaceWith(select);
   }
 
+  setEditableimage(modelId);
   setEditButtonState(editBtn, "save", brandId, modelId);
   card.querySelector(".editable")?.focus();
 }
+
+async function updateModel(brandId, modelId) {
+  const card = document.getElementById(`car-${modelId}`);
+  const editBtn = document.getElementById(`editModelBtn-${modelId}`);
+  if (!card || !editBtn) return;
+
+  const updatedData = collectModelData(card);
+  for (const div of card.querySelectorAll(".field-error")) {
+    div.remove();
+  }
+
+  const errorsFound = checkModelData(updatedData);
+  let hasErrors = false;
+
+  for (const field in errorsFound) {
+    showFieldError(card, field, errorsFound[field]);
+    hasErrors = true;
+  }
+
+  const fileInput = card.querySelector("#imageFile");
+  const selectedFile = fileInput?.files?.[0];
+
+  if (selectedFile && !selectedFile.type.startsWith("image/")) {
+    showFieldError(card, "model", "The selected file must be an image.");
+    hasErrors = true;
+  }
+
+  if (hasErrors) {
+    return;
+  }
+
+  const previousBtnHtml = editBtn.innerHTML;
+
+  editBtn.disabled = true;
+  editBtn.innerHTML = `<i class="fas fa-spinner fa-spin me-1"></i> Saving...`;
+
+  try {
+    const formData = new FormData();
+
+    for (const key in updatedData) {
+      formData.append(key, updatedData[key]);
+    }
+
+    if (selectedFile) {
+      formData.append("image", selectedFile);
+    }
+
+    const response = await fetch(`/detalle/${brandId}/model/${modelId}/edit`, {
+      method: "POST",
+      body: formData,
+    });
+
+    const rawText = await response.text();
+    let data = {};
+    if (rawText) {
+      try {
+        data = JSON.parse(rawText);
+      } catch {
+        throw new Error(
+          `Respuesta no JSON (${response.status}): ${rawText.slice(0, 120)}`,
+        );
+      }
+    }
+
+    if (!response.ok || data.error) {
+      throw new Error(data.error || `Error HTTP ${response.status}`);
+    }
+
+    finishEditableImage(modelId, data.imageUrl || "");
+
+    toggleTextFields(card, false);
+
+    for (const select of card.querySelectorAll("select.editable-select")) {
+      const span = document.createElement("span");
+      span.className = "editable-select";
+      span.dataset.field = select.dataset.field || "";
+      span.dataset.options = select.dataset.options || "";
+      span.textContent = select.value;
+      select.replaceWith(span);
+    }
+
+    setEditButtonState(editBtn, "edit", brandId, modelId);
+  } catch (err) {
+    console.error("Error al guardar:", err);
+    document.getElementById("resultTitle").textContent = "We have found errors";
+    document.getElementById("resultMessage").innerHTML =
+      err.message || "Error saving changes.";
+    bootstrap.Modal.getOrCreateInstance(
+      document.getElementById("successModal"),
+    ).show();
+    editBtn.innerHTML = previousBtnHtml;
+  } finally {
+    editBtn.disabled = false;
+  }
+}
+
 function checkModelData(data) {
   const errors = {};
 
@@ -135,89 +307,4 @@ function showFieldError(card, field, message) {
   div.textContent = message;
 
   parent.appendChild(div);
-}
-async function updateModel(brandId, modelId) {
-  const card = document.getElementById(`car-${modelId}`);
-  const editBtn = document.getElementById(`editModelBtn-${modelId}`);
-  if (!card || !editBtn) return;
-
-  const updatedData = collectModelData(card);
-  for (const div of card.querySelectorAll(".field-error")) {
-    div.remove();
-  }
-
-  const errorsFound = checkModelData(updatedData);
-  let hasErrors = false;
-
-  for (const field in errorsFound) {
-    showFieldError(card, field, errorsFound[field]);
-    hasErrors = true;
-  }
-
-  if (hasErrors) {
-    return;
-  }
-  function showErrors(card, errors) {
-    const modelId = card.id.replace("car-", "");
-
-    for (const element of card.querySelectorAll("[data-field]")) {
-      const field = element.getAttribute("data-field");
-      const div = document.getElementById(`${field}Div ${modelId}`);
-
-      if (errors[field]) {
-        div.innerHTML = `<p class="text-danger small mt-1">${errors[field]}</p>`;
-        element.classList.add("isInvalid");
-      } else {
-        div.innerHTML = "";
-        element.classList.remove("isInvalid");
-      }
-    }
-  }
-  const previousBtnHtml = editBtn.innerHTML;
-
-  editBtn.disabled = true;
-  editBtn.innerHTML = `<i class="fas fa-spinner fa-spin me-1"></i> Saving...`;
-
-  try {
-    const response = await fetch(`/detalle/${brandId}/model/${modelId}/edit`, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(updatedData),
-    });
-
-    const rawText = await response.text();
-    let data = {};
-    if (rawText) {
-      try {
-        data = JSON.parse(rawText);
-      } catch {
-        throw new Error(`Respuesta no JSON (${response.status}): ${rawText.slice(0, 120)}`);
-      }
-    }
-
-    if (!response.ok || data.error) {
-      throw new Error(data.error || `Error HTTP ${response.status}`);
-    }
-
-    toggleTextFields(card, false);
-
-    for (const select of card.querySelectorAll("select.editable-select")) {
-      const span = document.createElement("span");
-      span.className = "editable-select";
-      span.dataset.field = select.dataset.field || "";
-      span.dataset.options = select.dataset.options || "";
-      span.textContent = select.value;
-      select.replaceWith(span);
-    }
-
-    setEditButtonState(editBtn, "edit", brandId, modelId);
-  } catch (err) {
-    console.error("Error al guardar:", err);
-    document.getElementById("resultTitle").textContent = "We have found errors";
-    document.getElementById("resultMessage").innerHTML = err.message || "Error saving changes.";
-    bootstrap.Modal.getOrCreateInstance(document.getElementById("successModal")).show();
-    editBtn.innerHTML = previousBtnHtml;
-  } finally {
-    editBtn.disabled = false;
-  }
 }

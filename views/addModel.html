@@ -10,7 +10,7 @@
           <div class="col-12 col-md-6">
             <div class="mb-3">
               <label for="inputModel" class="form-label text-white">Model Name</label>
-              <input type="text" name="model" class="form-control" id="inputModel" placeholder="Name of model" />
+              <input type="text" name="model" class="form-control" id="inputModel" placeholder="Name of model" oninput="checkModel()" />
               <div id="modelDiv"></div>
             </div>
           </div>
@@ -18,7 +18,7 @@
             <div class="mb-3">
               <label for="inputPlate" class="form-label text-white">Plate</label>
               <input type="text" minlength="7" maxlength="7" name="plate" class="form-control" id="inputPlate"
-                placeholder="Plate" />
+                placeholder="Plate" oninput="checkPlate()" />
               <div id="plateDiv"></div>
             </div>
           </div>
@@ -28,7 +28,7 @@
           <div class="col-12 col-md-3">
             <div class="mb-3">
               <label for="inputKm" class="form-label text-white">Kilometers</label>
-              <input type="number" name="km" class="form-control" id="inputKm" placeholder="Km" />
+              <input type="number" name="km" class="form-control" id="inputKm" placeholder="Km" oninput="checkKm()" />
               <div id="kmDiv"></div>
             </div>
           </div>
@@ -36,21 +36,21 @@
             <div class="mb-3">
               <label for="inputYear" class="form-label text-white">Year</label>
               <input type="number" min="1800" max="2026" step="1" name="year" class="form-control" id="inputYear"
-                placeholder="Year of model" />
+                placeholder="Year of model" oninput="checkYear()" />
               <div id="yearDiv"></div>
             </div>
           </div>
           <div class="col-12 col-md-3">
             <div class="mb-3">
               <label for="inputDoors" class="form-label text-white">Doors</label>
-              <input type="number" name="doors" class="form-control" id="inputDoors" placeholder="Number of doors" />
+              <input type="number" name="doors" class="form-control" id="inputDoors" placeholder="Number of doors" oninput="checkDoors()" />
               <div id="doorsDiv"></div>
             </div>
           </div>
           <div class="col-12 col-md-3">
             <div class="mb-3">
               <label for="selectCondition" class="form-label text-white">Condition</label>
-              <select class="form-select" id="selectCondition" name="condition">
+              <select class="form-select" id="selectCondition" name="condition" onchange="checkCondition()">
                 <option selected disabled>Car's condition</option>
                 <option value="In poor condition">In poor condition</option>
                 <option value="Pre-owned">Pre-owned</option>
@@ -65,7 +65,7 @@
           <div class="col-12 col-md-4">
             <div class="mb-3">
               <label for="selectMotor" class="form-label text-white">Engine Type</label>
-              <select class="form-select" id="selectMotor" name="motor">
+              <select class="form-select" id="selectMotor" name="motor" onchange="checkEngine()">
                 <option selected disabled>Engine type</option>
                 <option value="diesel">Diesel</option>
                 <option value="petrol">Gasoline</option>
@@ -78,7 +78,7 @@
           <div class="col-12 col-md-4">
             <div class="mb-3">
               <label for="selectGearbox" class="form-label text-white">Gearbox</label>
-              <select class="form-select" id="selectGearbox" name="gearbox">
+              <select class="form-select" id="selectGearbox" name="gearbox" onchange="checkGearbox()">
                 <option selected disabled>Gearbox</option>
                 <option value="manual">Manual</option>
                 <option value="automatic">Automatic</option>
@@ -90,7 +90,7 @@
             <div class="mb-3">
               <label for="inputHorsepower" class="form-label text-white">Horsepower</label>
               <input type="number" name="horsepower" class="form-control" id="inputHorsepower"
-                placeholder="Horsepower" />
+                placeholder="Horsepower" oninput="checkHorsePower()" />
               <div id="horsePowerDiv"></div>
             </div>
           </div>
@@ -100,7 +100,7 @@
           <div class="col-12 col-md-4">
             <div class="mb-3">
               <label for="inputPrice" class="form-label text-white">Price</label>
-              <input type="text" name="price" class="form-control" id="inputPrice" placeholder="Price" />
+              <input type="text" name="price" class="form-control" id="inputPrice" placeholder="Price" oninput="checkPrice()" />
               <div id="priceDiv"></div>
             </div>
           </div>
@@ -108,14 +108,14 @@
             <div class="mb-3">
               <label for="inputOriginalPrice" class="form-label text-white">Original Price</label>
               <input type="text" name="originalPrice" class="form-control" id="inputOriginalPrice"
-                placeholder="Original Price" />
+                placeholder="Original Price" oninput="checkOrigPrice()" />
               <div id="origPriceDiv"></div>
             </div>
           </div>
           <div class="col-12 col-md-4">
             <div class="mb-3">
               <label for="inputDiscount" class="form-label text-white">Discount</label>
-              <input type="text" name="discount" class="form-control" id="inputDiscount" placeholder="Discount" />
+              <input type="text" name="discount" class="form-control" id="inputDiscount" placeholder="Discount" oninput="checkDiscount()" />
               <div id="discountDiv"></div>
             </div>
           </div>
@@ -128,7 +128,7 @@
                 Vehicle Image
               </label>
 
-              <input type="file" class="form-control" id="imageFile" name="image" accept="image/*">
+              <input type="file" class="form-control" id="imageFile" name="image" accept="image/*" onchange="checkImage()">
 
               <div id="formImagePreviewBox" class="mt-3 p-3 rounded border border-secondary bg-black bg-opacity-25">
                 <div class="row g-3">

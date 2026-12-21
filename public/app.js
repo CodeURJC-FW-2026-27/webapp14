@@ -104,6 +104,8 @@ async function checkData(event, id) {
     return;
   }
   await addNewModel(result.model);
+
+  let previewImg = document.getElementById("imagePreviewImg");
   event.target.reset();
   previewImg.removeAttribute("src");
   previewImg.style.display = "none";

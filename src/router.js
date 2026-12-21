@@ -3,14 +3,13 @@ import multer from "multer";
 import { ObjectId } from "mongodb";
 import { filterCars } from "./filters.js";
 import { loadBrand, loadModel } from "./loadObject.js";
-import  {setBrandUpdate, setModelUpdate} from "./update.js";
+import { setBrandUpdate, setModelUpdate } from "./update.js";
 import { setBrandDelete, modelDelete } from "./deletes.js";
 import { carsCollection } from "./db.js";
 import { cargarJson } from "./load_data.js";
-import { validateBrandData} from "./brandValidator.js";
+import { validateBrandData } from "./brandValidator.js";
 import { validateModelData } from "./modelValidator.js";
 import { getEditModelData } from "./getEditData.js";
-
 
 const router = express.Router();
 export default router;
@@ -81,7 +80,7 @@ router.get("/createElement", (req, res) => {
     cancelUrl: "/",
     submitText: "CREATE",
     isEdit: false,
-    noSegment: true
+    noSegment: true,
   });
 });
 
@@ -129,12 +128,9 @@ router.post("/createElement", upload.single("bImage"), async (req, res) => {
 
   res.json({
     valid: true,
-    redirect: `/detalle/${result.insertedId}`
+    redirect: `/detalle/${result.insertedId}`,
   });
 });
-
-
-
 
 router.get("/search", async (req, res) => {
   const allCars = await carsCollection.find().toArray();
@@ -179,9 +175,9 @@ router.post("/detalle/:id/edit", upload.single("bImage"), async (req, res) => {
     if (result?.error) {
       return wantsJson
         ? res.status(400).json({
-          valid: false,
-          messages: result.error.messages || {},
-        })
+            valid: false,
+            messages: result.error.messages || {},
+          })
         : res.json({ result });
     }
 
@@ -193,11 +189,11 @@ router.post("/detalle/:id/edit", upload.single("bImage"), async (req, res) => {
     console.error("Error in POST /detalle/:id/edit:", err);
     return wantsJson
       ? res.status(500).json({
-        valid: false,
-        messages: {
-          general: [err.message || "Internal server error."],
-        },
-      })
+          valid: false,
+          messages: {
+            general: [err.message || "Internal server error."],
+          },
+        })
       : res.status(500).render("errorPage", { error: err });
   }
 });
@@ -214,7 +210,12 @@ router.get("/detalle/:id/edit", async (req, res) => {
   if (!brand) {
     return res.redirect("/");
   }
-  tempData = brand.year.slice(6, 10) + "-" + brand.year.slice(3, 5) + "-" + brand.year.slice(0, 2);
+  tempData =
+    brand.year.slice(6, 10) +
+    "-" +
+    brand.year.slice(3, 5) +
+    "-" +
+    brand.year.slice(0, 2);
   console.log(tempData);
   console.log(brand.year);
   res.render("createElement", {
@@ -274,7 +275,10 @@ router.post(
           .json({ error: result?.error || "Error al editar" });
       }
 
-      return res.json({ successMessage: "Editado correctamente" });
+      return res.json({
+        successMessage: "Editado correctamente",
+        imageUrl: req.file ? `/uploads/img/${req.file.filename}` : "",
+      });
     } catch (err) {
       console.error(err);
       return res
