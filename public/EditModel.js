@@ -62,13 +62,117 @@ function editModel(brandId, modelId) {
   setEditButtonState(editBtn, "save", brandId, modelId);
   card.querySelector(".editable")?.focus();
 }
+function checkModelData(data) {
+  const errors = {};
 
+  if (data.model === "") {
+    errors.model = "Enter a model name.";
+  } else if (data.model[0] !== data.model[0].toUpperCase()) {
+    errors.model = "The model name must start with a capital letter";
+  }
+
+  if (data.plate === "") {
+    errors.plate = "Enter a license plate.";
+  } else if (data.plate.length !== 7) {
+    errors.plate = "The license plate must have 7 characters";
+  }
+
+  if (data.km === "") {
+    errors.km = "Enter the kilometers";
+  }
+
+  if (data.year === "") {
+    errors.year = "Enter the year.";
+  } else if (data.year.length !== 4) {
+    errors.year = "The year must have 4 digits";
+  }
+
+  if (data.doors === "") {
+    errors.doors = "Enter the number of doors";
+  }
+
+  if (data.condition === "") {
+    errors.condition = "Choose the car condition";
+  }
+
+  if (data.motor === "") {
+    errors.motor = "Choose an engine ";
+  }
+
+  if (data.gearbox === "") {
+    errors.gearbox = "Choose an gearbox";
+  }
+
+  if (data.horsepower === "") {
+    errors.horsepower = "Enter the horsepower";
+  }
+
+  if (data.price === "") {
+    errors.price = "Enter the price";
+  }
+
+  if (data.originalPrice === "") {
+    errors.originalPrice = "Enter the original price";
+  }
+
+  if (data.discount === "") {
+    errors.discount = "Enter the discount";
+  }
+
+  return errors;
+}
+
+function showFieldError(card, field, message) {
+  const input = card.querySelector(`[data-field="${field}"]`);
+  let parent = input.parentElement;
+
+  if (field === "discount") {
+    parent = parent.parentElement;
+  }
+
+  const div = document.createElement("div");
+  div.className = "field-error text-danger small w-100";
+  div.textContent = message;
+
+  parent.appendChild(div);
+}
 async function updateModel(brandId, modelId) {
   const card = document.getElementById(`car-${modelId}`);
   const editBtn = document.getElementById(`editModelBtn-${modelId}`);
   if (!card || !editBtn) return;
 
   const updatedData = collectModelData(card);
+  for (const div of card.querySelectorAll(".field-error")) {
+    div.remove();
+  }
+
+  const errorsFound = checkModelData(updatedData);
+  let hasErrors = false;
+
+  for (const field in errorsFound) {
+    showFieldError(card, field, errorsFound[field]);
+    hasErrors = true;
+  }
+
+  if (hasErrors) {
+    return;
+  }
+  function showErrors(card, errors) {
+    const modelId = card.id.replace("car-", "");
+
+    for (const element of card.querySelectorAll("[data-field]")) {
+      const field = element.getAttribute("data-field");
+      const div = document.getElementById(`${field}Div ${modelId}`);
+
+      if (errors[field]) {
+        div.innerHTML = `<p class="text-danger small mt-1">${errors[field]}</p>`;
+        element.classList.add("isInvalid");
+      } else {
+        div.innerHTML = "";
+        element.classList.remove("isInvalid");
+      }
+    }
+  }
   const previousBtnHtml = editBtn.innerHTML;
 
   editBtn.disabled = true;
@@ -109,7 +213,9 @@ async function updateModel(brandId, modelId) {
     setEditButtonState(editBtn, "edit", brandId, modelId);
   } catch (err) {
     console.error("Error al guardar:", err);
-    alert(err.message || "Error al guardar los cambios.");
+    document.getElementById("resultTitle").textContent = "We have found errors";
+    document.getElementById("resultMessage").innerHTML = err.message || "Error saving changes.";
+    bootstrap.Modal.getOrCreateInstance(document.getElementById("successModal")).show();
     editBtn.innerHTML = previousBtnHtml;
   } finally {
     editBtn.disabled = false;

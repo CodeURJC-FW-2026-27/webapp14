@@ -20,7 +20,6 @@ if (form) {
             window.location.href = uri;
         }
     });
-    console.log(isEdit);
     function error(id, input, message) {
         const div = document.getElementById(id);
         div.innerHTML = "";
@@ -189,7 +188,7 @@ if (form) {
         spinner.classList.add("d-none");
         uri = data.redirect;
         document.getElementById("resultTitle").textContent = "It has worked correctly";
-        document.getElementById("errorMessage").innerHTML = "It has been created correctly";
+        document.getElementById("errorMessage").innerHTML = "The action was completed successfully";
 
         bootstrap.Modal.getOrCreateInstance(successModal).show();
     });
