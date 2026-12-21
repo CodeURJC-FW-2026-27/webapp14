@@ -1,3 +1,4 @@
+
 function setEditableimage(carId) {
   const editableimage = document.getElementById(`imagecar-${carId}`);
   editableimage.innerHTML += `
@@ -88,7 +89,7 @@ function toggleTextFields(card, enabled) {
     campo.classList.toggle("rounded", enabled);
   }
 }
-
+card.oninput = null;
 function collectModelData(card) {
   const data = {};
 
@@ -133,7 +134,7 @@ function editModel(brandId, modelId) {
 
     el.replaceWith(select);
   }
-
+  card.oninput = () => validationsCard(card);
   setEditableimage(modelId);
   setEditButtonState(editBtn, "save", brandId, modelId);
   card.querySelector(".editable")?.focus();
@@ -236,31 +237,37 @@ async function updateModel(brandId, modelId) {
 
 function checkModelData(data) {
   const errors = {};
+  const integerReg = /^[0-9]+$/;
+  const decimalReg = /^[0-9]+(\.[0-9]+)?$/;
 
   if (data.model === "") {
-    errors.model = "Enter a model name.";
+    errors.model = "Enter a model name";
   } else if (data.model[0] !== data.model[0].toUpperCase()) {
     errors.model = "The model name must start with a capital letter";
   }
 
   if (data.plate === "") {
-    errors.plate = "Enter a license plate.";
+    errors.plate = "Enter a license plate";
   } else if (data.plate.length !== 7) {
     errors.plate = "The license plate must have 7 characters";
   }
 
   if (data.km === "") {
     errors.km = "Enter the kilometers";
+  } else if (!integerReg.test(data.km)) {
+    errors.km = "Enter a valid number for kilometers";
   }
 
   if (data.year === "") {
-    errors.year = "Enter the year.";
-  } else if (data.year.length !== 4) {
+    errors.year = "Enter the year";
+  } else if (!integerReg.test(data.year) || data.year.length !== 4) {
     errors.year = "The year must have 4 digits";
   }
 
   if (data.doors === "") {
     errors.doors = "Enter the number of doors";
+  } else if (!integerReg.test(data.doors)) {
+    errors.doors = "Enter a valid number of doors";
   }
 
   if (data.condition === "") {
@@ -268,7 +275,7 @@ function checkModelData(data) {
   }
 
   if (data.motor === "") {
-    errors.motor = "Choose an engine ";
+    errors.motor = "Choose an engine";
   }
 
   if (data.gearbox === "") {
@@ -277,23 +284,42 @@ function checkModelData(data) {
 
   if (data.horsepower === "") {
     errors.horsepower = "Enter the horsepower";
+  } else if (!integerReg.test(data.horsepower)) {
+    errors.horsepower = "Enter a valid number for horsepower";
   }
 
   if (data.price === "") {
     errors.price = "Enter the price";
+  } else if (!decimalReg.test(data.price)) {
+    errors.price = "Enter a valid number for the price";
   }
 
   if (data.originalPrice === "") {
     errors.originalPrice = "Enter the original price";
+  } else if (!decimalReg.test(data.originalPrice)) {
+    errors.originalPrice = "Enter a valid number for the original price";
   }
 
   if (data.discount === "") {
     errors.discount = "Enter the discount";
+  } else if (!decimalReg.test(data.discount)) {
+    errors.discount = "Enter a valid number for the discount";
   }
 
   return errors;
 }
 
+function validationsCard(card) {
+  for (const div of card.querySelectorAll(".field-error")) {
+    div.remove();
+  }
+
+  const errorsFound = checkModelData(collectModelData(card));
+
+  for (const field in errorsFound) {
+    showFieldError(card, field, errorsFound[field]);
+  }
+}
 function showFieldError(card, field, message) {
   const input = card.querySelector(`[data-field="${field}"]`);
   let parent = input.parentElement;
