@@ -3,13 +3,10 @@ import { dbCollection } from "./db.js";
 
 export async function getEditModelData(brandId, modelId) {
 
-  // **It makes all words start  with captital leter**
   const cap = (str = "") => str.slice(0, 1).toUpperCase() + str.slice(1);
 
-  // **Looks for brand, if not redirect**
   const brand = await dbCollection.findOne({ _id: new ObjectId(brandId) });
 
-  // **Looks and for model in all the aray, if not redirect to detail**
   const model = (brand.cars || []).find(
     (car) => car._id.toString() === modelId,
   );
@@ -18,16 +15,12 @@ export async function getEditModelData(brandId, modelId) {
     return { redirect: `/detalle/${brandId}` };
   }
 
-  // **We return all the data that the edit will need to load**
   return {
-    // ids
     brandId: brand._id.toString(),
     modelId: model._id.toString(),
 
-    //gives model, plate, km, year, doors, price, etc. automaticaly
     ...model,
 
-    //We give this as "flags" so the form put them atomaticaly
     [`condition${cap(model.condition)}`]: true,
     [`motor${cap(model.motor)}`]: true,
     [`gearbox${cap(model.gearbox)}`]: true,

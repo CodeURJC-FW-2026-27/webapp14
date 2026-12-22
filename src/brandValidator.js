@@ -4,7 +4,6 @@ import { ObjectId } from "mongodb";
 export const nameValidator = async (nameNew, excludeId = null) => {
     const query = { name: { $regex: new RegExp(`^${nameNew}$`, "i") } };
 
-    // Si se pasa un excludeId (en edición), ignoramos la propia marca para que no de conflicto consigo misma
     if (excludeId) {
         query._id = { $ne: new ObjectId(excludeId) };
     }

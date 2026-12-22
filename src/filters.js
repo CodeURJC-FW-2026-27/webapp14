@@ -1,4 +1,4 @@
-// car filter
+
 export function filterCars(cars, query) {
   const searchText = query.search ? query.search.trim().toLowerCase() : "";
   const fCountry = query["filter-country"];

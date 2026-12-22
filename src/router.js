@@ -14,34 +14,31 @@ import { getEditModelData } from "./getEditData.js";
 const router = express.Router();
 export default router;
 
-// Data loading on setup
+
 await cargarJson();
 
-// Configured to save uploaded images
-// Configured to save brand and model images
 const storage = multer.diskStorage({
   destination: (req, file, cb) => {
-    // Brand logos
+
     if (file.fieldname === "bImage") {
       cb(null, "./public/uploads/logos/");
     }
 
-    // Model images
+
     if (file.fieldname === "image") {
       cb(null, "./public/uploads/img/");
     }
   },
 
-  // Keep the original filename and extension
+
   filename: (req, file, cb) => {
     cb(null, file.originalname);
   },
 });
 
-// This declaration must appear only once
 const upload = multer({ storage: storage });
 
-// Home route: Displays the brands
+
 router.get("/", async (req, res) => {
   const brandCars = await dbCollection
     .find()
@@ -84,7 +81,7 @@ router.get("/createElement", (req, res) => {
   });
 });
 
-// Detail route
+
 router.get("/detalle/:id", async (req, res) => {
   if (!ObjectId.isValid(req.params.id)) {
     return res.redirect("/");
@@ -115,7 +112,7 @@ router.get("/detalle/:id", async (req, res) => {
   });
 });
 
-// Route to create a new element/brand
+
 router.post("/createElement", upload.single("bImage"), async (req, res) => {
   const errors = await validateBrandData(req.body, req.file);
 
@@ -135,10 +132,9 @@ router.post("/createElement", upload.single("bImage"), async (req, res) => {
 router.get("/search", async (req, res) => {
   const allCars = await dbCollection.find().toArray();
 
-  // Use imports from script.js
   const results = filterCars(allCars, req.query);
 
-  // Build string to keep filters active
+
   const queryParams = new URLSearchParams(req.query);
   queryParams.delete("page");
   const queryString = queryParams.toString()
@@ -242,7 +238,7 @@ router.get("/detalle/:id/edit", async (req, res) => {
   });
 });
 
-// Update model
+
 router.post(
   "/detalle/:brandId/model/:modelId/edit",
   upload.single("image"),
@@ -296,7 +292,7 @@ router.post("/detalle/:id/delete", async (req, res) => {
     });
 });
 
-// Delete model
+
 router.post("/detalle/:brandId/model/:modelId/delete", async (req, res) => {
   const result = await modelDelete(req.params.brandId, req.params.modelId);
 
