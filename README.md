@@ -304,18 +304,33 @@ Para realizar búsquedas avanzadas sobre la entidad principal, se dispondrá de 
 - **[modelValidator](https://github.com/CodeURJC-FW-2026-27/webapp14/main/modelValidator.js)**: Validaciones de integridad para los modelos de coches.
 # Video explicativo: https://youtu.be/lRugIVFn3lM?si=AkBa0pmJd2gDLHMQ
 # Participación en la práctica 3
+
 ## Fernando Cuesta
+* **Implemetación del Scroll Infinito**
+* Teniendo en cuenta el scroll infinito como afectaba a la paginación y como carga de la base de datos
+ 
+* **Implementación de Validaciones**
+* He participado en la revision y moddificación de las validaciones en front y back manteniendo la misma lógica
 
+* **Preparacion de Datos**
+* He actualizado el proyecto para que tenga todos los datos de prueba necesarios al igual que varias correciones de los mismo
 
-
+* **Revisión General**
+*  He revisado varias veces partes de la logica del proyecto para que tenga mas sentido y sea uniforme a lo largo del mismo
+  
  * **Commits más significativos:**
-* [Commit 1]
-* [Commit 2]
-* [Commit 3]
-* [Commit 4]
-* [Commit 5]
+* [Commit 1](https://github.com/CodeURJC-FW-2026-27/webapp14/commit/f8dbc5ffb87b19c97b3c0c73225093d6ff2201ac)
+* [Commit 2](https://github.com/CodeURJC-FW-2026-27/webapp14/commit/ee86e158d0f0054cad154e122f2210671c39d3a4)
+* [Commit 3](https://github.com/CodeURJC-FW-2026-27/webapp14/commit/ce381401f6dbedc6ce7e025d2535bb98e611b12f)
+* [Commit 4](https://github.com/CodeURJC-FW-2026-27/webapp14/commit/68821bb08287c870c37b49d87b1f317d01d3f56a)
+* [Commit 5](https://github.com/CodeURJC-FW-2026-27/webapp14/commit/803b726caf6a16291a1c547161936acadbbf8035)
 
 * **ficheros en los que más he participado:**
+- **[editModel](https://github.com/CodeURJC-FW-2026-27/webapp14/blob/main/public/editModel.js)**
+- **[router](https://github.com/CodeURJC-FW-2026-27/webapp14/blob/develop3/src/router.js)**
+- **[InfiniteScroll](https://github.com/CodeURJC-FW-2026-27/webapp14/blob/develop3/public/InfiniteScroll.js)**
+- **[formZoneImage](https://github.com/CodeURJC-FW-2026-27/webapp14/blob/develop3/public/formZoneImage.js)**
+- **[validator](https://github.com/CodeURJC-FW-2026-27/webapp14/blob/develop3/public/validator.js)**
 
 ## Adrián Dueñas
 * **implementación de validaciones:**
