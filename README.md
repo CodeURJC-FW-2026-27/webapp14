@@ -318,16 +318,37 @@ Para realizar búsquedas avanzadas sobre la entidad principal, se dispondrá de 
 * **ficheros en los que más he participado:**
 
 ## Adrián Dueñas
+* **implementación modales:**
+  * Modales tanto de confirmación de borrado de marca/modelo y de inserción de formulario de nuevo modelo.
+  * Modularización de la lógica.
+
+* **Implementación inserción y borrado mediante AJAX**
+  * Lógica añadida en el frontend para inserción y borrado de elementos de forma asíncrona.
+  * Se emplea un spinner para visualizar de forma visual la espera de la respuesta del servidor.
+
+* **Modularización del proyecto:**
+  * Añadido nuevos archivos separados según su respectiva lógica de negocio.
+
+* **Actualización y revisión de datos:**
+  * He cambiado nombres de archivos, variables, para que sean legibles a la hora de revisar y tengan sentido, así como la organización de este.
 
 
- * **Commits más significativos:**
-* [Commit 1]
-* [Commit 2]
-* [Commit 3]
-* [Commit 4]
-* [Commit 5]
+### Commits Más Significativos (ACTUALIZADO)
+* [Commit 1](https://github.com/CodeURJC-FW-2026-27/webapp14/commit/156c960456338e78f501355aff6ad3d7551d813c)
+* [Commit 2](https://github.com/CodeURJC-FW-2026-27/webapp14/commit/5d8bbb232e555dc109d3a885260c28f66b3476b3)
+* [Commit 3](https://github.com/CodeURJC-FW-2026-27/webapp14/commit/b6f698a772b90716a07f923a0edc565aca62ca87)
+* [Commit 4](https://github.com/CodeURJC-FW-2026-27/webapp14/commit/348aa0de7de396582cfb7fee5b8031af9c3d52cc)
+* [Commit 5](https://github.com/CodeURJC-FW-2026-27/webapp14/commit/5dda857c06869e440cb878d9a9565e137dfcaaf7)
 
-* **ficheros en los que más he participado:**
+---
+
+### Ficheros con Mayor Participación
+- **[validator](https://github.com/CodeURJC-FW-2026-27/webapp14/blob/develop3/public/validator.js)**: Validaciones de creación de marca y edición de marca.
+- **[editModel](https://github.com/CodeURJC-FW-2026-27/webapp14/blob/main/public/editModel.js)**: Ajuste de pequeños errores.
+- **[createModelValidator](https://github.com/CodeURJC-FW-2026-27/webapp14/blob/develop3/public/createModelValidator.js)**: Creación y edición de las validaciones de una marca.
+- **[brandValidator](https://github.com/CodeURJC-FW-2026-27/webapp14/blob/develop3/src/brandValidator.js)**: Creación de las validaciones del servidor.
+- **[router](https://github.com/CodeURJC-FW-2026-27/webapp14/blob/develop3/src/router.js)**: Creación y edición de algunas partes del código principalmente de createElement y detalle.
+
 
 ## Joaquín Farias Ovelar
 
