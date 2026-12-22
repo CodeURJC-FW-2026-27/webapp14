@@ -11,16 +11,16 @@ function addButton(typeButton, route, id) {
   const newButton = document.getElementById("newButton");
 
   if (typeButton === "marcaDelete") {
-    titleButton.textContent = "Confirmar eliminación de marca";
+    titleButton.textContent = "Confirm brand elimination";
     bodyButton.textContent =
-      "¿Estás seguro de que quieres eliminar esta marca?";
+      "¿Are you sure you want to delete the brand?";
     newButton.innerHTML = `
       <button type="button" id="confirmButton" class="btn btn-danger"
               onclick="setDelete('${typeButton}', '${route}', '${id}')">Delete Brand</button>`;
   } else {
-    titleButton.textContent = "Confirmar eliminación de modelo";
+    titleButton.textContent = "Confirm model elimination";
     bodyButton.textContent =
-      "¿Estás seguro de que quieres eliminar este modelo?";
+      "¿Are you sure you want to delete the model?";
     newButton.innerHTML = `
       <button type="button" id="confirmButton" class="btn btn-danger"
               onclick="setDelete('${typeButton}', '${route}', '${id}')">Delete Model</button>`;
@@ -46,7 +46,7 @@ async function setDelete(typeButton, route, id) {
   const carDelete = document.getElementById(`car-${id}`);
   carDelete.remove();
   if (data.modelsCount === 0) {
-    noCars.innerHTML = `No hay vehículos registrados para esta marca (${data.modelsCount})`;
+    noCars.innerHTML = `There arent any vehicules (${data.modelsCount})`;
   }
 
   const modalEl = document.getElementById("exampleModal");

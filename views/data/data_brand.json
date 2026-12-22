@@ -75,7 +75,7 @@
     "name": "Dacia",
     "country": "Romania",
     "year": "01-09-1966",
-    "rating": "3",
+    "rating": "2",
     "segment": "lowCost",
     "img": "dacia.svg",
     "description": "Marca rumana fundada en 1966, propiedad del Grupo Renault, especializada en vehículos económicos y funcionales."
@@ -84,7 +84,7 @@
     "name": "Opel",
     "country": "Germany",
     "year": "21-01-1862",
-    "rating": "3",
+    "rating": "1",
     "segment": "midRange",
     "img": "opel.svg",
     "description": "Histórico fabricante alemán fundado en 1862, enfocado en ofrecer una amplia gama de automóviles prácticos."
@@ -138,7 +138,7 @@
     "name": "Seat",
     "country": "Spain",
     "year": "09-05-1950",
-    "rating": "3",
+    "rating": "2",
     "segment": "midRange",
     "img": "seat.svg",
     "description": "Fabricante español fundado en 1950 e integrado en el Grupo Volkswagen, enfocado en vehículos dinámicos y juveniles."
@@ -147,7 +147,7 @@
     "name": "Peugeot",
     "country": "France",
     "year": "26-09-1810",
-    "rating": "3",
+    "rating": "1",
     "segment": "midRange",
     "img": "peugeot.svg",
     "description": "Una de las marcas automotrices más antiguas del mundo, fundada en Francia en 1810 y reconocida por su diseño moderno y confort."

@@ -1,5 +1,5 @@
 import { ObjectId } from "mongodb";
-import { carsCollection } from "./db.js";
+import { dbCollection } from "./db.js";
 
 export async function getEditModelData(brandId, modelId) {
 
@@ -7,7 +7,7 @@ export async function getEditModelData(brandId, modelId) {
   const cap = (str = "") => str.slice(0, 1).toUpperCase() + str.slice(1);
 
   // **Looks for brand, if not redirect**
-  const brand = await carsCollection.findOne({ _id: new ObjectId(brandId) });
+  const brand = await dbCollection.findOne({ _id: new ObjectId(brandId) });
 
   // **Looks and for model in all the aray, if not redirect to detail**
   const model = (brand.cars || []).find(

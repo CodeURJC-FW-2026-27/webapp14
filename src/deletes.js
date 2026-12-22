@@ -1,10 +1,10 @@
-import { carsCollection } from "./db.js";
+import { dbCollection } from "./db.js";
 import { ObjectId } from "mongodb";
 
 export async function setBrandDelete(brandId) {
-  const brand = await carsCollection.findOne({ _id: new ObjectId(brandId)});
+  const brand = await dbCollection.findOne({ _id: new ObjectId(brandId)});
 
-  await carsCollection.deleteOne({ _id: new ObjectId(brandId) });
+  await dbCollection.deleteOne({ _id: new ObjectId(brandId) });
 
   return {
     message: `The brand ${brand} has been deleted.`,
@@ -13,7 +13,7 @@ export async function setBrandDelete(brandId) {
 }
 
 export async function modelDelete(brandId, modelId) {
-  const brand = await carsCollection.findOne({
+  const brand = await dbCollection.findOne({
     _id: new ObjectId(brandId),
   });
 
@@ -21,7 +21,7 @@ export async function modelDelete(brandId, modelId) {
     return { redirect: "/" };
   }
 
-  await carsCollection.updateOne(
+  await dbCollection.updateOne(
     { _id: new ObjectId(brandId) },
     { $pull: { cars: { _id: new ObjectId(modelId) } } },
   );

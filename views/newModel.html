@@ -1,11 +1,14 @@
 <div class="col-12 col-sm-6 col-lg-4" id="car-{{modelId}}">
       <div class="card bg-dark text-white border-secondary h-100 shadow-sm">
-        <img
+        <div id="imagecar-{{modelId}}">
+          <img
+          id="previewImg"
           src="/uploads/img/{{image}}"
           class="card-img-top"
           alt="{{model}}"
           style="height: 200px; object-fit: cover"
         />
+        </div>
         <div class="card-body">
           <div
             class="d-flex justify-content-between align-items-start gap-2 mb-2"
@@ -17,19 +20,23 @@
               {{model}}
             </h4>
             <span
-              class="rounded bg-info text-dark flex-shrink-0 editable"
+              class="rounded bg-info text-dark min-vw-3 editable"
               data-field="year"
               >{{year}}</span
             >
           </div>
+          <div id="modelDiv {{modelId}}"></div>
+          <div id="yearDiv {{modelId}}"></div>
           <p class="text-white-50 small mb-2">
             Plate:
             <strong class="editable" data-field="plate">{{plate}}</strong>
           </p>
+          <div id="plateDiv {{modelId}}"></div>
           <div class="mb-3">
             <div class="h5 text-white mb-0" style="font-size: x-large">
               <strong class="editable euro" data-field="price">{{price}}</strong>
             </div>
+            <div id="priceDiv {{modelId}}"></div>
             <span class="discount editable euro" data-field="originalPrice"
               >{{originalPrice}}</span
             >
@@ -37,6 +44,8 @@
               >-<span class="editable" data-field="discount">{{discount}}</span
               >%</span
             >
+            <div id="originalPriceDiv {{modelId}}"></div>
+            <div id="discountDiv {{modelId}}"></div>
           </div>
           <div class="d-flex flex-wrap gap-1 mb-3">
             <span
@@ -46,11 +55,13 @@
               >{{condition}}</span
             >
           </div>
+          <div id="conditionDiv {{modelId}}"></div>
           <ul class="list-unstyled small text-white-50 mb-0">
             <li class="mb-1">
               <i class="fas fa-tachometer-alt me-2 text-white"></i
               ><strong>Km:</strong>
               <span class="editable" data-field="km">{{km}}</span>
+              <div id="kmDiv {{modelId}}"></div>
             </li>
             <li class="mb-1">
               <i class="fas fa-bolt me-2 text-white"></i
@@ -58,6 +69,7 @@
               <span class="editable" data-field="horsepower"
                 >{{horsepower}}</span
               >
+              <div id="horsepowerDiv {{modelId}}"></div>
             </li>
             <li class="mb-1">
               <i class="fas fa-gas-pump me-2 text-white"></i
@@ -68,6 +80,7 @@
                 data-options="Diesel,Gasoline,Hybrid,Electric"
                 >{{motor}}</span
               >
+              <div id="motorDiv {{modelId}}"></div>
             </li>
             <li class="mb-1">
               <i class="fas fa-cog me-2 text-white"></i
@@ -78,11 +91,13 @@
                 data-field="gearbox"
                 >{{gearbox}}</span
               >
+              <div id="gearboxDiv {{modelId}}"></div>
             </li>
             <li class="mb-1">
               <i class="fas fa-door-closed me-2 text-white"></i
               ><strong>Doors:</strong>
               <span class="editable" data-field="doors">{{doors}}</span>
+              <div id="doorsDiv {{modelId}}"></div>
             </li>
           </ul>
         </div>

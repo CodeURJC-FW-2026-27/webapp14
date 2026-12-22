@@ -78,6 +78,19 @@ function showImageChange() {
       image.dispatchEvent(new Event("change"));
     });
 
+    let removeCurrent = document.getElementById("removeCurrentImage");
+    let removeInput = document.getElementById("removeCurrentImageInput");
+    let currentImage = document.getElementById("currentImage");
+
+    if (removeCurrent) {
+      removeCurrent.addEventListener("click", (e) => {
+        e.stopPropagation();
+        currentImage.src = "/uploads/logos/dacia.svg";
+        removeInput.value = "true";
+        removeCurrent.classList.add("d-none");
+      });
+    }
+
     window.addEventListener("dragover", (e) => {
       if ([...e.dataTransfer.items].some((item) => item.kind === "file")) {
         e.preventDefault();

@@ -1,4 +1,4 @@
-import { carsCollection } from "./db.js";
+import { dbCollection } from "./db.js";
 import { ObjectId } from "mongodb";
 import { validateBrandData} from "./brandValidator.js";
 import { validateModelData } from "./modelValidator.js";
@@ -6,13 +6,23 @@ import { validateModelData } from "./modelValidator.js";
 export async function setBrandUpdate(brandId, body, file) {
   if (!ObjectId.isValid(brandId)) return { redirect: "/" };
 
-  const currentBrand = await carsCollection.findOne({
+  const currentBrand = await dbCollection.findOne({
     _id: new ObjectId(brandId),
   });
   if (!currentBrand) return { redirect: "/" };
 
   const validationError = await validateBrandData(body, file, currentBrand);
   if (!validationError.valid) return { error: validationError };
+
+  let newImg = currentBrand.img;
+
+  if (body.removeCurrentImage === "true") {
+    newImg = "dacia.svg";
+  }
+
+  if (file) {
+    newImg = file.filename;
+  }
 
   const updatedBrand = {
     name: (body.bName || "").trim(),
@@ -21,10 +31,10 @@ export async function setBrandUpdate(brandId, body, file) {
     rating: body.stars,
     segment: body.segment,
     description: (body.bDescription || "").trim(),
-    img: file ? file.filename : currentBrand.img,
+    img: newImg,
   };
 
-  await carsCollection.updateOne(
+  await dbCollection.updateOne(
     { _id: new ObjectId(brandId) },
     { $set: updatedBrand },
   );
@@ -45,7 +55,7 @@ export async function setModelUpdate(brandId, modelId, body, file) {
   const modelObjectId = new ObjectId(modelId);
 
   // 1. Buscar la marca y el modelo actual
-  const brand = await carsCollection.findOne({ _id: brandObjectId });
+  const brand = await dbCollection.findOne({ _id: brandObjectId });
   if (!brand) {
     return { redirect: "/" };
   }
@@ -56,7 +66,7 @@ export async function setModelUpdate(brandId, modelId, body, file) {
 
   // 2. Ejecutar las validaciones centralizadas
   const errors = await validateModelData(
-    carsCollection,
+    dbCollection,
     body,
     brandObjectId,
     modelObjectId,
@@ -99,7 +109,7 @@ export async function setModelUpdate(brandId, modelId, body, file) {
         : "",
   };
   // 4. Actualizar en la base de datos
-  const updateResult = await carsCollection.updateOne(
+  const updateResult = await dbCollection.updateOne(
     {
       _id: brandObjectId,
       "cars._id": modelObjectId,

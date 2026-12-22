@@ -1,4 +1,4 @@
-import { carsCollection } from "./db.js";
+import { dbCollection } from "./db.js";
 import { ObjectId } from "mongodb";
 
 export const nameValidator = async (nameNew, excludeId = null) => {
@@ -9,7 +9,7 @@ export const nameValidator = async (nameNew, excludeId = null) => {
         query._id = { $ne: new ObjectId(excludeId) };
     }
 
-    return await carsCollection.findOne(query);
+    return await dbCollection.findOne(query);
 };
 
 

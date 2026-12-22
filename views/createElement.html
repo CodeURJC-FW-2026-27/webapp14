@@ -247,14 +247,10 @@
 
                       <input type="hidden" name="removeCurrentImage" id="removeCurrentImageInput" value="false">
 
-
                       <img src="/uploads/logos/{{img}}" class="img-fluid rounded imagePreviewStyle"
-                        alt="Original image">
+                        alt="Original image" id="currentImage">
                       {{/isEdit}}
                       {{#isEdit}}
-                      <button type="button" class="btn btn-outline-danger btn-sm mt-2" id="removeCurrentImage">
-                        Remove current image
-                      </button>
                       {{/isEdit}}
                       {{^isEdit}}
                       <div class="d-flex justify-content-center align-items-center bg-dark rounded"
@@ -290,6 +286,11 @@
                   <button type="button" class="btn btn-danger d-none" id="deleteImage">
                     Delete Image
                   </button>
+                </div>
+                <div class="d-grid d-md-flex justify-content-md-end mt-2" id="imageDefault">
+                <button type="button" class="btn btn-outline-danger btn-sm mt-2" id="removeCurrentImage">
+                 Remove current image
+                </button>
                 </div>
 
               </div>
@@ -377,7 +378,7 @@
 
   {{> footer}}
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-  <script src="/brandfrontValidator.js"></script>
+  <script src="/validator.js"></script>
   <script src="/formZoneImage.js"></script>
   <script>showImageChange();</script>
 </body>

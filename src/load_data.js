@@ -1,6 +1,6 @@
 import fs from "node:fs/promises";
 import { ObjectId } from "mongodb";
-import { carsCollection } from "./db.js";
+import { dbCollection } from "./db.js";
 
 const DATA_FOLDER = "./views/data";
 const UPLOADS_FOLDER = "./public/uploads";
@@ -25,7 +25,7 @@ export async function cargarJson() {
   let cars = await parseJsonFile(data_cardetail);
 
   // 2. Clear the collection in the database before reinserting
-  await carsCollection.deleteMany({});
+  await dbCollection.deleteMany({});
 
   // 3. Relate each car to its corresponding brand
   for (let brand of brands) {
@@ -42,7 +42,7 @@ export async function cargarJson() {
 
   // 4. Insert the combined result into MongoDB
   if (Array.isArray(brands) && brands.length > 0) {
-    await carsCollection.insertMany(brands);
+    await dbCollection.insertMany(brands);
     console.log("JSON data successfully loaded into the database!");
   }
 }

@@ -1,5 +1,5 @@
 export const validateModelData = async (
-  carsCollection,
+  dbCollection,
   body,
   brandObjectId,
   modelObjectId = null,
@@ -95,7 +95,7 @@ export const validateModelData = async (
     errors.valid = false;
   }
 
-  const brand = await carsCollection.findOne({ _id: brandObjectId });
+  const brand = await dbCollection.findOne({ _id: brandObjectId });
 
   if (!brand) {
     errors.messages.modelDiv.push("The brand does not exist");

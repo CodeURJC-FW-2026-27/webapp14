@@ -20,7 +20,7 @@ if (form) {
             window.location.href = uri;
         }
     });
-    console.log(isEdit);
+   
     function error(id, input, message) {
         const div = document.getElementById(id);
         div.innerHTML = "";
@@ -200,7 +200,6 @@ if (form) {
         deleteB.classList.add("d-none");
         image.value = "";
         imageUpload.src = "";
-
     }
 
 }

@@ -5,7 +5,7 @@ import { filterCars } from "./filters.js";
 import { loadBrand, loadModel } from "./loadObject.js";
 import { setBrandUpdate, setModelUpdate } from "./update.js";
 import { setBrandDelete, modelDelete } from "./deletes.js";
-import { carsCollection } from "./db.js";
+import { dbCollection } from "./db.js";
 import { cargarJson } from "./load_data.js";
 import { validateBrandData } from "./brandValidator.js";
 import { validateModelData } from "./modelValidator.js";
@@ -43,13 +43,13 @@ const upload = multer({ storage: storage });
 
 // Home route: Displays the brands
 router.get("/", async (req, res) => {
-  const brandCars = await carsCollection
+  const brandCars = await dbCollection
     .find()
     .sort({ _id: 1 })
     .limit(6)
     .toArray();
 
-  const uniqueCountries = await carsCollection.distinct("country");
+  const uniqueCountries = await dbCollection.distinct("country");
 
   res.render("index", {
     brandCars,
@@ -60,7 +60,7 @@ router.get("/", async (req, res) => {
 router.get("/MoreBrands", async (req, res) => {
   const skipped = Number.parseInt(req.query.skipped, 10) || 0;
 
-  const newBrandCars = await carsCollection
+  const newBrandCars = await dbCollection
     .find()
     .sort({ _id: 1 })
     .skip(skipped)
@@ -90,7 +90,7 @@ router.get("/detalle/:id", async (req, res) => {
     return res.redirect("/");
   }
 
-  const brand = await carsCollection.findOne({
+  const brand = await dbCollection.findOne({
     _id: new ObjectId(req.params.id),
   });
 
@@ -124,7 +124,7 @@ router.post("/createElement", upload.single("bImage"), async (req, res) => {
   }
 
   const brand = loadBrand(req);
-  const result = await carsCollection.insertOne(brand);
+  const result = await dbCollection.insertOne(brand);
 
   res.json({
     valid: true,
@@ -133,7 +133,7 @@ router.post("/createElement", upload.single("bImage"), async (req, res) => {
 });
 
 router.get("/search", async (req, res) => {
-  const allCars = await carsCollection.find().toArray();
+  const allCars = await dbCollection.find().toArray();
 
   // Use imports from script.js
   const results = filterCars(allCars, req.query);
@@ -206,7 +206,7 @@ router.get("/detalle/:id/edit", async (req, res) => {
     return res.redirect("/");
   }
 
-  const brand = await carsCollection.findOne({ _id: new ObjectId(id) });
+  const brand = await dbCollection.findOne({ _id: new ObjectId(id) });
   if (!brand) {
     return res.redirect("/");
   }
@@ -216,8 +216,6 @@ router.get("/detalle/:id/edit", async (req, res) => {
     brand.year.slice(3, 5) +
     "-" +
     brand.year.slice(0, 2);
-  console.log(tempData);
-  console.log(brand.year);
   res.render("createElement", {
     pageTitle: "Edit brand",
     mainTitle: "BRAND EDITOR",
@@ -317,14 +315,14 @@ router.post("/processData/:id", upload.single("image"), async (req, res) => {
   if (!id)
     return res.status(400).json({ ok: false, error: "ID de marca no válido." });
 
-  const brand = await carsCollection.findOne({ _id: new ObjectId(id) });
+  const brand = await dbCollection.findOne({ _id: new ObjectId(id) });
   if (!brand)
     return res
       .status(404)
       .json({ ok: false, error: "No se encuentra ninguna marca." });
 
   const errors = await validateModelData(
-    carsCollection,
+    dbCollection,
     req.body,
     brand._id,
     null,
@@ -337,7 +335,7 @@ router.post("/processData/:id", upload.single("image"), async (req, res) => {
 
   const model = loadModel(req);
 
-  await carsCollection.updateOne(
+  await dbCollection.updateOne(
     { _id: brand._id },
     { $push: { cars: model } },
   );
