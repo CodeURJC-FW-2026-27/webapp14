@@ -86,7 +86,6 @@ function toggleTextFields(card, enabled) {
     campo.classList.toggle("border", enabled);
     campo.classList.toggle("border-warning", enabled);
     campo.classList.toggle("px-1", enabled);
-    campo.classList.toggle("rounded", enabled);
   }
 }
 card.oninput = null;
