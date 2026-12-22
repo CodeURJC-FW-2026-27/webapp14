@@ -318,7 +318,7 @@ Para realizar búsquedas avanzadas sobre la entidad principal, se dispondrá de 
 * **Revisión General**
 *  He revisado varias veces partes de la logica del proyecto para que tenga mas sentido y sea uniforme a lo largo del mismo
   
- * **Commits más significativos:**
+ ### **Commits más significativos:**
 * [Commit 1](https://github.com/CodeURJC-FW-2026-27/webapp14/commit/f8dbc5ffb87b19c97b3c0c73225093d6ff2201ac)
 * [Commit 2](https://github.com/CodeURJC-FW-2026-27/webapp14/commit/ee86e158d0f0054cad154e122f2210671c39d3a4)
 * [Commit 3](https://github.com/CodeURJC-FW-2026-27/webapp14/commit/ce381401f6dbedc6ce7e025d2535bb98e611b12f)
