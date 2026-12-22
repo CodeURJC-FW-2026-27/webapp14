@@ -307,16 +307,16 @@ Para realizar búsquedas avanzadas sobre la entidad principal, se dispondrá de 
 
 ## Fernando Cuesta
 * **Implemetación del Scroll Infinito**
-* Teniendo en cuenta el scroll infinito como afectaba a la paginación y como carga de la base de datos
+ * Teniendo en cuenta el scroll infinito como afectaba a la paginación y como carga de la base de datos
  
 * **Implementación de Validaciones**
-* He participado en la revision y moddificación de las validaciones en front y back manteniendo la misma lógica
+ * He participado en la revision y moddificación de las validaciones en front y back manteniendo la misma lógica
 
 * **Preparacion de Datos**
-* He actualizado el proyecto para que tenga todos los datos de prueba necesarios al igual que varias correciones de los mismo
+ * He actualizado el proyecto para que tenga todos los datos de prueba necesarios al igual que varias correciones de los mismo
 
 * **Revisión General**
-*  He revisado varias veces partes de la logica del proyecto para que tenga mas sentido y sea uniforme a lo largo del mismo
+ *  He revisado varias veces partes de la logica del proyecto para que tenga mas sentido y sea uniforme a lo largo del mismo
   
  ### **Commits más significativos:**
 * [Commit 1](https://github.com/CodeURJC-FW-2026-27/webapp14/commit/f8dbc5ffb87b19c97b3c0c73225093d6ff2201ac)
@@ -325,7 +325,7 @@ Para realizar búsquedas avanzadas sobre la entidad principal, se dispondrá de 
 * [Commit 4](https://github.com/CodeURJC-FW-2026-27/webapp14/commit/68821bb08287c870c37b49d87b1f317d01d3f56a)
 * [Commit 5](https://github.com/CodeURJC-FW-2026-27/webapp14/commit/803b726caf6a16291a1c547161936acadbbf8035)
 
-* **ficheros en los que más he participado:**
+### **ficheros en los que más he participado:**
 - **[editModel](https://github.com/CodeURJC-FW-2026-27/webapp14/blob/main/public/editModel.js)**
 - **[router](https://github.com/CodeURJC-FW-2026-27/webapp14/blob/develop3/src/router.js)**
 - **[InfiniteScroll](https://github.com/CodeURJC-FW-2026-27/webapp14/blob/develop3/public/InfiniteScroll.js)**
