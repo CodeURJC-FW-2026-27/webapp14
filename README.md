@@ -318,19 +318,20 @@ Para realizar búsquedas avanzadas sobre la entidad principal, se dispondrá de 
 * **ficheros en los que más he participado:**
 
 ## Adrián Dueñas
-* **implementación modales:**
-  * Modales tanto de confirmación de borrado de marca/modelo y de inserción de formulario de nuevo modelo.
-  * Modularización de la lógica.
-
-* **Implementación inserción y borrado mediante AJAX**
-  * Lógica añadida en el frontend para inserción y borrado de elementos de forma asíncrona.
+* **implementación de validaciones:**
+  * Incluido validaciones tanto del cliente como en el servidor en cada formulario.
+  * Lógica añadida en el frontend para validaciones de elementos de forma asíncrona.
   * Se emplea un spinner para visualizar de forma visual la espera de la respuesta del servidor.
+
+* **Implementación de una dropzone**
+  * Se ha añadido una zona para desplegar una imagen.
+  * Se puede cambiar la imagen actual a default o por una nueva.
 
 * **Modularización del proyecto:**
   * Añadido nuevos archivos separados según su respectiva lógica de negocio.
 
 * **Actualización y revisión de datos:**
-  * He cambiado nombres de archivos, variables, para que sean legibles a la hora de revisar y tengan sentido, así como la organización de este.
+  * Arreglado pequeños errores del proyecto
 
 
 ### Commits Más Significativos (ACTUALIZADO)
